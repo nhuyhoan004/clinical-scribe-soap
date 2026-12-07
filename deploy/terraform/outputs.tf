@@ -61,7 +61,7 @@ output "app_private_ip" {
 # Outputs cho may chu DevOps
 # ---------------------------------------------------------------------------
 output "devops_public_ip" {
-  description = "IP co dinh cua may chu DevOps (Jenkins + Prometheus + Grafana)."
+  description = "IP co dinh cua may chu DevOps (Prometheus + Grafana)."
   value       = aws_eip.devops.public_ip
 }
 
@@ -74,7 +74,6 @@ output "devops_urls" {
   description = "Dia chi truy cap giao dien web cua cac tool DevOps."
   value       = <<-EOT
 
-    Jenkins:    http://${aws_eip.devops.public_ip}:8080
     Prometheus: http://${aws_eip.devops.public_ip}:9090
     Grafana:    http://${aws_eip.devops.public_ip}:3000
 
@@ -87,10 +86,8 @@ output "devops_urls" {
          git clone <repo> clinical-scribe-soap && cd clinical-scribe-soap/deploy/devops
          docker compose up -d
 
-    3. Lay mat khau Jenkins:
-         docker exec devops-jenkins-1 cat /var/jenkins_home/secrets/initialAdminPassword
-
-    4. Tren Jenkins, cai plugin 'SSH Agent Plugin' va tao credentials
-       voi ID 'ec2-ssh-key' (private key de SSH vao ${aws_eip.app.public_ip}).
+    3. Deploy app bang GitHub Actions: dat variable APP_HOST=${aws_eip.app.public_ip}
+       va secret SSH_PRIVATE_KEY trong Settings > Secrets and variables > Actions
+       (xem .github/workflows/deploy.yml).
   EOT
 }

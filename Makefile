@@ -17,7 +17,7 @@ typecheck:
 
 check: lint format-check test
 
-# Đúng thứ tự các cổng mà stage 'Lint and Test' trong Jenkinsfile chạy, để một
+# Đúng thứ tự các cổng mà job `lint-and-test` trong .github/workflows/ci.yml chạy, để một
 # lần chạy ở máy mình cho cùng kết quả với CI. `check` ở trên chạy `test` bằng
 # pytest thường; `ci` thêm alembic vì migration hỏng cũng làm CI đỏ trước pytest.
 ci: lint format-check

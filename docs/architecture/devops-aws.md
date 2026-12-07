@@ -1,8 +1,9 @@
 # Kiến trúc DevOps & Hạ tầng AWS — Clinical Scribe SOAP
 
 Tài liệu này mô tả hạ tầng AWS thật đang chạy (dựng bằng Terraform trong
-[deploy/terraform/](../../deploy/terraform/)) và cụm DevOps gồm Jenkins,
-Prometheus, Grafana ([deploy/devops/docker-compose.yml](../../deploy/devops/docker-compose.yml)).
+[deploy/terraform/](../../deploy/terraform/)), cụm giám sát gồm Prometheus,
+Grafana ([deploy/devops/docker-compose.yml](../../deploy/devops/docker-compose.yml)),
+và CI/CD bằng GitHub Actions ([.github/workflows/](../../.github/workflows/)).
 
 Mọi IP, port, tên container trong tài liệu lấy từ `terraform.tfstate` và
 `docker inspect` trên máy thật, không phải giá trị ví dụ.
@@ -35,7 +36,6 @@ flowchart TB
             app["<b>EC2 clinical-scribe-app</b><br/>t4g.small · 30 GB gp3<br/>EIP <APP_PUBLIC_IP><br/>private <APP_PRIVATE_IP>"]
         end
 
-        devops -->|"22 SSH deploy · ec2-ssh-key"| app
         devops -->|"8000 scrape /metrics<br/>chỉ mở cho SG devops"| app
     end
 
@@ -45,20 +45,19 @@ flowchart TB
     dns --> app
     acme -->|"80 HTTP-01"| app
     dev -->|"22 SSH quản trị"| devops
-    dev -->|"8080 / 9090 / 3000 UI"| devops
+    dev -->|"9090 / 3000 UI"| devops
     dev -->|"22 SSH"| app
-    gh -->|"git fetch / clone + webhook"| devops
-    devops -->|"443 smoke test qua tên miền"| dns
+    gh -->|"Actions: 22 SSH deploy"| app
+    gh -->|"Actions: 443 smoke test"| dns
     app -->|"443 egress"| llm
 ```
 
 ### Vì sao tách hai máy
 
 Máy app chỉ có 2 GB RAM và đang chạy Postgres + backend + frontend + Caddy.
-Đặt Jenkins chung máy thì mỗi lần build (`next build` đặc biệt ngốn bộ nhớ theo
-đợt) sẽ tranh RAM với production và bị OOM killer giết — triệu chứng rất khó
-đoán vì thường chỉ báo `Killed`. Tách máy cũng có nghĩa Jenkins sập không kéo
-theo production.
+Prometheus/Grafana đặt chung máy thì tranh RAM với production; tách máy cũng có
+nghĩa cụm giám sát sập không kéo theo production. Lint/test/build chạy trên
+runner của GitHub Actions, không tốn tài nguyên của cả hai máy.
 
 ### Security Group
 
@@ -67,11 +66,9 @@ theo production.
 | Port | Nguồn | Mục đích |
 |---|---|---|
 | 22 | `var.ssh_allowed_cidr` (hiện `0.0.0.0/0`) | SSH quản trị |
-| 8080 | `0.0.0.0/0` | Jenkins Web UI + webhook từ GitHub |
-| 50000 | `0.0.0.0/0` | Jenkins JNLP agent (chưa dùng) |
 | 9090 | `0.0.0.0/0` | Prometheus UI |
 | 3000 | `0.0.0.0/0` | Grafana UI |
-| egress | tất cả | pull image, clone repo, SSH sang máy app |
+| egress | tất cả | pull image, clone repo |
 
 `clinical-scribe-sg` — máy app:
 
@@ -79,7 +76,7 @@ theo production.
 |---|---|---|
 | 80 | `0.0.0.0/0` | **Không phục vụ web** — dành cho thử thách ACME HTTP-01 của Let's Encrypt và redirect sang HTTPS. Đóng port này là không bao giờ xin được chứng chỉ, mà thông báo lỗi không hề nhắc tới port. |
 | 443 | `0.0.0.0/0` | HTTPS (TCP + UDP cho HTTP/3) |
-| 22 | `var.ssh_allowed_cidr` | SSH + deploy từ Jenkins |
+| 22 | `var.ssh_allowed_cidr` | SSH + deploy từ GitHub Actions (runner không có IP cố định) |
 | 8000 | **`security_groups = [devops-sg]`** | Prometheus scrape `/metrics`. Cố ý không mở public: endpoint này không có auth. |
 | egress | tất cả | pull image, gọi API LLM |
 
@@ -87,7 +84,7 @@ theo production.
 
 Cả hai máy đều gắn EIP. IP tự gán của EC2 đổi mỗi lần stop/start — với máy app
 thì tên miền sẽ trỏ vào hư không cho tới khi sửa DNS và chờ lan truyền; với máy
-DevOps thì webhook GitHub → Jenkins đứt. Từ 01/02/2024 AWS tính tiền mọi IPv4
+DevOps thì địa chỉ Prometheus/Grafana đổi. Từ 01/02/2024 AWS tính tiền mọi IPv4
 công khai ($0.005/giờ) kể cả IP tự gán, nên EIP đổi lấy sự ổn định gần như miễn phí.
 
 ### Những lựa chọn hạ tầng đáng lưu ý
@@ -107,26 +104,20 @@ công khai ($0.005/giờ) kể cả IP tự gán, nên EIP đổi lấy sự ổ
 
 ---
 
-## 2. Cụm DevOps chạy gì
+## 2. Cụm giám sát chạy gì
 
-Ba container trong `deploy/devops/docker-compose.yml`, compose project tên
-`devops` → tất cả nằm trên bridge network **`devops_default`**. Chi tiết này
-quan trọng: pipeline dựa vào nó để nói chuyện với Postgres tạm.
+Các container trong `deploy/devops/docker-compose.yml`, compose project tên
+`devops` → cùng nằm trên bridge network **`devops_default`**.
 
 ```mermaid
 flowchart LR
     subgraph host["EC2 clinical-scribe-devops · Docker network devops_default"]
-        jenkins["<b>devops-jenkins-1</b><br/>jenkins/jenkins:lts<br/>user: root<br/>8080, 50000<br/>vol: jenkins_home<br/>mount: ~/.ssh"]
         prom["<b>devops-prometheus-1</b><br/>prom/prometheus:latest<br/>9090<br/>vol: prometheus_data"]
         graf["<b>devops-grafana-1</b><br/>grafana/grafana:latest<br/>3000<br/>vol: grafana_data"]
-        pg["<i>test-postgres</i><br/>postgres:16<br/>container tạm, tạo & xoá<br/>trong mỗi lần build"]
     end
 
-    appbe["EC2 clinical-scribe-app<br/>backend:8000/metrics"]
+    appbe["EC2 clinical-scribe-app<br/>backend:8000/metrics<br/>node_exporter:9100"]
 
-    jenkins -.->|"docker run --network devops_default<br/>rồi docker rm -f"| pg
-    jenkins -->|"DATABASE_URL=...@test-postgres:5432"| pg
-    prom -->|"scrape /prometheus"| jenkins
     prom -->|"scrape /metrics"| appbe
     prom -->|"scrape localhost:9090"| prom
     graf -->|"datasource"| prom
@@ -134,36 +125,34 @@ flowchart LR
 
 | Service | Image | Port | Volume | Ghi chú |
 |---|---|---|---|---|
-| jenkins | `jenkins/jenkins:lts` | 8080, 50000 | `jenkins_home` | `user: root`; mount `~/.ssh` của host vào `/var/jenkins_home/.ssh` |
 | prometheus | `prom/prometheus:latest` | 9090 | `prometheus_data` | config mount read-only từ `./prometheus/prometheus.yml` |
 | grafana | `grafana/grafana:latest` | 3000 | `grafana_data` | `GF_SECURITY_ADMIN_PASSWORD=admin`, `depends_on: prometheus` |
+| sonarqube + db_sonar | `sonarqube:lts`, `postgres:15` | 9000 | `sonarqube_*` | tuỳ chọn; CI hiện không gửi phân tích lên đây |
 
-Cả ba đều `restart: unless-stopped` nên sống lại sau khi reboot máy.
+Tất cả đều `restart: unless-stopped` nên sống lại sau khi reboot máy.
 
 Truy cập:
 
 ```
-Jenkins:    http://<DEVOPS_PUBLIC_IP>:8080
 Prometheus: http://<DEVOPS_PUBLIC_IP>:9090
 Grafana:    http://<DEVOPS_PUBLIC_IP>:3000   (admin / admin)
 ```
 
 ### Prometheus scrape những gì
 
-`scrape_interval: 15s`, ba job trong
+`scrape_interval: 15s`, các job trong
 [deploy/devops/prometheus/prometheus.yml](../../deploy/devops/prometheus/prometheus.yml):
 
 | Job | Target | Path | Điều kiện |
 |---|---|---|---|
 | `prometheus` | `localhost:9090` | `/metrics` | luôn có |
-| `jenkins` | `jenkins:8080` | `/prometheus` | **cần cài plugin "Prometheus metrics" trên Jenkins**, chưa cài thì target DOWN |
 | `fastapi_backend` | `<APP_PRIVATE_IP>:8000` | `/metrics` | IP **private** của máy app; đã có `Instrumentator().instrument(app).expose(app)` tại [src/main.py:90](../../src/main.py#L90) |
+| `node_exporter_app` | `<APP_PRIVATE_IP>:9100` | `/metrics` | cần chạy `prom/node-exporter` trên máy app |
 
-Target `jenkins:8080` dùng được tên service vì Prometheus và Jenkins cùng
-`devops_default`. Còn backend thì phải đi qua IP private + SG rule port 8000.
+Backend phải đi qua IP private + SG rule port 8000/9100 (chỉ mở cho SG devops).
 
 > Nếu `terraform apply` tạo lại máy app, IP private sẽ đổi và phải sửa lại
-> target `fastapi_backend` trong `prometheus.yml` rồi restart Prometheus.
+> target trong `prometheus.yml` rồi restart Prometheus.
 
 ### Grafana
 
@@ -173,129 +162,76 @@ service, không phải `localhost`).
 
 ---
 
-## 3. Jenkins pipeline chạy gì
+## 3. CI/CD bằng GitHub Actions
 
-Job **`clinical-scribe-soap-CI-CD`** — kiểu Pipeline script from SCM (không phải Multibranch),
-`scriptPath = Jenkinsfile`, credentials `github`, branch spec `*/main`.
+Hai workflow trong `.github/workflows/`:
+
+| Workflow | Trigger | Jobs |
+|---|---|---|
+| [`ci.yml`](../../.github/workflows/ci.yml) | PR vào `main`, push vào `main`, chạy tay | `lint-and-test`, `frontend`, `security-scan` |
+| [`deploy.yml`](../../.github/workflows/deploy.yml) | `CI` hoàn tất trên `main` (sự kiện push) và **xanh**, hoặc chạy tay | `deploy` (upload + build + smoke test) |
 
 ```mermaid
 flowchart TB
-    trig["<b>Trigger</b><br/>githubPush() hoặc pollSCM H/2"]
-    co["<b>Declarative: Checkout SCM</b><br/>fetch + checkout branch main"]
+    push["push / PR vào main"]
 
-    subgraph lt["Stage 1 · Lint and Test — luôn chạy ở mọi nhánh"]
+    subgraph ci["ci.yml"]
         direction LR
-        a1["<b>Dựng DB tạm</b><br/>docker rm -f (sót lại) rồi docker run<br/>--network devops_default<br/>pgvector/pgvector:pg16<br/>chờ bằng pg_isready, tối đa 30s"]
-        a2["<b>Môi trường</b><br/>python3 -m venv venv<br/>pip install -r requirements.txt"]
-        a3["<b>Lint</b><br/>ruff check src/ tests/<br/>ruff format --check src/ tests/"]
-        a4["<b>Migrate + Test</b><br/>alembic upgrade head<br/>pytest tests/ -v --tb=short"]
-        a5["<i>finally</i><br/>docker rm -f test-postgres"]
-        a1 --> a2 --> a3 --> a4 --> a5
+        lt["<b>lint-and-test</b><br/>service pgvector/pgvector:pg16<br/>ruff check + format --check<br/>docker compose config<br/>alembic upgrade head<br/>pytest → fail nếu có test skip"]
+        fe["<b>frontend</b><br/>npm ci · typecheck<br/>npm test · next build"]
+        sec["<b>security-scan</b><br/>trivy fs HIGH,CRITICAL<br/>(chỉ báo cáo)"]
     end
 
-    gate{"isDeployBranch()<br/>GIT_BRANCH == DEPLOY_BRANCH?"}
-    skip["<b>Skip deploy</b><br/>chỉ báo kết quả CI<br/>(nhánh tính năng, nhánh cá nhân)"]
+    gate{"CI xanh<br/>và là push vào main<br/>và vars.APP_HOST có giá trị?"}
+    skip["Không deploy<br/>(PR, nhánh khác, CI đỏ)"]
 
-    subgraph dep["Stage 2 · Deploy to EC2"]
+    subgraph dep["deploy.yml · environment production"]
         direction LR
-        b1["sshagent ec2-ssh-key<br/>ssh ubuntu@<APP_PUBLIC_IP>"]
-        b2["cd clinical-scribe-soap<br/>git pull origin $DEPLOY_BRANCH"]
-        b3["docker compose --env-file .env.prod<br/>build rồi up -d<br/>rồi caddy reload"]
-        b1 --> b2 --> b3
+        d1["checkout đúng<br/>head_sha của CI"]
+        d2["git archive HEAD | ssh<br/>tar xf - -C $APP_DIR"]
+        d3["compose --env-file .env.prod<br/>build · up -d<br/>up -d --force-recreate caddy"]
+        d4["smoke test<br/>/health có env production<br/>/api/v1/encounters → 401"]
+        d1 --> d2 --> d3 --> d4
     end
 
-    subgraph sm["Stage 3 · Smoke Test"]
-        direction LR
-        c1["sleep 15"]
-        c2["curl /health<br/>phải chứa env production"]
-        c3["curl /api/v1/encounters<br/>phải trả HTTP 401"]
-        c1 --> c2 --> c3
-    end
-
-    trig --> co
-    co --> lt
-    lt --> gate
-    gate -->|"khớp"| dep
-    gate -->|"không khớp"| skip
-    dep --> sm
+    push --> ci --> gate
+    gate -->|"có"| dep
+    gate -->|"không"| skip
 ```
 
-### Biến môi trường của pipeline
+### Cấu hình cần đặt trên GitHub
 
-```groovy
-APP_ENV           = 'test'
-OPENAI_API_KEY    = 'test-key'                                   // test mock LLM, không gọi thật
-DATABASE_URL      = 'postgresql+psycopg://clinical:clinical@test-postgres:5432/clinical_notes'
-PROD_API_BASE_URL = 'https://app.example.com'
-DEPLOY_BRANCH     = 'main'                                       // nhánh được phép deploy
-```
+*Settings → Secrets and variables → Actions:*
 
-### Trigger tự động
-
-Khai báo trong `triggers { }` của Jenkinsfile — **hai lớp**:
-
-| Trigger | Cơ chế | Độ trễ |
+| Loại | Tên | Giá trị |
 |---|---|---|
-| `githubPush()` | GitHub gọi webhook `POST /github-webhook/` khi có push | gần như tức thì |
-| `pollSCM('H/2 * * * *')` | Jenkins hỏi Git mỗi ~2 phút, chỉ build khi revision đổi | tối đa ~2 phút |
+| Variable | `APP_HOST` | IP/hostname máy app. **Để trống thì workflow deploy tự skip.** |
+| Variable | `APP_USER` | user SSH, mặc định `ubuntu` |
+| Variable | `APP_DIR` | thư mục code trên máy app, mặc định `clinical-scribe-soap` |
+| Variable | `PROD_API_BASE_URL` | vd. `https://app.example.com`, dùng cho smoke test |
+| Secret | `SSH_PRIVATE_KEY` | private key khớp public key đã nạp lên AWS |
+| Secret | `SSH_KNOWN_HOSTS` | (khuyến nghị) kết quả `ssh-keyscan -H <APP_HOST>`; thiếu thì keyscan lúc chạy |
 
-`pollSCM` là lớp dự phòng: webhook đòi GitHub gọi được vào
-`http://<DEVOPS_PUBLIC_IP>:8080` — nếu chưa cấu hình webhook, hoặc IP bị chặn, thì
-poll vẫn bắt được commit. `H` (hash) để Jenkins rải lịch đều thay vì mọi job
-cùng chạy vào phút 0.
+Branch protection cho `main`: *Settings → Branches* → bật **Require status checks
+to pass before merging**, chọn `lint-and-test` và `frontend`.
 
-Cấu hình webhook phía GitHub (tuỳ chọn, để bỏ độ trễ 2 phút):
+### Vì sao deploy bằng `git archive` thay vì `git pull` trên máy app
 
-```
-Repo Settings > Webhooks > Add webhook
-  Payload URL:  http://<DEVOPS_PUBLIC_IP>:8080/github-webhook/     (có dấu / cuối)
-  Content type: application/json
-  Events:       Just the push event
-```
+1. Repo private — `git pull` trên máy app cần deploy key hoặc PAT nằm plaintext
+   trong `.git/config` của production. `git archive` chạy trên runner, nơi đã có
+   sẵn quyền đọc repo.
+2. Deploy **đúng commit vừa pass CI**: `deploy.yml` checkout
+   `github.event.workflow_run.head_sha`, không phải đầu nhánh `main` lúc chạy.
+3. `git archive` chỉ xuất file tracked, nên `.env.prod` và tệp riêng của máy
+   chủ không bị chạm. Đổi lại: tệp đã xoá trong commit không bị xoá trên máy app.
 
-> **Chicken-and-egg:** trigger nằm *trong* `Jenkinsfile`, nên Jenkins chỉ biết
-> tới nó sau khi đã đọc file đó qua một build SCM thật. Lần đầu tiên vẫn phải
-> bấm **Build Now** một lần; từ đó về sau tự động.
+`up -d --force-recreate caddy` chứ không `caddy reload`: Docker bind-mount một
+tệp đơn lẻ ghim theo inode; `tar` thay tệp bằng inode mới nên container vẫn thấy
+Caddyfile cũ. Tạo lại container là cách duy nhất để nạp bản mới (~2 giây
+proxy không phục vụ; chứng chỉ nằm trong volume `caddy_data` nên không xin lại).
 
-Đồng thời `options { disableConcurrentBuilds() }` là bắt buộc khi đã bật trigger
-tự động: stage test tạo container với tên **cố định** `test-postgres`. Hai build
-song song thì build thứ hai không tạo được container, và khối `finally` của build
-nào xong trước sẽ `docker rm -f` mất DB của build còn lại.
-
-### Điều kiện deploy
-
-`DEPLOY_BRANCH = 'main'` trong `environment`, so sánh qua hàm `isDeployBranch()`
-đặt cuối Jenkinsfile. Nhánh nào khác `main` thì **Deploy + Smoke Test tự skip** —
-Lint and Test vẫn chạy đủ, nhưng không có nguy cơ một nhánh thử nghiệm deploy
-lên production.
-
-Hàm này đọc `env.GIT_BRANCH` (Git plugin đặt sau checkout, dạng `origin/main`)
-chứ không dùng `when { branch 'main' }`, vì job là Pipeline thường nên
-`env.BRANCH_NAME` là `null` và điều kiện đó không bao giờ khớp — stage sẽ âm
-thầm skip kể cả khi build xanh. Hàm có `echo` in ra hai giá trị đang so sánh, để
-log build nói rõ vì sao skip.
-
-Muốn CI gác cả nhánh tính năng: chuyển job sang **Multibranch Pipeline**, khi
-đó `env.BRANCH_NAME` có giá trị và `isDeployBranch()` vẫn đúng nhờ nhánh dự
-phòng đã có trong hàm. Không cần sửa Jenkinsfile.
-
-### Tại sao hostname phải là `test-postgres`, không phải `localhost`
-
-Jenkins **chạy bên trong container**. Nếu tạo Postgres bằng `docker run -p 5432:5432`
-thì port được publish ra *host EC2*, còn `localhost` bên trong container Jenkins
-không có gì lắng nghe ở 5432 → `Connection refused`. Cách đúng là cho container
-Postgres vào cùng network `devops_default` rồi gọi nhau bằng **tên container**.
-
-Đồng thời `DATABASE_URL` phải được export vào shell: không có nó thì
-[src/config.py:81](../../src/config.py#L81) rơi về default `@postgres:5432` và
-[alembic.ini:4](../../alembic.ini#L4) cũng hardcode `@postgres:5432`, resolve
-thất bại rồi rơi về loopback.
-
-Thứ tự ưu tiên khi test chọn DB — [tests/conftest.py:62-68](../../tests/conftest.py#L62-L68):
-
-```
-TEST_DATABASE_URL  →  DATABASE_URL  →  postgresql+psycopg://clinical:clinical@test-postgres:5432/clinical_notes
-```
+`concurrency: deploy-production` với `cancel-in-progress: false` đảm bảo không
+bao giờ có hai deploy chạy cùng lúc và không huỷ một deploy đang chạy dở.
 
 ### Vì sao DB test phải là `pgvector/pgvector:pg16`
 
@@ -308,41 +244,23 @@ psycopg.errors.FeatureNotSupported: extension "vector" is not available
 
 Đây đúng là image mà `docker-compose.yml` và `docker-compose.prod.yml` dùng —
 test phải chạy trên cùng loại DB với production, không phải một bản gần giống.
-Image có manifest `linux/arm64` nên chạy được trên máy t4g (Graviton).
 
-> `.github/workflows/ci.yml` từng mắc **đúng bug này** và không ai thấy, vì
-> GitHub Actions bị chặn bởi billing (`The job was not started because recent
-> account payments have failed`) nên chưa bao giờ chạy tới migration. Workflow đó
-> đã được xoá — dự án dùng Jenkins làm CI/CD duy nhất. Job `seed-demo-users` của
-> nó được chuyển thành stage cùng tên trong Jenkinsfile, gác bằng tham số
-> `SEED_DEMO_USERS`. Job `deploy` (bắn sang Render) thì bỏ hẳn: production chạy
-> trên EC2 và Jenkins deploy thẳng vào đó.
+`DATABASE_URL` được đặt ở cấp job: không có nó thì
+[src/config.py](../../src/config.py) rơi về default `@postgres:5432` và
+[alembic.ini](../../alembic.ini) cũng hardcode `@postgres:5432`.
 
-### Chờ DB bằng `pg_isready`, không bằng `sleep`
+Thứ tự ưu tiên khi test chọn DB — [tests/conftest.py](../../tests/conftest.py):
 
-Đo trên chính máy devops: Postgres nhận kết nối sau **2 giây**. `sleep 10` vừa
-lãng phí 8 giây mỗi build, vừa không đủ an toàn khi máy `t4g.small` đang bận —
-quá 10 giây thì `alembic` đổ với `connection refused`, trông y như lỗi cấu hình
-mạng và dẫn đi truy sai hướng. Vòng lặp `pg_isready` tối đa 30s, hết thời gian
-thì in `docker logs` của container DB ra để biết vì sao.
+```
+TEST_DATABASE_URL  →  DATABASE_URL  →  DB của docker compose
+```
 
 ### Test cần gì bên ngoài
 
 Chỉ Postgres. LLM được mock bằng fixture `mock_llm`, không có test nào cần
 Redis/Qdrant/HTTP ngoài. Các test cần Postgres sẽ **skip chứ không fail** nếu
-không kết nối được, nên `alembic upgrade head` là bước thật sự chặn pipeline.
-
-### Bẫy "Replay" — nguyên nhân build #7–#10 fail giả
-
-Nút **Rerun / Replay** trên trang một build **không đọc lại `Jenkinsfile` từ Git**.
-Nó chạy lại đúng script đã nằm trong replay editor của build gốc, chỉ checkout
-code mới. Build #7→#8→#9→#10 kế thừa nhau từ #5 nên suốt 4 build đều chạy script
-cũ (`-p 5432:5432`, không có `--network`), dù log ghi rõ đang checkout revision
-đã chứa bản sửa.
-
-> **Sửa Jenkinsfile thì phải bấm `Build Now` ở trang job, không bao giờ dùng Replay.**
-> Log build sẽ ghi `Obtained Jenkinsfile from git ...` — nếu ghi `Replayed #N`
-> thì đó là script cũ.
+không kết nối được — vì vậy `ci.yml` có bước đọc `pytest-report.xml` và làm đỏ
+job nếu có bất kỳ test nào bị skip.
 
 ---
 
@@ -353,30 +271,27 @@ sequenceDiagram
     autonumber
     actor Dev as Lập trình viên
     participant GH as GitHub
-    participant J as Jenkins<br/><DEVOPS_PUBLIC_IP> port 8080
-    participant PG as test-postgres<br/>(tạm)
+    participant R as Runner GitHub Actions
     participant APP as EC2 app<br/><APP_PUBLIC_IP>
     participant P as Prometheus
     participant G as Grafana
 
-    Dev->>GH: git push
-    Note over J: pollSCM H/2 phát hiện commit mới<br/>(hoặc webhook githubPush)
-    J->>GH: fetch + checkout
-    J->>PG: docker run --network devops_default
-    J->>J: ruff check + format --check
-    J->>PG: alembic upgrade head
-    J->>PG: pytest tests/
-    J->>PG: docker rm -f (finally)
+    Dev->>GH: git push / mở PR
+    GH->>R: ci.yml
+    R->>R: ruff + alembic + pytest (service pgvector)
+    R->>R: frontend typecheck + test + build
+    R->>R: trivy scan
 
-    alt branch == DEPLOY_BRANCH
-        J->>APP: ssh + git pull + compose build + up -d
-        J->>APP: smoke /health có env production
-        J->>APP: smoke /api/v1/encounters trả 401
-    else nhánh khác
-        J-->>Dev: chỉ báo kết quả CI
+    alt push vào main và CI xanh
+        GH->>R: deploy.yml (workflow_run)
+        R->>APP: ssh: git archive | tar
+        R->>APP: ssh: compose build + up -d + recreate caddy
+        R->>APP: smoke /health có env production
+        R->>APP: smoke /api/v1/encounters trả 401
+    else PR hoặc CI đỏ
+        R-->>Dev: chỉ báo kết quả CI
     end
 
-    P->>J: scrape /prometheus (15s)
     P->>APP: scrape port 8000 /metrics (15s)
     G->>P: query dashboard
 ```
@@ -389,34 +304,25 @@ sequenceDiagram
 # 1. Hạ tầng
 cd deploy/terraform
 terraform init && terraform apply
-terraform output devops_urls          # in ra URL Jenkins/Prometheus/Grafana
+terraform output devops_urls          # in ra URL Prometheus/Grafana
 
 # 2. Chờ cloud-init cài Docker (~2 phút)
 ssh ubuntu@<devops_public_ip> 'cloud-init status --wait'
 
-# 3. Cụm DevOps
+# 3. Cụm giám sát
 ssh ubuntu@<devops_public_ip>
 git clone <repo-url> clinical-scribe-soap
 cd clinical-scribe-soap/deploy/devops
 docker compose up -d                  # project name 'devops' → network devops_default
-
-# 4. Mật khẩu Jenkins lần đầu
-docker exec devops-jenkins-1 cat /var/jenkins_home/secrets/initialAdminPassword
 ```
 
-Sau đó trên Jenkins UI:
+Sau đó:
 
-1. Cài plugin: **SSH Agent**, **Git**, **Pipeline**, **GitHub**,
-   **Prometheus metrics** (job `jenkins` trong Prometheus cần plugin này mới UP).
-2. Tạo credentials:
-   - ID `github` — username + PAT, để clone repo.
-   - ID `ec2-ssh-key` — SSH private key khớp `~/.ssh/id_ed25519` đã nạp lên AWS,
-     dùng để SSH vào máy app (`<APP_PUBLIC_IP>`).
-3. Tạo job Pipeline `clinical-scribe-soap-CI-CD` → *Pipeline script from SCM* → Git →
-   branch `*/main` → `scriptPath = Jenkinsfile`.
-4. **Bấm `Build Now` một lần** — trigger khai báo trong `Jenkinsfile` chỉ được
-   Jenkins ghi nhận sau khi nó đọc file đó qua một build SCM thật.
-5. Grafana: thêm datasource Prometheus `http://prometheus:9090`.
+1. Trên máy app, tạo `~/clinical-scribe-soap/.env.prod` bằng
+   `deploy/make-env-prod.sh` (xem [deploy/terraform/README.md](../../deploy/terraform/README.md)).
+2. Trên GitHub, đặt các variable/secret ở mục 3, rồi chạy tay workflow
+   **Deploy** một lần (*Actions → Deploy → Run workflow*) để kiểm tra.
+3. Grafana: thêm datasource Prometheus `http://prometheus:9090`.
 
 ---
 
@@ -431,8 +337,10 @@ Sau đó trên Jenkins UI:
   rỗng và định tạo lại toàn bộ, hoặc bỏ rơi tài nguyên đang chạy mà không ai xoá
   được bằng Terraform nữa. Nên chuyển sang backend S3 (+ khoá) trước khi có
   người thứ hai chạy `apply`.
-- **`ssh_allowed_cidr` mặc định `0.0.0.0/0`** và Jenkins/Prometheus/Grafana đều
-  mở public. Grafana còn đang dùng mật khẩu `admin`. Nên giới hạn CIDR trước khi
+- **`ssh_allowed_cidr` mặc định `0.0.0.0/0`** và Prometheus/Grafana đều
+  mở public. Deploy từ GitHub Actions cần SSH từ IP runner (không cố định), nên
+  muốn siết port 22 thì phải dùng self-hosted runner hoặc giới hạn theo dải IP
+  của GitHub. Grafana còn đang dùng mật khẩu `admin`. Nên giới hạn CIDR trước khi
   coi là môi trường thật.
 - **Dữ liệu Postgres nằm trên EBS gốc với `delete_on_termination = true`** —
   volume `postgres_data` của Docker sống trên đĩa gốc của máy app. Thay instance
@@ -442,9 +350,3 @@ Sau đó trên Jenkins UI:
   `prometheus.yml` vẫn cần sửa bằng tay và Prometheus phải restart.
 - **`.gitignore` nhắc `terraform.tfvars.example` nhưng file đó không tồn tại** —
   người mới clone không biết cần đặt biến nào.
-- **Jenkins không mount `/var/run/docker.sock` trong compose file** nhưng pipeline
-  vẫn `docker run` được, nghĩa là cấu hình trên máy thật đã lệch khỏi repo. Cần
-  đồng bộ lại để dựng lại từ đầu không hỏng.
-- **Job là Pipeline thường, không phải Multibranch** — nên `env.BRANCH_NAME` là
-  `null`. Đó là lý do pipeline dùng `env.GIT_BRANCH` để so nhánh thay vì
-  `when { branch ... }`.

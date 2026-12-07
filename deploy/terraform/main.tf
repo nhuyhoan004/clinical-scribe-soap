@@ -117,11 +117,11 @@ resource "aws_security_group" "app" {
 }
 
 # ---------------------------------------------------------------------------
-# Security Group cho máy chủ DevOps (Jenkins + Prometheus + Grafana)
+# Security Group cho máy chủ DevOps (Prometheus + Grafana)
 # ---------------------------------------------------------------------------
 resource "aws_security_group" "devops" {
   name        = "${var.project}-devops-sg"
-  description = "clinical-scribe-soap DevOps: SSH + Jenkins + Prometheus + Grafana"
+  description = "clinical-scribe-soap DevOps: SSH + Prometheus + Grafana"
   vpc_id      = data.aws_vpc.default.id
   tags        = local.tags
 
@@ -131,24 +131,6 @@ resource "aws_security_group" "devops" {
     to_port     = 22
     protocol    = "tcp"
     cidr_blocks = var.ssh_allowed_cidr
-  }
-
-  # Jenkins Web UI. Cân nhắc giới hạn IP nếu không muốn expose public.
-  ingress {
-    description = "Jenkins Web UI"
-    from_port   = 8080
-    to_port     = 8080
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  # Jenkins JNLP Agent port (nếu sau này dùng Jenkins Agent từ xa)
-  ingress {
-    description = "Jenkins JNLP agent"
-    from_port   = 50000
-    to_port     = 50000
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
   }
 
   # Prometheus UI. Cân nhắc giới hạn IP nếu không muốn expose public.
@@ -244,7 +226,7 @@ resource "aws_eip" "app" {
 }
 
 # ---------------------------------------------------------------------------
-# EC2 instance cho máy chủ DevOps (Jenkins + Prometheus + Grafana)
+# EC2 instance cho máy chủ DevOps (Prometheus + Grafana)
 # ---------------------------------------------------------------------------
 resource "aws_instance" "devops" {
   ami           = data.aws_ssm_parameter.ubuntu.value
@@ -279,7 +261,7 @@ resource "aws_instance" "devops" {
   tags = merge(local.tags, { Name = "${var.project}-devops" })
 }
 
-# IP tĩnh cho máy DevOps để webhook GitHub -> Jenkins không bị đổi địa chỉ.
+# IP tĩnh cho máy DevOps để địa chỉ Prometheus/Grafana không đổi.
 resource "aws_eip" "devops" {
   instance = aws_instance.devops.id
   domain   = "vpc"

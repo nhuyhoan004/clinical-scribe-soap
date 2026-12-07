@@ -7,13 +7,6 @@ scrape_configs:
     static_configs:
       - targets: ['localhost:9090']
 
-  - job_name: 'jenkins'
-    # Yêu cầu cài plugin "Prometheus metrics" trên Jenkins trước.
-    # Plugin mở endpoint /prometheus trên cổng 8080.
-    metrics_path: '/prometheus'
-    static_configs:
-      - targets: ['jenkins:8080']
-
   - job_name: 'fastapi_backend'
     # Lấy metrics từ backend FastAPI của máy ứng dụng chính.
     # Cổng 8000 chỉ được mở từ Security Group của máy DevOps (xem main.tf).

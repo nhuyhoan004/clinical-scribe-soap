@@ -28,12 +28,14 @@ Toàn bộ dữ liệu trên môi trường demo là **dữ liệu giả lập**
 
 ### Deploy tự động
 
-Merge vào `main` → job `lint-and-test` chạy trước; **chỉ khi nó xanh** thì job
-`deploy` mới áp dụng migration lên Supabase, gọi deploy hook của Render, chờ
-`/health` trả `ok`, rồi chạy smoke test. PR và các nhánh khác không deploy.
-Auto-deploy phía Render đã **tắt** để CI là trigger duy nhất.
+Push vào `main` → workflow **CI** (`.github/workflows/ci.yml`) chạy lint, test
+backend trên Postgres + pgvector, build frontend và quét Trivy. **Chỉ khi CI
+xanh** thì workflow **Deploy** (`.github/workflows/deploy.yml`) mới đẩy đúng
+commit đó lên máy app qua SSH, build lại stack Docker và chạy smoke test.
+PR và các nhánh khác chỉ chạy CI, không deploy.
 
-Chi tiết cấu hình, secrets và cách rollback: [`docs/evidence/BL-005.md`](docs/evidence/BL-005.md).
+Variable/secret cần đặt trên GitHub và cách dựng hạ tầng:
+[`docs/architecture/devops-aws.md`](docs/architecture/devops-aws.md).
 
 ### Demo tạm bằng Cloudflare Quick Tunnel
 
@@ -108,7 +110,7 @@ DevTools.
 
 BL-001 tạo môi trường để các thành viên làm song song, PR không đạt kiểm tra không được merge vào `main`.
 
-- GitHub Actions chạy Ruff và pytest cho mọi PR vào `main`.
+- GitHub Actions chạy Ruff, pytest và build frontend cho mọi PR vào `main`.
 - Cấu trúc monorepo phân tách backend, frontend, agent và data.
 - `.env.example` và `.gitignore` bảo vệ secrets/dữ liệu cục bộ.
 
@@ -340,7 +342,7 @@ pytest tests/ -q
 CI luôn có sẵn Postgres và **coi mọi test bị skip là fail**, nên đừng dựa vào
 việc skip để bỏ qua test hỏng.
 
-Trước khi merge, GitHub yêu cầu CI `lint-and-test` phải xanh. Thiết lập branch protection cho `main` theo [hướng dẫn BL-001](docs/evidence/BL-001.md).
+Trước khi merge, GitHub yêu cầu CI `lint-and-test` và `frontend` phải xanh. Thiết lập branch protection cho `main` theo [hướng dẫn BL-001](docs/evidence/BL-001.md).
 
 ### Tải dữ liệu ACI benchmark VN
 
@@ -465,7 +467,7 @@ SOAP rỗng, `safe_partial` hay critical coverage issue đều làm gate fail d�
 ├── Dockerfile            # 🐳 Multi-stage build
 ├── docker-compose.yml    # 🐙 Dev stack
 ├── docker-compose.prod.yml
-└── Jenkinsfile           # ⚡ CI/CD
+└── .github/workflows/    # ⚡ CI/CD (GitHub Actions)
 ```
 
 ## 🛠 Tech Stack
@@ -477,7 +479,7 @@ SOAP rỗng, `safe_partial` hay critical coverage issue đều làm gate fail d�
 | Backend | FastAPI, Python 3.11 |
 | Frontend | Next.js 16 + React 19 + TypeScript |
 | Database | PostgreSQL 16 + pgvector, SQLAlchemy + Alembic |
-| DevOps | Docker Compose, Jenkins, Terraform (AWS EC2), Caddy |
+| DevOps | Docker Compose, GitHub Actions, Terraform (AWS EC2), Caddy, Prometheus + Grafana |
 | Testing | pytest + pytest-asyncio, Ruff |
 
 ## 📄 License

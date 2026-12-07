@@ -186,7 +186,7 @@ async def test_update_encounter_rejects_reopening_when_note_signed(
     # Bản cũ dựng tay và thiếu `patient_id` lẫn `author_id` — cả hai đều NOT NULL
     # từ migration 20260730_01 — nên INSERT đổ với NotNullViolation trước khi test
     # kiểm tra được điều nó muốn kiểm tra. Lỗi này sống sót vì chưa có pipeline nào
-    # chạy tới đây: GitHub Actions bị chặn bởi billing, còn Jenkins chưa gác main.
+    # chạy tới đây vào thời điểm đó.
     #
     # Đi qua factory thì lần sau schema đổi chỉ phải sửa một chỗ.
     note_factory(encounter, doctor, status=NoteStatus.APPROVED, signer=doctor)

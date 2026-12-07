@@ -53,7 +53,7 @@ www.{$APP_DOMAIN} {
 		}
 	}
 
-	# Smoke test của Jenkins gọi endpoint này sau mỗi lần deploy để xác nhận
+	# Smoke test của workflow Deploy (GitHub Actions) gọi endpoint này sau mỗi lần deploy để xác nhận
 	# backend production đã lên. Không có route riêng thì nó rơi vào `handle`
 	# cuối và đi về frontend — trả 404 HTML, và `curl -fsS` trong pipeline fail.
 	# Payload chỉ là {"status":"ok","env":"production"}: không có PHI, không có

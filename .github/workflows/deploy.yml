@@ -1,0 +1,143 @@
+# Deploy lên máy app (EC2) sau khi CI trên `main` xanh, rồi smoke test.
+#
+# Cấu hình một lần trong Settings > Secrets and variables > Actions:
+#   Variables
+#     APP_HOST           IP hoặc hostname máy app. Để trống = không deploy.
+#     APP_USER           user SSH (mặc định: ubuntu)
+#     APP_DIR            thư mục chứa code trên máy app (mặc định: clinical-scribe-soap)
+#     PROD_API_BASE_URL  vd. https://app.example.com — dùng cho smoke test
+#   Secrets
+#     SSH_PRIVATE_KEY    private key SSH vào máy app
+#     SSH_KNOWN_HOSTS    (khuyến nghị) dòng known_hosts của máy app, lấy bằng
+#                        `ssh-keyscan -H <APP_HOST>`. Không có thì keyscan lúc chạy.
+#
+# Trên máy app, `$APP_DIR/.env.prod` phải có sẵn (tạo bằng deploy/make-env-prod.sh);
+# workflow không bao giờ ghi đè tệp đó.
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # Không bao giờ chạy hai deploy cùng lúc, và không huỷ deploy đang chạy dở.
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: deploy
+    # Chỉ deploy khi CI của một lần push vào main xanh (không phải PR), hoặc chạy tay.
+    if: >-
+      vars.APP_HOST != '' && (
+        github.event_name == 'workflow_dispatch' || (
+          github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.event == 'push'
+        )
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: ${{ vars.PROD_API_BASE_URL }}
+    env:
+      APP_HOST: ${{ vars.APP_HOST }}
+      APP_USER: ${{ vars.APP_USER || 'ubuntu' }}
+      APP_DIR: ${{ vars.APP_DIR || 'clinical-scribe-soap' }}
+      PROD_API_BASE_URL: ${{ vars.PROD_API_BASE_URL }}
+
+    steps:
+      # Deploy ĐÚNG commit vừa pass CI, không phải đầu nhánh main lúc này: ai push
+      # vào giữa lúc CI xong và lúc deploy chạy thì production vẫn chỉ nhận code
+      # đã được test.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          if [ -z "$SSH_PRIVATE_KEY" ]; then
+            echo "::error::Thiếu secret SSH_PRIVATE_KEY."
+            exit 1
+          fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          if [ -n "$SSH_KNOWN_HOSTS" ]; then
+            printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            echo "::warning::Chưa có SSH_KNOWN_HOSTS — tin host key lấy bằng ssh-keyscan."
+            ssh-keyscan -H "$APP_HOST" > ~/.ssh/known_hosts
+          fi
+          cat >> ~/.ssh/config <<EOF
+          Host app
+            HostName $APP_HOST
+            User $APP_USER
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            ServerAliveInterval 30
+          EOF
+
+      # `git archive` chỉ xuất file TRACKED, nên .env.prod và các tệp riêng của
+      # máy chủ không bị chạm. Đổi lại: nó không xoá tệp đã bị xoá trong commit.
+      # Máy app không cần credential GitHub và không cần là git repo.
+      - name: Upload source
+        run: |
+          # shellcheck disable=SC2029  # $APP_DIR cố ý mở rộng trên runner
+          git archive --format=tar HEAD \
+            | ssh app "mkdir -p '$APP_DIR' && tar xf - -C '$APP_DIR'"
+
+      # `--env-file .env.prod` là bắt buộc: docker-compose.prod.yml khai báo các
+      # biến `${VAR:?...}`, thiếu thì compose chết ngay ở bước đọc cấu hình.
+      #
+      # `up -d --force-recreate caddy` chứ không `caddy reload`: Docker bind-mount
+      # một tệp đơn lẻ ghim theo inode; `tar` thay tệp bằng inode mới nên container
+      # vẫn thấy Caddyfile cũ. Tạo lại container là cách duy nhất để nạp bản mới.
+      - name: Build and restart stack
+        run: |
+          # shellcheck disable=SC2029  # $APP_DIR cố ý mở rộng trên runner
+          ssh app "cd '$APP_DIR' && \
+            test -f .env.prod || { echo 'Thiếu .env.prod trên máy app'; exit 1; } && \
+            docker compose -f docker-compose.prod.yml --env-file .env.prod build && \
+            docker compose -f docker-compose.prod.yml --env-file .env.prod up -d && \
+            docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --force-recreate caddy"
+
+      # Xoá image mất tag sau mỗi lần build, không thì đĩa đầy dần. Không dùng `-a`
+      # để giữ các lớp base cho lần build sau. Dọn rác không quyết định deploy.
+      - name: Prune dangling images
+        run: ssh app "docker image prune -f" || true
+
+      # Hỏi /health tới khi xanh thay vì sleep cố định: backend chạy
+      # `alembic upgrade head` trước uvicorn nên thời gian khởi động thay đổi.
+      - name: Smoke test
+        if: env.PROD_API_BASE_URL != ''
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS --max-time 10 "$PROD_API_BASE_URL/health" | grep -q '"env":"production"'; then
+              echo "Health xanh sau ~$((i * 5))s"
+              break
+            fi
+            if [ "$i" = 30 ]; then
+              echo "::error::Health không xanh sau 150s. Phản hồi cuối cùng:"
+              curl -sS -i --max-time 10 "$PROD_API_BASE_URL/health" || true
+              exit 1
+            fi
+            sleep 5
+          done
+
+          # 401 là khẳng định về phân quyền, không phải thời gian — không thử lại.
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 "$PROD_API_BASE_URL/api/v1/encounters")
+          if [ "$code" != "401" ]; then
+            echo "::error::Mong đợi HTTP 401 khi chưa đăng nhập, nhận $code"
+            exit 1
+          fi
+          echo "Smoke test thành công."
