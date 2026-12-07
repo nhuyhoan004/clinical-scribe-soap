@@ -56,7 +56,7 @@ jobs:
       # Deploy ĐÚNG commit vừa pass CI, không phải đầu nhánh main lúc này: ai push
       # vào giữa lúc CI xong và lúc deploy chạy thì production vẫn chỉ nhận code
       # đã được test.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 

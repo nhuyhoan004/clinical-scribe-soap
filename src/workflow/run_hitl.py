@@ -247,7 +247,9 @@ async def run_hitl_file(
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Chạy workflow Clinical Scribe SOAP với actionable review và missing-field HITL.")
+    parser = argparse.ArgumentParser(
+        description="Chạy workflow Clinical Scribe SOAP với actionable review và missing-field HITL."
+    )
     parser.add_argument("input", type=Path, help="Tệp transcript tiếng Việt UTF-8")
     parser.add_argument("--output", type=Path, help="Đường dẫn JSON đầu ra")
     parser.add_argument("--workflow-run-id", help="Thread/workflow ID ổn định")

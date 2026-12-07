@@ -52,9 +52,9 @@ jobs:
       DATABASE_URL: postgresql+psycopg://clinical:clinical@localhost:5432/clinical_notes
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -97,7 +97,7 @@ jobs:
 
       - name: Upload test report
         if: always() && hashFiles('pytest-report.xml') != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: pytest-report
           path: pytest-report.xml
@@ -111,9 +111,9 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
@@ -129,7 +129,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Quét lỗ hổng HIGH/CRITICAL trong dependencies và file cấu hình.
       # --exit-code 0: chỉ báo cáo, không làm đỏ build.
