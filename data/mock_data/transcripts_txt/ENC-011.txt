@@ -1,0 +1,32 @@
+Bác sĩ: Chào bác. Tôi xin xác nhận bác là Vũ Văn Nam, 37 tuổi, đúng không ạ?
+Bệnh nhân: Vâng, đúng rồi bác sĩ.
+Bác sĩ: Hôm nay bác thấy trong người thế nào?
+Bệnh nhân: Tôi đến khám vì đau ngực trái âm ỉ.
+Bác sĩ: Tình trạng đau ngực trái âm ỉ bắt đầu từ bao giờ?
+Bệnh nhân: Tôi bị khoảng hai tuần nay rồi bác sĩ.
+Bác sĩ: Trong thời gian đó, triệu chứng ảnh hưởng đến sinh hoạt và giấc ngủ của bác ra sao?
+Bệnh nhân: Ở mức khá nhiều, ảnh hưởng rõ đến sinh hoạt và giấc ngủ.
+Bác sĩ: Tôi hỏi thêm một vài biểu hiện liên quan nhé. Bác có vã mồ hôi lạnh khi đau không?
+Bệnh nhân: Có vã mồ hôi khi đau nhiều.
+Bác sĩ: Bác có khó thở khi nằm đầu thấp không?
+Bệnh nhân: Có, phải kê gối cao mới ngủ được.
+Bác sĩ: Bác hai chân có bị phù không?
+Bệnh nhân: Không thấy phù.
+Bác sĩ: Cơn đau có lan lên vai hoặc cánh tay trái không?
+Bệnh nhân: Có, đôi khi lan lên vai trái.
+Bác sĩ: Tôi đã nắm được các triệu chứng hiện tại. Trước đây bác đã được chẩn đoán bệnh nền nào chưa?
+Bệnh nhân: Tôi có tiền sử cao huyết áp, đang uống thuốc đều mỗi ngày.
+Bác sĩ: Hiện bác đang dùng những thuốc gì, kể cả thuốc uống không thường xuyên?
+Bệnh nhân: Tôi đang dùng thuốc mỡ máu theo toa cũ.
+Bác sĩ: Bác từng dị ứng với thuốc hoặc thức ăn nào chưa?
+Bệnh nhân: Không, tôi chưa từng bị dị ứng thuốc hay thức ăn gì cả.
+Bác sĩ: Tôi hỏi thêm về thói quen nhé: bác có hút thuốc hoặc uống rượu bia không?
+Bệnh nhân: Tôi không hút thuốc, thỉnh thoảng có uống rượu bia khi tiệc tùng.
+Bác sĩ: Tiếp theo, tôi sẽ nghe tim phổi và kiểm tra tuần hoàn cho bác.
+Bác sĩ: Tôi khám thấy nghe tim đều, tần số hơi nhanh, không có tiếng thổi bất thường rõ, phổi thông khí đều hai bên.
+Bác sĩ: Với những triệu chứng bác vừa mô tả, chúng ta cần kiểm tra tim mạch kỹ hơn. Tôi sẽ chỉ định điện tâm đồ, siêu âm tim và xét nghiệm men tim.
+Bệnh nhân: Vâng. Những xét nghiệm này có cần nhịn ăn không bác sĩ?
+Bác sĩ: Nhân viên y tế sẽ hướng dẫn cụ thể trước khi lấy mẫu. Trong lúc chờ kết quả, bác nên nghỉ ngơi và tránh gắng sức. Nếu các triệu chứng nặng lên hoặc xuất hiện biểu hiện bất thường, bác cần đến bệnh viện ngay.
+Bệnh nhân: Dạ, tôi hiểu rồi.
+Bác sĩ: Bác mang theo kết quả và tái khám sau một tuần để tôi xem lại kết quả xét nghiệm nhé.
+Bệnh nhân: Vâng, cảm ơn bác sĩ. Tôi sẽ quay lại đúng hẹn.

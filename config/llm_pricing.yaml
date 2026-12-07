@@ -1,0 +1,10 @@
+schema_version: "1.0"
+pricing_version: "2026-08-23"
+currency: USD
+models:
+  openai/gpt-4o-mini:
+    input_per_1m: 0.15
+    cached_input_per_1m: 0.075
+    output_per_1m: 0.60
+    effective_date: "2026-08-23"
+    source: "https://developers.openai.com/api/docs/models/gpt-4o-mini"

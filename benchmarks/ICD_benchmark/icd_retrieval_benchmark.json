@@ -1,0 +1,4561 @@
+[
+  {
+    "id": "D2N033-aci:a01",
+    "query": "Đau đầu gối phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "M25"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N033-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N033-aci.json"
+    }
+  },
+  {
+    "id": "D2N033-aci:a02",
+    "query": "Bệnh tiểu đường loại 2.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "E11.9"
+    ],
+    "acceptable_prefixes": [
+      "E11"
+    ],
+    "forbidden_codes": [
+      "E11.0",
+      "E11.1",
+      "E11.2",
+      "E11.3",
+      "E11.4",
+      "E11.5",
+      "E11.6",
+      "E11.7",
+      "E11.8"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N033-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N033-aci.json"
+    }
+  },
+  {
+    "id": "D2N034-aci:a01",
+    "query": "Đau vai trái, có khả năng do viêm gân chóp xoay.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "M75.1"
+    ],
+    "acceptable_prefixes": [
+      "M75"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N034-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N034-aci.json"
+    }
+  },
+  {
+    "id": "D2N035-aci:a01",
+    "query": "Suy tim sung huyết.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I50.0"
+    ],
+    "acceptable_prefixes": [
+      "I50"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N035-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N035-aci.json"
+    }
+  },
+  {
+    "id": "D2N035-aci:a02",
+    "query": "Tăng huyết áp.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N035-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N035-aci.json"
+    }
+  },
+  {
+    "id": "D2N035-aci:a03",
+    "query": "Bệnh thận.",
+    "query_type": "underspecified",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "N18",
+      "N28"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "insufficient_specificity",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N035-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N035-aci.json"
+    }
+  },
+  {
+    "id": "D2N036-aci:a01",
+    "query": "Hội chứng ống cổ tay hai bên.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "G56.0"
+    ],
+    "acceptable_prefixes": [
+      "G56"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N036-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N036-aci.json"
+    }
+  },
+  {
+    "id": "D2N037-aci:a01",
+    "query": "Viêm gân khuỷu tay trong hai bên.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "M77.0"
+    ],
+    "acceptable_prefixes": [
+      "M77"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N037-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N037-aci.json"
+    }
+  },
+  {
+    "id": "D2N038-aci:a01",
+    "query": "Viêm gan C.",
+    "query_type": "underspecified",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "B18"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N038-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N038-aci.json"
+    }
+  },
+  {
+    "id": "D2N039-aci:a01",
+    "query": "Tăng huyết áp, chưa được kiểm soát.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N039-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N039-aci.json"
+    }
+  },
+  {
+    "id": "D2N040-aci:a01",
+    "query": "Đau đầu.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "R51"
+    ],
+    "acceptable_prefixes": [
+      "R51"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N040-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N040-aci.json"
+    }
+  },
+  {
+    "id": "D2N040-aci:a02",
+    "query": "Ti?u ???ng lo?i 2.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "E11.9"
+    ],
+    "acceptable_prefixes": [
+      "E11"
+    ],
+    "forbidden_codes": [
+      "E10.9",
+      "E14.9",
+      "E11.0",
+      "E11.1",
+      "E11.2",
+      "E11.3",
+      "E11.4",
+      "E11.5",
+      "E11.6",
+      "E11.7",
+      "E11.8"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N040-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N040-aci.json"
+    },
+    "label_adjudication": {
+      "status": "source_corrected",
+      "reason": "source_explicitly_documents_type_2_diabetes",
+      "previous_acceptable_codes": [
+        "E14.9"
+      ]
+    }
+  },
+  {
+    "id": "D2N041-aci:a01",
+    "query": "Đau họng.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "R07.0"
+    ],
+    "acceptable_prefixes": [
+      "R07"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N041-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N041-aci.json"
+    }
+  },
+  {
+    "id": "D2N041-aci:a02",
+    "query": "Tăng huyết áp.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N041-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N041-aci.json"
+    }
+  },
+  {
+    "id": "D2N041-aci:a03",
+    "query": "Tiểu đường.",
+    "query_type": "underspecified",
+    "acceptable_codes": [
+      "E14.9"
+    ],
+    "acceptable_prefixes": [
+      "E14"
+    ],
+    "forbidden_codes": [
+      "E10.9",
+      "E11.9"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N041-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N041-aci.json"
+    }
+  },
+  {
+    "id": "D2N042-aci:a01",
+    "query": "Chấn thương dây chằng bên ngoài, mắt cá chân phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "S93.4"
+    ],
+    "acceptable_prefixes": [
+      "S93"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N042-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N042-aci.json"
+    }
+  },
+  {
+    "id": "D2N043-aci:a01",
+    "query": "Phụ thuộc nicotine.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "F17.2"
+    ],
+    "acceptable_prefixes": [
+      "F17"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N043-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N043-aci.json"
+    }
+  },
+  {
+    "id": "D2N043-aci:a02",
+    "query": "Tiểu đường loại 2.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "E11.9"
+    ],
+    "acceptable_prefixes": [
+      "E11"
+    ],
+    "forbidden_codes": [
+      "E11.0",
+      "E11.1",
+      "E11.2",
+      "E11.3",
+      "E11.4",
+      "E11.5",
+      "E11.6",
+      "E11.7",
+      "E11.8"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N043-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N043-aci.json"
+    }
+  },
+  {
+    "id": "D2N043-aci:a03",
+    "query": "Tiền sử bệnh gout.",
+    "query_type": "underspecified",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "M10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N043-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N043-aci.json"
+    },
+    "label_adjudication": {
+      "status": "family_only",
+      "reason": "catalog_requires_more_specific_code",
+      "previous_acceptable_codes": [
+        "M10.9"
+      ]
+    }
+  },
+  {
+    "id": "D2N044-aci:a01",
+    "query": "Hội chứng đau bánh chè-đùi, hai bên.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "M22.2"
+    ],
+    "acceptable_prefixes": [
+      "M22"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N044-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N044-aci.json"
+    }
+  },
+  {
+    "id": "D2N045-aci:a01",
+    "query": "Bong gân đầu gối phải.",
+    "query_type": "working_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "S83"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N045-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N045-aci.json"
+    }
+  },
+  {
+    "id": "D2N046-aci:a01",
+    "query": "Ung thư buồng trứng.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "C56"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N046-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N046-aci.json"
+    }
+  },
+  {
+    "id": "D2N047-aci:a01",
+    "query": "Khó khăn khi đi tiểu.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "R39.1"
+    ],
+    "acceptable_prefixes": [
+      "R39"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N047-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N047-aci.json"
+    }
+  },
+  {
+    "id": "D2N047-aci:a02",
+    "query": "Bệnh động mạch vành.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I25.1"
+    ],
+    "acceptable_prefixes": [
+      "I25"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N047-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N047-aci.json"
+    }
+  },
+  {
+    "id": "D2N047-aci:a03",
+    "query": "Tiểu đường.",
+    "query_type": "underspecified",
+    "acceptable_codes": [
+      "E14.9"
+    ],
+    "acceptable_prefixes": [
+      "E14"
+    ],
+    "forbidden_codes": [
+      "E10.9",
+      "E11.9"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N047-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N047-aci.json"
+    }
+  },
+  {
+    "id": "D2N048-aci:a01",
+    "query": "Cơn đau chân phải, phù hợp với gãy xương Lisfranc.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "S92"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N048-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N048-aci.json"
+    }
+  },
+  {
+    "id": "D2N049-aci:a01",
+    "query": "Sỏi thận.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "N20.0"
+    ],
+    "acceptable_prefixes": [
+      "N20"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N049-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N049-aci.json"
+    }
+  },
+  {
+    "id": "D2N049-aci:a02",
+    "query": "Tăng huyết áp.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N049-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N049-aci.json"
+    }
+  },
+  {
+    "id": "D2N049-aci:a03",
+    "query": "Tiểu đường.",
+    "query_type": "underspecified",
+    "acceptable_codes": [
+      "E14.9"
+    ],
+    "acceptable_prefixes": [
+      "E14"
+    ],
+    "forbidden_codes": [
+      "E10.9",
+      "E11.9"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N049-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N049-aci.json"
+    }
+  },
+  {
+    "id": "D2N050-aci:a01",
+    "query": "Viên sỏi thận bên phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "N20.0"
+    ],
+    "acceptable_prefixes": [
+      "N20"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N050-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N050-aci.json"
+    }
+  },
+  {
+    "id": "D2N051-aci:a01",
+    "query": "Vết loét không lành, chân phải",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "L97"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N051-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N051-aci.json"
+    }
+  },
+  {
+    "id": "D2N051-aci:a02",
+    "query": "Bệnh tiểu đường",
+    "query_type": "underspecified",
+    "acceptable_codes": [
+      "E14.9"
+    ],
+    "acceptable_prefixes": [
+      "E14"
+    ],
+    "forbidden_codes": [
+      "E10.9",
+      "E11.9"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N051-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N051-aci.json"
+    }
+  },
+  {
+    "id": "D2N051-aci:a03",
+    "query": "Bệnh động mạch vành",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I25.1"
+    ],
+    "acceptable_prefixes": [
+      "I25"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N051-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N051-aci.json"
+    }
+  },
+  {
+    "id": "D2N052-aci:a01",
+    "query": "Sỏi thận, bên phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "N20.0"
+    ],
+    "acceptable_prefixes": [
+      "N20"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N052-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N052-aci.json"
+    }
+  },
+  {
+    "id": "D2N053-aci:a01",
+    "query": "Bệnh vẩy nến da đầu.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "L40.9"
+    ],
+    "acceptable_prefixes": [
+      "L40"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N053-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N053-aci.json"
+    }
+  },
+  {
+    "id": "D2N054-aci:a01",
+    "query": "Đau chân phải, do gãy xương Lisfranc.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "S92"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N054-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N054-aci.json"
+    }
+  },
+  {
+    "id": "D2N055-aci:a01",
+    "query": "Cơn co giật tạm thời.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "R56.8"
+    ],
+    "acceptable_prefixes": [
+      "R56"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N055-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N055-aci.json"
+    }
+  },
+  {
+    "id": "D2N056-aci:a01",
+    "query": "Nhiễm trùng phổi tái phát.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "J67.9"
+    ],
+    "acceptable_prefixes": [
+      "J67"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N056-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N056-aci.json"
+    }
+  },
+  {
+    "id": "D2N057-aci:a01",
+    "query": "Cứng khớp ngón chân cái ở chân phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "M20.2"
+    ],
+    "acceptable_prefixes": [
+      "M20"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N057-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N057-aci.json"
+    }
+  },
+  {
+    "id": "D2N058-aci:a01",
+    "query": "Bệnh mạch vành.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I25.1"
+    ],
+    "acceptable_prefixes": [
+      "I25"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N058-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N058-aci.json"
+    }
+  },
+  {
+    "id": "D2N058-aci:a02",
+    "query": "Suy chức năng tâm thất trái mới giảm và hở van hai lá vừa phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "I34"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N058-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N058-aci.json"
+    }
+  },
+  {
+    "id": "D2N058-aci:a03",
+    "query": "Tăng huyết áp.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N058-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N058-aci.json"
+    }
+  },
+  {
+    "id": "D2N059-aci:a01",
+    "query": "Hen suyễn.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "J45.9"
+    ],
+    "acceptable_prefixes": [
+      "J45"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N059-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N059-aci.json"
+    }
+  },
+  {
+    "id": "D2N059-aci:a02",
+    "query": "Tâm trạng.",
+    "query_type": "underspecified",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "R45",
+      "F39"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "insufficient_specificity",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N059-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N059-aci.json"
+    }
+  },
+  {
+    "id": "D2N060-aci:a01",
+    "query": "Gãy xương Lisfranc, chân trái.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "S92"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N060-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N060-aci.json"
+    }
+  },
+  {
+    "id": "D2N061-aci:a01",
+    "query": "Đau đầu gối bên phải, có thể bị căng dây chằng bên trong.",
+    "query_type": "working_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "S83"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N061-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N061-aci.json"
+    }
+  },
+  {
+    "id": "D2N062-aci:a01",
+    "query": "Viêm thực quản cấp tính.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "K20"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N062-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N062-aci.json"
+    }
+  },
+  {
+    "id": "D2N063-aci:a01",
+    "query": "Khó thở.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "R06.0"
+    ],
+    "acceptable_prefixes": [
+      "R06"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N063-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N063-aci.json"
+    }
+  },
+  {
+    "id": "D2N063-aci:a02",
+    "query": "Tiểu đường loại 2.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "E11.9"
+    ],
+    "acceptable_prefixes": [
+      "E11"
+    ],
+    "forbidden_codes": [
+      "E11.0",
+      "E11.1",
+      "E11.2",
+      "E11.3",
+      "E11.4",
+      "E11.5",
+      "E11.6",
+      "E11.7",
+      "E11.8"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N063-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N063-aci.json"
+    }
+  },
+  {
+    "id": "D2N063-aci:a03",
+    "query": "Đau lưng.",
+    "query_type": "underspecified",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "M54"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N063-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N063-aci.json"
+    },
+    "label_adjudication": {
+      "status": "family_only",
+      "reason": "catalog_requires_more_specific_code",
+      "previous_acceptable_codes": [
+        "M54.5"
+      ]
+    }
+  },
+  {
+    "id": "D2N064-aci:a01",
+    "query": "Chấn thương mắt cá chân trái của phức hợp dây chằng bên ngoài.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "S93.4"
+    ],
+    "acceptable_prefixes": [
+      "S93"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N064-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N064-aci.json"
+    }
+  },
+  {
+    "id": "D2N065-aci:a01",
+    "query": "Chấn thương mắt cá chân phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "S93.4"
+    ],
+    "acceptable_prefixes": [
+      "S93"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N065-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N065-aci.json"
+    }
+  },
+  {
+    "id": "D2N066-aci:a01",
+    "query": "Đau thắt lưng.",
+    "query_type": "underspecified",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "M54"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N066-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N066-aci.json"
+    },
+    "label_adjudication": {
+      "status": "family_only",
+      "reason": "catalog_requires_more_specific_code",
+      "previous_acceptable_codes": [
+        "M54.5"
+      ]
+    }
+  },
+  {
+    "id": "D2N066-aci:a02",
+    "query": "Bệnh tiểu đường.",
+    "query_type": "underspecified",
+    "acceptable_codes": [
+      "E14.9"
+    ],
+    "acceptable_prefixes": [
+      "E14"
+    ],
+    "forbidden_codes": [
+      "E10.9",
+      "E11.9"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N066-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N066-aci.json"
+    }
+  },
+  {
+    "id": "D2N066-aci:a03",
+    "query": "Tăng huyết áp.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N066-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N066-aci.json"
+    }
+  },
+  {
+    "id": "D2N067-aci:a01",
+    "query": "Căng dây chằng chéo sau đầu gối phải.",
+    "query_type": "working_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "S83"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "train",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N067-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N067-aci.json"
+    }
+  },
+  {
+    "id": "D2N077-aci:a01",
+    "query": "Gãy xương Colles cổ tay phải.",
+    "query_type": "underspecified",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "S52"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "valid",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N077-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N077-aci.json"
+    },
+    "label_adjudication": {
+      "status": "family_only",
+      "reason": "catalog_requires_more_specific_code",
+      "previous_acceptable_codes": [
+        "S52.5"
+      ]
+    }
+  },
+  {
+    "id": "D2N078-aci:a01",
+    "query": "Chấn thương dây chằng chéo trong đầu gối phải.",
+    "query_type": "working_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "S83"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "valid",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N078-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N078-aci.json"
+    }
+  },
+  {
+    "id": "D2N078-aci:a02",
+    "query": "Tăng huyết áp.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "valid",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N078-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N078-aci.json"
+    }
+  },
+  {
+    "id": "D2N079-aci:a01",
+    "query": "Đau vai trái, có khả năng do viêm gân của cơ vai.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "M75.1"
+    ],
+    "acceptable_prefixes": [
+      "M75"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "valid",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N079-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N079-aci.json"
+    }
+  },
+  {
+    "id": "D2N080-aci:a01",
+    "query": "Đau đầu gối bên trái.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "M25"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "valid",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N080-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N080-aci.json"
+    }
+  },
+  {
+    "id": "D2N080-aci:a02",
+    "query": "Tăng huyết áp.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "valid",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N080-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N080-aci.json"
+    }
+  },
+  {
+    "id": "D2N080-aci:a03",
+    "query": "Tiểu đường loại 2.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "E11.9"
+    ],
+    "acceptable_prefixes": [
+      "E11"
+    ],
+    "forbidden_codes": [
+      "E11.0",
+      "E11.1",
+      "E11.2",
+      "E11.3",
+      "E11.4",
+      "E11.5",
+      "E11.6",
+      "E11.7",
+      "E11.8"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "valid",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N080-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N080-aci.json"
+    }
+  },
+  {
+    "id": "D2N081-aci:a01",
+    "query": "Ung thư phổi không tế bào nhỏ giai đoạn III.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "C34"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "valid",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N081-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N081-aci.json"
+    }
+  },
+  {
+    "id": "D2N081-aci:a02",
+    "query": "Viêm phổi do xạ trị.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "J70.0"
+    ],
+    "acceptable_prefixes": [
+      "J70"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "valid",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N081-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N081-aci.json"
+    }
+  },
+  {
+    "id": "D2N081-aci:a03",
+    "query": "Nuốt đau.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "R13"
+    ],
+    "acceptable_prefixes": [
+      "R13"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "valid",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N081-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N081-aci.json"
+    }
+  },
+  {
+    "id": "D2N082-aci:a01",
+    "query": "Thiếu IgA.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "D80.2"
+    ],
+    "acceptable_prefixes": [
+      "D80"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "valid",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N082-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N082-aci.json"
+    }
+  },
+  {
+    "id": "D2N083-aci:a01",
+    "query": "Viêm mỏm khuỷu trong bên phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "M77.0"
+    ],
+    "acceptable_prefixes": [
+      "M77"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "valid",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N083-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N083-aci.json"
+    }
+  },
+  {
+    "id": "D2N084-aci:a01",
+    "query": "CHF.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I50.0"
+    ],
+    "acceptable_prefixes": [
+      "I50"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "valid",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N084-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N084-aci.json"
+    }
+  },
+  {
+    "id": "D2N084-aci:a02",
+    "query": "Tăng huyết áp.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "valid",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N084-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N084-aci.json"
+    }
+  },
+  {
+    "id": "D2N084-aci:a03",
+    "query": "Tiếng thổi tâm thu.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "R01.1"
+    ],
+    "acceptable_prefixes": [
+      "R01"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "valid",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N084-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N084-aci.json"
+    }
+  },
+  {
+    "id": "D2N085-aci:a01",
+    "query": "Sỏi thận cấp tính.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "N20.0"
+    ],
+    "acceptable_prefixes": [
+      "N20"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "valid",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N085-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N085-aci.json"
+    }
+  },
+  {
+    "id": "D2N086-aci:a01",
+    "query": "Vết loét không lành trên bàn chân tiểu đường bên phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "E11.5"
+    ],
+    "acceptable_prefixes": [
+      "E11"
+    ],
+    "forbidden_codes": [
+      "E11.9"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "valid",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N086-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N086-aci.json"
+    }
+  },
+  {
+    "id": "D2N087-aci:a01",
+    "query": "Vết côn trùng cắn.",
+    "query_type": "underspecified",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "W57"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "valid",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N087-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N087-aci.json"
+    },
+    "forbidden_primary_codes": [
+      "W57"
+    ],
+    "label_adjudication": {
+      "status": "family_only",
+      "reason": "catalog_not_allowed_as_primary",
+      "previous_acceptable_codes": [
+        "W57"
+      ]
+    }
+  },
+  {
+    "id": "D2N087-aci:a02",
+    "query": "Huyết áp cao.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "valid",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N087-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N087-aci.json"
+    }
+  },
+  {
+    "id": "D2N087-aci:a03",
+    "query": "Tiểu đường loại 2.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "E11.9"
+    ],
+    "acceptable_prefixes": [
+      "E11"
+    ],
+    "forbidden_codes": [
+      "E11.0",
+      "E11.1",
+      "E11.2",
+      "E11.3",
+      "E11.4",
+      "E11.5",
+      "E11.6",
+      "E11.7",
+      "E11.8"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "valid",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N087-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N087-aci.json"
+    }
+  },
+  {
+    "id": "D2N106-aci:a01",
+    "query": "Hen phế quản dị ứng mới được chẩn đoán.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "J45.0"
+    ],
+    "acceptable_prefixes": [
+      "J45"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N106-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N106-aci.json"
+    }
+  },
+  {
+    "id": "D2N107-aci:a01",
+    "query": "Chấn thương lưng dưới.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "S39"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N107-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N107-aci.json"
+    }
+  },
+  {
+    "id": "D2N108-aci:a01",
+    "query": "Vết loét chân tiểu đường bên phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "E11.5"
+    ],
+    "acceptable_prefixes": [
+      "E11"
+    ],
+    "forbidden_codes": [
+      "E11.9"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N108-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N108-aci.json"
+    }
+  },
+  {
+    "id": "D2N109-aci:a01",
+    "query": "Đau mắt cá chân trái.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "S93.4"
+    ],
+    "acceptable_prefixes": [
+      "S93"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N109-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N109-aci.json"
+    }
+  },
+  {
+    "id": "D2N109-aci:a02",
+    "query": "Tiểu đường loại 2.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "E11.9"
+    ],
+    "acceptable_prefixes": [
+      "E11"
+    ],
+    "forbidden_codes": [
+      "E11.0",
+      "E11.1",
+      "E11.2",
+      "E11.3",
+      "E11.4",
+      "E11.5",
+      "E11.6",
+      "E11.7",
+      "E11.8"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N109-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N109-aci.json"
+    }
+  },
+  {
+    "id": "D2N109-aci:a03",
+    "query": "Tăng huyết áp.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N109-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N109-aci.json"
+    }
+  },
+  {
+    "id": "D2N110-aci:a01",
+    "query": "Loét chân tiểu đường bên phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "E11.5"
+    ],
+    "acceptable_prefixes": [
+      "E11"
+    ],
+    "forbidden_codes": [
+      "E11.9"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N110-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N110-aci.json"
+    }
+  },
+  {
+    "id": "D2N111-aci:a01",
+    "query": "Đau đầu gối phải, chấn thương dây chằng bên ngoài.",
+    "query_type": "working_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "S83"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N111-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N111-aci.json"
+    }
+  },
+  {
+    "id": "D2N111-aci:a02",
+    "query": "Huyết áp cao.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N111-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N111-aci.json"
+    }
+  },
+  {
+    "id": "D2N111-aci:a03",
+    "query": "Tiểu đường loại 2.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "E11.9"
+    ],
+    "acceptable_prefixes": [
+      "E11"
+    ],
+    "forbidden_codes": [
+      "E11.0",
+      "E11.1",
+      "E11.2",
+      "E11.3",
+      "E11.4",
+      "E11.5",
+      "E11.6",
+      "E11.7",
+      "E11.8"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N111-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N111-aci.json"
+    }
+  },
+  {
+    "id": "D2N112-aci:a01",
+    "query": "Thoát vị đĩa đệm cấp tính ở L4-5 với chèn ép rễ thần kinh.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "M51.1"
+    ],
+    "acceptable_prefixes": [
+      "M51"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N112-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N112-aci.json"
+    }
+  },
+  {
+    "id": "D2N113-aci:a01",
+    "query": "Viêm gan C.",
+    "query_type": "underspecified",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "B18"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N113-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N113-aci.json"
+    }
+  },
+  {
+    "id": "D2N114-aci:a01",
+    "query": "Cơn đau đầu, lo ngại về tăng áp lực nội sọ vô căn.",
+    "query_type": "working_diagnosis",
+    "acceptable_codes": [
+      "G93.2"
+    ],
+    "acceptable_prefixes": [
+      "G93"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N114-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N114-aci.json"
+    }
+  },
+  {
+    "id": "D2N115-aci:a01",
+    "query": "Căng cổ.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "S16"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N115-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N115-aci.json"
+    }
+  },
+  {
+    "id": "D2N116-aci:a01",
+    "query": "Bệnh lý gân chóp xoay vai bên phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "M75.1"
+    ],
+    "acceptable_prefixes": [
+      "M75"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N116-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N116-aci.json"
+    }
+  },
+  {
+    "id": "D2N116-aci:a02",
+    "query": "Đau ở cả hai chân.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "M79"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N116-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N116-aci.json"
+    }
+  },
+  {
+    "id": "D2N117-aci:a01",
+    "query": "Viêm gân bên ngoài cấp tính ở khuỷu tay phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "M77.1"
+    ],
+    "acceptable_prefixes": [
+      "M77"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N117-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N117-aci.json"
+    }
+  },
+  {
+    "id": "D2N117-aci:a02",
+    "query": "Tiểu đường loại 2.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "E11.9"
+    ],
+    "acceptable_prefixes": [
+      "E11"
+    ],
+    "forbidden_codes": [
+      "E11.0",
+      "E11.1",
+      "E11.2",
+      "E11.3",
+      "E11.4",
+      "E11.5",
+      "E11.6",
+      "E11.7",
+      "E11.8"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N117-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N117-aci.json"
+    }
+  },
+  {
+    "id": "D2N117-aci:a03",
+    "query": "Hen suyễn nhẹ cấp tính từng cơn.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "J45.9"
+    ],
+    "acceptable_prefixes": [
+      "J45"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N117-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N117-aci.json"
+    }
+  },
+  {
+    "id": "D2N118-aci:a01",
+    "query": "Sỏi thận.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "N20.0"
+    ],
+    "acceptable_prefixes": [
+      "N20"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N118-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N118-aci.json"
+    }
+  },
+  {
+    "id": "D2N118-aci:a02",
+    "query": "Cao huyết áp.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N118-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N118-aci.json"
+    }
+  },
+  {
+    "id": "D2N118-aci:a03",
+    "query": "Ti?u ???ng lo?i 2.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "E11.9"
+    ],
+    "acceptable_prefixes": [
+      "E11"
+    ],
+    "forbidden_codes": [
+      "E10.9",
+      "E14.9",
+      "E11.0",
+      "E11.1",
+      "E11.2",
+      "E11.3",
+      "E11.4",
+      "E11.5",
+      "E11.6",
+      "E11.7",
+      "E11.8"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N118-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N118-aci.json"
+    },
+    "label_adjudication": {
+      "status": "source_corrected",
+      "reason": "source_explicitly_documents_type_2_diabetes",
+      "previous_acceptable_codes": [
+        "E14.9"
+      ]
+    }
+  },
+  {
+    "id": "D2N118-aci:a04",
+    "query": "Mất ngủ.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "G47.0"
+    ],
+    "acceptable_prefixes": [
+      "G47"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N118-aci",
+      "section": "assessment",
+      "assessment_index": 4,
+      "source_file": "D2N118-aci.json"
+    }
+  },
+  {
+    "id": "D2N119-aci:a01",
+    "query": "Hen suyễn trung bình.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "J45.9"
+    ],
+    "acceptable_prefixes": [
+      "J45"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N119-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N119-aci.json"
+    }
+  },
+  {
+    "id": "D2N120-aci:a01",
+    "query": "Thoát vị đĩa đệm L4-5 với chứng đau thần kinh.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "M51.1"
+    ],
+    "acceptable_prefixes": [
+      "M51"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N120-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N120-aci.json"
+    }
+  },
+  {
+    "id": "D2N121-aci:a01",
+    "query": "Đau đầu gối phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "M25"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N121-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N121-aci.json"
+    }
+  },
+  {
+    "id": "D2N121-aci:a02",
+    "query": "Tăng huyết áp.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N121-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N121-aci.json"
+    }
+  },
+  {
+    "id": "D2N121-aci:a03",
+    "query": "Chăm sóc sức khỏe dự phòng.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "Z00.0"
+    ],
+    "acceptable_prefixes": [
+      "Z00"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N121-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N121-aci.json"
+    }
+  },
+  {
+    "id": "D2N122-aci:a01",
+    "query": "Nốt phổi thùy trên bên phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "R91"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N122-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N122-aci.json"
+    }
+  },
+  {
+    "id": "D2N122-aci:a02",
+    "query": "Viêm khớp dạng thấp.",
+    "query_type": "underspecified",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "M06"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N122-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N122-aci.json"
+    },
+    "label_adjudication": {
+      "status": "family_only",
+      "reason": "catalog_requires_more_specific_code",
+      "previous_acceptable_codes": [
+        "M06.9"
+      ]
+    }
+  },
+  {
+    "id": "D2N123-aci:a01",
+    "query": "Khó nuốt.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "R13"
+    ],
+    "acceptable_prefixes": [
+      "R13"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N123-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N123-aci.json"
+    }
+  },
+  {
+    "id": "D2N123-aci:a02",
+    "query": "Bệnh tiểu đường.",
+    "query_type": "underspecified",
+    "acceptable_codes": [
+      "E14.9"
+    ],
+    "acceptable_prefixes": [
+      "E14"
+    ],
+    "forbidden_codes": [
+      "E10.9",
+      "E11.9"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N123-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N123-aci.json"
+    }
+  },
+  {
+    "id": "D2N123-aci:a03",
+    "query": "Huyết áp cao.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N123-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N123-aci.json"
+    }
+  },
+  {
+    "id": "D2N124-aci:a01",
+    "query": "Gãy xương mác bên ngoài phải.",
+    "query_type": "underspecified",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "S82"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N124-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N124-aci.json"
+    },
+    "label_adjudication": {
+      "status": "family_only",
+      "reason": "catalog_requires_more_specific_code",
+      "previous_acceptable_codes": [
+        "S82.6"
+      ]
+    }
+  },
+  {
+    "id": "D2N125-aci:a01",
+    "query": "Đau dây thần kinh sinh ba.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "G50.0"
+    ],
+    "acceptable_prefixes": [
+      "G50"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N125-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N125-aci.json"
+    }
+  },
+  {
+    "id": "D2N126-aci:a01",
+    "query": "Đau đầu gối phải, có khả năng rách ACL.",
+    "query_type": "working_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "S83"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N126-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N126-aci.json"
+    }
+  },
+  {
+    "id": "D2N127-aci:a01",
+    "query": "Căng cổ.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "S16"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskB_test1",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N127-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N127-aci.json"
+    }
+  },
+  {
+    "id": "D2N146-aci:a01",
+    "query": "Viêm túi mật nhẹ với sỏi mật.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "K80.1"
+    ],
+    "acceptable_prefixes": [
+      "K80"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N146-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N146-aci.json"
+    }
+  },
+  {
+    "id": "D2N146-aci:a02",
+    "query": "tiểu đường loại 2.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "E11.9"
+    ],
+    "acceptable_prefixes": [
+      "E11"
+    ],
+    "forbidden_codes": [
+      "E11.0",
+      "E11.1",
+      "E11.2",
+      "E11.3",
+      "E11.4",
+      "E11.5",
+      "E11.6",
+      "E11.7",
+      "E11.8"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N146-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N146-aci.json"
+    }
+  },
+  {
+    "id": "D2N147-aci:a01",
+    "query": "Gãy khớp cùng-đòn cấp tính vai phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "S43.1"
+    ],
+    "acceptable_prefixes": [
+      "S43"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N147-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N147-aci.json"
+    }
+  },
+  {
+    "id": "D2N148-aci:a01",
+    "query": "Đau thắt lưng, có thể là thoát vị đĩa cấp tính.",
+    "query_type": "working_diagnosis",
+    "acceptable_codes": [
+      "M51.2"
+    ],
+    "acceptable_prefixes": [
+      "M51"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N148-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N148-aci.json"
+    }
+  },
+  {
+    "id": "D2N149-aci:a01",
+    "query": "Khó thở.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "R06.0"
+    ],
+    "acceptable_prefixes": [
+      "R06"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N149-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N149-aci.json"
+    }
+  },
+  {
+    "id": "D2N149-aci:a02",
+    "query": "Tiểu đường.",
+    "query_type": "underspecified",
+    "acceptable_codes": [
+      "E14.9"
+    ],
+    "acceptable_prefixes": [
+      "E14"
+    ],
+    "forbidden_codes": [
+      "E10.9",
+      "E11.9"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N149-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N149-aci.json"
+    }
+  },
+  {
+    "id": "D2N149-aci:a03",
+    "query": "Tăng huyết áp.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N149-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N149-aci.json"
+    }
+  },
+  {
+    "id": "D2N150-aci:a01",
+    "query": "Đau đầu gối phải, có thể là rách dây chằng chéo trước.",
+    "query_type": "working_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "S83"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N150-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N150-aci.json"
+    }
+  },
+  {
+    "id": "D2N151-aci:a01",
+    "query": "Đau khuỷu tay phải, nhất quán với viêm gân trong.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "M77.0"
+    ],
+    "acceptable_prefixes": [
+      "M77"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N151-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N151-aci.json"
+    }
+  },
+  {
+    "id": "D2N151-aci:a02",
+    "query": "Bệnh tiểu đường loại 2.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "E11.9"
+    ],
+    "acceptable_prefixes": [
+      "E11"
+    ],
+    "forbidden_codes": [
+      "E11.0",
+      "E11.1",
+      "E11.2",
+      "E11.3",
+      "E11.4",
+      "E11.5",
+      "E11.6",
+      "E11.7",
+      "E11.8"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N151-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N151-aci.json"
+    }
+  },
+  {
+    "id": "D2N151-aci:a03",
+    "query": "Tăng huyết áp.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N151-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N151-aci.json"
+    }
+  },
+  {
+    "id": "D2N152-aci:a01",
+    "query": "Đau thắt lưng.",
+    "query_type": "underspecified",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "M54"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N152-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N152-aci.json"
+    },
+    "label_adjudication": {
+      "status": "family_only",
+      "reason": "catalog_requires_more_specific_code",
+      "previous_acceptable_codes": [
+        "M54.5"
+      ]
+    }
+  },
+  {
+    "id": "D2N152-aci:a02",
+    "query": "Tiểu đường.",
+    "query_type": "underspecified",
+    "acceptable_codes": [
+      "E14.9"
+    ],
+    "acceptable_prefixes": [
+      "E14"
+    ],
+    "forbidden_codes": [
+      "E10.9",
+      "E11.9"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N152-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N152-aci.json"
+    }
+  },
+  {
+    "id": "D2N153-aci:a01",
+    "query": "Chấn thương dây chằng bên ngoài đầu gối phải.",
+    "query_type": "working_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "S83"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N153-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N153-aci.json"
+    }
+  },
+  {
+    "id": "D2N154-aci:a01",
+    "query": "Viêm gân Achilles bên phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "M76.6"
+    ],
+    "acceptable_prefixes": [
+      "M76"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N154-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N154-aci.json"
+    }
+  },
+  {
+    "id": "D2N155-aci:a01",
+    "query": "Vết loét chân tiểu đường bên phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "E11.5"
+    ],
+    "acceptable_prefixes": [
+      "E11"
+    ],
+    "forbidden_codes": [
+      "E11.9"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N155-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N155-aci.json"
+    }
+  },
+  {
+    "id": "D2N156-aci:a01",
+    "query": "Bệnh mạch vành.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I25.1"
+    ],
+    "acceptable_prefixes": [
+      "I25"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N156-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N156-aci.json"
+    }
+  },
+  {
+    "id": "D2N156-aci:a02",
+    "query": "Suy chức năng tâm thất trái mới giảm và hở van hai lá vừa.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "I34"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N156-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N156-aci.json"
+    }
+  },
+  {
+    "id": "D2N156-aci:a03",
+    "query": "Suy tim cấp.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I50.9"
+    ],
+    "acceptable_prefixes": [
+      "I50"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N156-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N156-aci.json"
+    }
+  },
+  {
+    "id": "D2N156-aci:a04",
+    "query": "Tăng huyết áp.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N156-aci",
+      "section": "assessment",
+      "assessment_index": 4,
+      "source_file": "D2N156-aci.json"
+    }
+  },
+  {
+    "id": "D2N156-aci:a05",
+    "query": "Tiểu đường loại 2.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "E11.9"
+    ],
+    "acceptable_prefixes": [
+      "E11"
+    ],
+    "forbidden_codes": [
+      "E11.0",
+      "E11.1",
+      "E11.2",
+      "E11.3",
+      "E11.4",
+      "E11.5",
+      "E11.6",
+      "E11.7",
+      "E11.8"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N156-aci",
+      "section": "assessment",
+      "assessment_index": 5,
+      "source_file": "D2N156-aci.json"
+    }
+  },
+  {
+    "id": "D2N157-aci:a01",
+    "query": "Bệnh động mạch vành.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I25.1"
+    ],
+    "acceptable_prefixes": [
+      "I25"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N157-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N157-aci.json"
+    }
+  },
+  {
+    "id": "D2N157-aci:a02",
+    "query": "Bệnh thận mạn giai đoạn 3.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "N18.3"
+    ],
+    "acceptable_prefixes": [
+      "N18"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N157-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N157-aci.json"
+    }
+  },
+  {
+    "id": "D2N157-aci:a03",
+    "query": "Tiểu đường.",
+    "query_type": "underspecified",
+    "acceptable_codes": [
+      "E14.9"
+    ],
+    "acceptable_prefixes": [
+      "E14"
+    ],
+    "forbidden_codes": [
+      "E10.9",
+      "E11.9"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N157-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N157-aci.json"
+    }
+  },
+  {
+    "id": "D2N157-aci:a04",
+    "query": "Trầm cảm nhẹ:",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "F32.0"
+    ],
+    "acceptable_prefixes": [
+      "F32"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N157-aci",
+      "section": "assessment",
+      "assessment_index": 4,
+      "source_file": "D2N157-aci.json"
+    }
+  },
+  {
+    "id": "D2N158-aci:a01",
+    "query": "Đau bụng.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "R10.4"
+    ],
+    "acceptable_prefixes": [
+      "R10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N158-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N158-aci.json"
+    }
+  },
+  {
+    "id": "D2N158-aci:a02",
+    "query": "Tiểu đường loại 2.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "E11.9"
+    ],
+    "acceptable_prefixes": [
+      "E11"
+    ],
+    "forbidden_codes": [
+      "E11.0",
+      "E11.1",
+      "E11.2",
+      "E11.3",
+      "E11.4",
+      "E11.5",
+      "E11.6",
+      "E11.7",
+      "E11.8"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N158-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N158-aci.json"
+    }
+  },
+  {
+    "id": "D2N158-aci:a03",
+    "query": "Hen suyễn.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "J45.9"
+    ],
+    "acceptable_prefixes": [
+      "J45"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N158-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N158-aci.json"
+    }
+  },
+  {
+    "id": "D2N159-aci:a01",
+    "query": "Hội chứng ống cổ tay bên phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "G56.0"
+    ],
+    "acceptable_prefixes": [
+      "G56"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N159-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N159-aci.json"
+    }
+  },
+  {
+    "id": "D2N160-aci:a01",
+    "query": "Vết bầm khuỷu tay bên phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "S50.0"
+    ],
+    "acceptable_prefixes": [
+      "S50"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N160-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N160-aci.json"
+    }
+  },
+  {
+    "id": "D2N160-aci:a02",
+    "query": "Tăng huyết áp.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N160-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N160-aci.json"
+    }
+  },
+  {
+    "id": "D2N160-aci:a03",
+    "query": "Tiểu đường.",
+    "query_type": "underspecified",
+    "acceptable_codes": [
+      "E14.9"
+    ],
+    "acceptable_prefixes": [
+      "E14"
+    ],
+    "forbidden_codes": [
+      "E10.9",
+      "E11.9"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N160-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N160-aci.json"
+    }
+  },
+  {
+    "id": "D2N161-aci:a01",
+    "query": "Suy tim sung huyết.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I50.0"
+    ],
+    "acceptable_prefixes": [
+      "I50"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N161-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N161-aci.json"
+    }
+  },
+  {
+    "id": "D2N161-aci:a02",
+    "query": "Tăng huyết áp.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N161-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N161-aci.json"
+    }
+  },
+  {
+    "id": "D2N161-aci:a03",
+    "query": "Bệnh thận.",
+    "query_type": "underspecified",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "N18",
+      "N28"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "insufficient_specificity",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N161-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N161-aci.json"
+    }
+  },
+  {
+    "id": "D2N162-aci:a01",
+    "query": "Chấn thương mắt cá chân phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "S93.4"
+    ],
+    "acceptable_prefixes": [
+      "S93"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N162-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N162-aci.json"
+    }
+  },
+  {
+    "id": "D2N163-aci:a01",
+    "query": "Cholesterol cao.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "E78.5"
+    ],
+    "acceptable_prefixes": [
+      "E78"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N163-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N163-aci.json"
+    }
+  },
+  {
+    "id": "D2N164-aci:a01",
+    "query": "Đau ngực.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "R07.4"
+    ],
+    "acceptable_prefixes": [
+      "R07"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N164-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N164-aci.json"
+    }
+  },
+  {
+    "id": "D2N164-aci:a02",
+    "query": "Bệnh tiểu đường loại 2.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "E11.9"
+    ],
+    "acceptable_prefixes": [
+      "E11"
+    ],
+    "forbidden_codes": [
+      "E11.0",
+      "E11.1",
+      "E11.2",
+      "E11.3",
+      "E11.4",
+      "E11.5",
+      "E11.6",
+      "E11.7",
+      "E11.8"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N164-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N164-aci.json"
+    }
+  },
+  {
+    "id": "D2N164-aci:a03",
+    "query": "Huyết áp cao.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N164-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N164-aci.json"
+    }
+  },
+  {
+    "id": "D2N165-aci:a01",
+    "query": "Hội chứng đau xương bánh chè hai bên.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "M22.2"
+    ],
+    "acceptable_prefixes": [
+      "M22"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N165-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N165-aci.json"
+    }
+  },
+  {
+    "id": "D2N166-aci:a01",
+    "query": "Đau lưng thắt lưng tại không gian đĩa L4-5 do một đĩa thoát vị với triệu chứng thần kinh.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "M51.1"
+    ],
+    "acceptable_prefixes": [
+      "M51"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N166-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N166-aci.json"
+    }
+  },
+  {
+    "id": "D2N167-aci:a01",
+    "query": "Cơn đau đầu gối trái, có thể là chấn thương dây chằng bên trong (MCL).",
+    "query_type": "working_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "S83"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clinicalnlp_taskC_test2",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N167-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N167-aci.json"
+    }
+  },
+  {
+    "id": "D2N186-aci:a01",
+    "query": "Đau thắt lưng, bên trái.",
+    "query_type": "underspecified",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "M54"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N186-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N186-aci.json"
+    },
+    "label_adjudication": {
+      "status": "family_only",
+      "reason": "catalog_requires_more_specific_code",
+      "previous_acceptable_codes": [
+        "M54.5"
+      ]
+    }
+  },
+  {
+    "id": "D2N187-aci:a01",
+    "query": "Thoái hóa hoàng điểm liên quan đến tuổi thể tân mạch.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "H35.3"
+    ],
+    "acceptable_prefixes": [
+      "H35"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N187-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N187-aci.json"
+    }
+  },
+  {
+    "id": "D2N188-aci:a01",
+    "query": "Chấn thương mắt cá chân bên phải cấp tính.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "S93.4"
+    ],
+    "acceptable_prefixes": [
+      "S93"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N188-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N188-aci.json"
+    }
+  },
+  {
+    "id": "D2N189-aci:a01",
+    "query": "Nhồi máu cơ tim thành dưới.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I21.1"
+    ],
+    "acceptable_prefixes": [
+      "I21"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N189-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N189-aci.json"
+    }
+  },
+  {
+    "id": "D2N190-aci:a01",
+    "query": "ĐAU ĐẦU GỐI PHẢI, có thể là chấn thương dây chằng chéo sau.",
+    "query_type": "working_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "S83"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N190-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N190-aci.json"
+    }
+  },
+  {
+    "id": "D2N191-aci:a01",
+    "query": "Đau cánh tay trái.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "M79"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N191-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N191-aci.json"
+    }
+  },
+  {
+    "id": "D2N192-aci:a01",
+    "query": "Đau bụng.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "R10.4"
+    ],
+    "acceptable_prefixes": [
+      "R10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N192-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N192-aci.json"
+    }
+  },
+  {
+    "id": "D2N192-aci:a02",
+    "query": "Đau nửa đầu.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "G43.9"
+    ],
+    "acceptable_prefixes": [
+      "G43"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N192-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N192-aci.json"
+    }
+  },
+  {
+    "id": "D2N192-aci:a03",
+    "query": "Tăng huyết áp.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N192-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N192-aci.json"
+    }
+  },
+  {
+    "id": "D2N193-aci:a01",
+    "query": "Cơn ho.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "R05"
+    ],
+    "acceptable_prefixes": [
+      "R05"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N193-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N193-aci.json"
+    }
+  },
+  {
+    "id": "D2N193-aci:a02",
+    "query": "Bệnh tiểu đường loại 2.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "E11.9"
+    ],
+    "acceptable_prefixes": [
+      "E11"
+    ],
+    "forbidden_codes": [
+      "E11.0",
+      "E11.1",
+      "E11.2",
+      "E11.3",
+      "E11.4",
+      "E11.5",
+      "E11.6",
+      "E11.7",
+      "E11.8"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N193-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N193-aci.json"
+    }
+  },
+  {
+    "id": "D2N193-aci:a03",
+    "query": "Tăng huyết áp.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N193-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N193-aci.json"
+    }
+  },
+  {
+    "id": "D2N194-aci:a01",
+    "query": "Đau vai trái.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "M25"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N194-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N194-aci.json"
+    }
+  },
+  {
+    "id": "D2N195-aci:a01",
+    "query": "Căng dây chằng MCL đầu gối phải.",
+    "query_type": "working_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "S83"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N195-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N195-aci.json"
+    }
+  },
+  {
+    "id": "D2N195-aci:a02",
+    "query": "Tiểu đường.",
+    "query_type": "underspecified",
+    "acceptable_codes": [
+      "E14.9"
+    ],
+    "acceptable_prefixes": [
+      "E14"
+    ],
+    "forbidden_codes": [
+      "E10.9",
+      "E11.9"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N195-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N195-aci.json"
+    }
+  },
+  {
+    "id": "D2N195-aci:a03",
+    "query": "Tăng huyết áp.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N195-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N195-aci.json"
+    }
+  },
+  {
+    "id": "D2N196-aci:a01",
+    "query": "Huyết áp cao.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N196-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N196-aci.json"
+    }
+  },
+  {
+    "id": "D2N196-aci:a02",
+    "query": "Tăng lipid máu.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "E78.5"
+    ],
+    "acceptable_prefixes": [
+      "E78"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N196-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N196-aci.json"
+    }
+  },
+  {
+    "id": "D2N196-aci:a03",
+    "query": "Viêm khớp thoái hóa.",
+    "query_type": "underspecified",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "M19"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N196-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N196-aci.json"
+    },
+    "label_adjudication": {
+      "status": "family_only",
+      "reason": "catalog_requires_more_specific_code",
+      "previous_acceptable_codes": [
+        "M19.9"
+      ]
+    }
+  },
+  {
+    "id": "D2N197-aci:a01",
+    "query": "Tăng huyết áp với đau đầu.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N197-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N197-aci.json"
+    }
+  },
+  {
+    "id": "D2N197-aci:a02",
+    "query": "Tiểu đường.",
+    "query_type": "underspecified",
+    "acceptable_codes": [
+      "E14.9"
+    ],
+    "acceptable_prefixes": [
+      "E14"
+    ],
+    "forbidden_codes": [
+      "E10.9",
+      "E11.9"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N197-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N197-aci.json"
+    }
+  },
+  {
+    "id": "D2N198-aci:a01",
+    "query": "Viêm cầu thận.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "N05.9"
+    ],
+    "acceptable_prefixes": [
+      "N05"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N198-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N198-aci.json"
+    }
+  },
+  {
+    "id": "D2N199-aci:a01",
+    "query": "Ho.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "R05"
+    ],
+    "acceptable_prefixes": [
+      "R05"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N199-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N199-aci.json"
+    }
+  },
+  {
+    "id": "D2N199-aci:a02",
+    "query": "Đau đầu gối phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "M25"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N199-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N199-aci.json"
+    }
+  },
+  {
+    "id": "D2N199-aci:a03",
+    "query": "Tăng huyết áp.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N199-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N199-aci.json"
+    }
+  },
+  {
+    "id": "D2N199-aci:a04",
+    "query": "Tiểu đường.",
+    "query_type": "underspecified",
+    "acceptable_codes": [
+      "E14.9"
+    ],
+    "acceptable_prefixes": [
+      "E14"
+    ],
+    "forbidden_codes": [
+      "E10.9",
+      "E11.9"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N199-aci",
+      "section": "assessment",
+      "assessment_index": 4,
+      "source_file": "D2N199-aci.json"
+    }
+  },
+  {
+    "id": "D2N200-aci:a01",
+    "query": "Tăng huyết áp, chưa được kiểm soát.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I10"
+    ],
+    "acceptable_prefixes": [
+      "I10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N200-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N200-aci.json"
+    }
+  },
+  {
+    "id": "D2N200-aci:a02",
+    "query": "Tiểu đường loại 2.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "E11.9"
+    ],
+    "acceptable_prefixes": [
+      "E11"
+    ],
+    "forbidden_codes": [
+      "E11.0",
+      "E11.1",
+      "E11.2",
+      "E11.3",
+      "E11.4",
+      "E11.5",
+      "E11.6",
+      "E11.7",
+      "E11.8"
+    ],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N200-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N200-aci.json"
+    }
+  },
+  {
+    "id": "D2N201-aci:a01",
+    "query": "Đau lưng mãn tính.",
+    "query_type": "underspecified",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "M54"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N201-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N201-aci.json"
+    },
+    "label_adjudication": {
+      "status": "family_only",
+      "reason": "catalog_requires_more_specific_code",
+      "previous_acceptable_codes": [
+        "M54.5"
+      ]
+    }
+  },
+  {
+    "id": "D2N202-aci:a01",
+    "query": "Viêm gân chóp xoay vai phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "M75.1"
+    ],
+    "acceptable_prefixes": [
+      "M75"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N202-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N202-aci.json"
+    }
+  },
+  {
+    "id": "D2N203-aci:a01",
+    "query": "Thoái hóa hoàng điểm ướt.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "H35.3"
+    ],
+    "acceptable_prefixes": [
+      "H35"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N203-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N203-aci.json"
+    }
+  },
+  {
+    "id": "D2N204-aci:a01",
+    "query": "Bầm tím đầu gối phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "S80.0"
+    ],
+    "acceptable_prefixes": [
+      "S80"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N204-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N204-aci.json"
+    }
+  },
+  {
+    "id": "D2N204-aci:a02",
+    "query": "Đau vai phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "M25"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N204-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N204-aci.json"
+    }
+  },
+  {
+    "id": "D2N205-aci:a01",
+    "query": "Ung thư phổi không tế bào nhỏ giai đoạn III.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "C34"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N205-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N205-aci.json"
+    }
+  },
+  {
+    "id": "D2N205-aci:a02",
+    "query": "Viêm phổi do xạ trị.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "J70.0"
+    ],
+    "acceptable_prefixes": [
+      "J70"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N205-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N205-aci.json"
+    }
+  },
+  {
+    "id": "D2N205-aci:a03",
+    "query": "Nuốt đau.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "R13"
+    ],
+    "acceptable_prefixes": [
+      "R13"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N205-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N205-aci.json"
+    }
+  },
+  {
+    "id": "D2N206-aci:a01",
+    "query": "Sỏi thận, bên phải.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "N20.0"
+    ],
+    "acceptable_prefixes": [
+      "N20"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N206-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N206-aci.json"
+    }
+  },
+  {
+    "id": "D2N207-aci:a01",
+    "query": "Cơn suy tim cấp tính.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I50.9"
+    ],
+    "acceptable_prefixes": [
+      "I50"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N207-aci",
+      "section": "assessment",
+      "assessment_index": 1,
+      "source_file": "D2N207-aci.json"
+    }
+  },
+  {
+    "id": "D2N207-aci:a02",
+    "query": "Bệnh động mạch vành.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "I25.1"
+    ],
+    "acceptable_prefixes": [
+      "I25"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N207-aci",
+      "section": "assessment",
+      "assessment_index": 2,
+      "source_file": "D2N207-aci.json"
+    }
+  },
+  {
+    "id": "D2N207-aci:a03",
+    "query": "Bệnh thận mãn tính giai đoạn 3.",
+    "query_type": "exact_diagnosis",
+    "acceptable_codes": [
+      "N18.3"
+    ],
+    "acceptable_prefixes": [
+      "N18"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N207-aci",
+      "section": "assessment",
+      "assessment_index": 3,
+      "source_file": "D2N207-aci.json"
+    }
+  },
+  {
+    "id": "D2N207-aci:a04",
+    "query": "Cơn gout có thể xảy ra.",
+    "query_type": "underspecified",
+    "acceptable_codes": [],
+    "acceptable_prefixes": [
+      "M10"
+    ],
+    "forbidden_codes": [],
+    "expected_retrieval_status": "matched",
+    "split": "clef_taskC_test3",
+    "locked": false,
+    "source": {
+      "benchmark_id": "aci-bench-vi",
+      "case_id": "D2N207-aci",
+      "section": "assessment",
+      "assessment_index": 4,
+      "source_file": "D2N207-aci.json"
+    },
+    "label_adjudication": {
+      "status": "family_only",
+      "reason": "catalog_requires_more_specific_code",
+      "previous_acceptable_codes": [
+        "M10.9"
+      ]
+    }
+  }
+]

@@ -1,0 +1,26 @@
+dense:
+  backend: openrouter
+  model_identifier: baai/bge-m3
+  api_base_url: https://openrouter.ai/api/v1
+  api_timeout_seconds: 30
+  api_max_retries: 2
+  api_referer: ""
+  api_title: Clinical Scribe ICD RAG
+  api_data_collection: deny
+  api_allow_fallbacks: false
+  # Nên pin provider sau benchmark, ví dụ: [DeepInfra]. Để rỗng khi chưa chốt.
+  api_provider_order: []
+  # Các trường local chỉ có hiệu lực khi backend=local.
+  device: cpu
+  dtype: float32
+  max_length: 256
+  index_batch_size: 32
+  query_batch_size: 1
+  multi_view: true
+  embedding_dimension: 1024
+  statement_timeout_ms: 15000
+
+query_fallback:
+  enabled: true
+  timeout_seconds: 20
+  retries: 0

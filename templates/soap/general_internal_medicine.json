@@ -1,0 +1,110 @@
+{
+  "schema_version": "2.0",
+  "template_id": "general_internal_medicine",
+  "display_name": "Nội tổng quát",
+  "version": "2.0.0",
+  "language": "vi-VN",
+  "use_when": "Khám ngoại trú người lớn với một hoặc nhiều vấn đề chưa cần template chuyên khoa hẹp hơn.",
+  "sections": {
+    "subjective": {
+      "title": "S - Subjective",
+      "category_order": [
+        "chief_complaint",
+        "symptom",
+        "duration",
+        "past_medical_history",
+        "medication",
+        "allergy",
+        "social_history",
+        "other"
+      ],
+      "required_fields": [
+        "Lý do khám",
+        "Bệnh sử hiện tại: khởi phát, diễn tiến, vị trí hoặc tính chất, mức độ, yếu tố tăng giảm, triệu chứng kèm",
+        "Tiền sử bệnh và phẫu thuật",
+        "Thuốc đang dùng: tên, liều, đường dùng, tần suất nếu có",
+        "Dị ứng và phản ứng",
+        "Tiền sử gia đình và xã hội liên quan",
+        "Review of systems liên quan"
+      ],
+      "instructions": [
+        "Chỉ diễn đạt fact chủ quan lấy trực tiếp từ lời bệnh nhân hoặc người cung cấp tin; không dùng fact lấy từ lượt nói của bác sĩ trong Subjective.",
+        "Bỏ qua trường không có fact nguồn; không tự thêm nhãn dữ liệu thiếu."
+      ]
+    },
+    "objective": {
+      "title": "O - Objective",
+      "category_order": [
+        "vital_sign",
+        "physical_exam",
+        "lab_result"
+      ],
+      "required_fields": [
+        "Dấu hiệu sinh tồn: mạch, huyết áp, nhiệt độ, nhịp thở, SpO2",
+        "Toàn trạng",
+        "Khám cơ quan liên quan",
+        "Xét nghiệm và chẩn đoán hình ảnh đã có"
+      ],
+      "instructions": [
+        "Chỉ dùng số đo, quan sát, khám hoặc kết quả khách quan do bác sĩ ghi nhận hay hồ sơ cung cấp; không chuyển số liệu chỉ do bệnh nhân nhớ lại thành Objective đã xác minh.",
+        "Chỉ ghi trạng thái chưa đo hoặc chưa có kết quả khi trạng thái đó là fact nguồn."
+      ]
+    },
+    "assessment": {
+      "title": "A - Assessment",
+      "category_order": [
+        "assessment"
+      ],
+      "required_fields": [
+        "Danh sách vấn đề theo thứ tự ưu tiên",
+        "Nhận định và bằng chứng chính cho từng vấn đề",
+        "Mức độ kiểm soát hoặc diễn tiến",
+        "Chẩn đoán phân biệt hoặc vấn đề nguy hiểm cần loại trừ khi phù hợp"
+      ],
+      "instructions": [
+        "Chỉ ghi chẩn đoán hoặc nhận định mà bác sĩ đã nêu hay xác nhận trong fact nguồn.",
+        "Giữ nguyên loại chẩn đoán và mức độ chưa chắc chắn; không tự lập luận thêm."
+      ]
+    },
+    "plan": {
+      "title": "P - Plan",
+      "category_order": [
+        "investigation",
+        "plan"
+      ],
+      "required_fields": [
+        "Thăm dò theo từng vấn đề",
+        "Điều trị hoặc điều chỉnh đã được người khám nêu",
+        "Tư vấn",
+        "Dấu hiệu báo động",
+        "Mốc tái khám hoặc chuyển chuyên khoa"
+      ],
+      "instructions": [
+        "Chỉ tổ chức hành động, thuốc, tư vấn và theo dõi đã được bác sĩ nêu hay xác nhận.",
+        "Không tự kê thuốc, thêm liều, chỉ định, lời khuyên hoặc mốc tái khám.",
+        "Khi có nhiều hành động, trình bày gần định dạng ACI-BENCH: nhóm thành các dòng có nhãn • Xét nghiệm/Kiểm tra bổ sung:, • Điều trị: và • Theo dõi:; chỉ tạo nhãn khi có fact nguồn tương ứng."
+      ]
+    }
+  },
+  "missing_data_policy": [
+    "Bỏ qua trường không có fact nguồn; không sinh nhãn dữ liệu thiếu để lấp cấu trúc.",
+    "Chỉ giữ phủ định, chưa biết hoặc chưa có kết quả khi trạng thái đó được nêu trong nguồn.",
+    "Không suy đoán số đo, chẩn đoán, thuốc, liều, dị ứng, tư vấn hoặc kế hoạch."
+  ],
+  "few_shot_examples": [
+    {
+      "example_id": "general_001",
+      "input": "Bác sĩ: Chị đến khám vì vấn đề gì?\nBệnh nhân: Tôi đau âm ỉ vùng thượng vị ba ngày, khoảng 4 trên 10, thường tăng sau khi ăn cay và không lan.\nBác sĩ: Chị có triệu chứng gì kèm theo?\nBệnh nhân: Tôi ợ chua, không nôn, không đi ngoài phân đen, không sụt cân, không sốt, đau ngực hay khó thở.\nBác sĩ: Chị có bệnh, phẫu thuật, thuốc đang dùng hoặc dị ứng gì không?\nBệnh nhân: Tôi chưa có bệnh hay phẫu thuật nào. Hai ngày nay tôi tự uống hai viên thuốc dạ dày nhưng không nhớ tên. Tôi chưa ghi nhận dị ứng.\nBác sĩ: Chị có hút thuốc hoặc uống cà phê không?\nBệnh nhân: Tôi không hút thuốc, uống hai cốc cà phê mỗi ngày.\nBác sĩ: Mạch 78 lần/phút, huyết áp 112/72 mmHg, nhiệt độ 36,7 °C, nhịp thở 16 lần/phút, SpO2 99% khí phòng. Bụng mềm, ấn đau nhẹ thượng vị, không phản ứng thành bụng; tim đều, phổi thông khí rõ. Chưa có xét nghiệm hay hình ảnh.\nBác sĩ: Đánh giá của tôi là đau thượng vị kèm ợ chua, chưa xác định nguyên nhân. Kế hoạch là ghi nhận lại tên thuốc đã tự dùng và tái khám nếu triệu chứng tiếp diễn.",
+      "output": {
+        "subjective": "Lý do khám: đau âm ỉ vùng thượng vị ba ngày, khoảng 4/10, tăng sau khi ăn cay và không lan; có ợ chua, không nôn, không đi ngoài phân đen, không sụt cân, không sốt, không đau ngực và không khó thở. Chưa có bệnh hay phẫu thuật. Đã tự uống hai viên thuốc dạ dày không nhớ tên trong hai ngày; chưa ghi nhận dị ứng. Không hút thuốc, uống hai cốc cà phê mỗi ngày.",
+        "objective": "Mạch 78 lần/phút, huyết áp 112/72 mmHg, nhiệt độ 36,7 °C, nhịp thở 16 lần/phút, SpO2 99% khí phòng. Bụng mềm, ấn đau nhẹ thượng vị, không phản ứng thành bụng; tim đều, phổi thông khí rõ. Chưa có xét nghiệm hay hình ảnh.",
+        "assessment": "Đau thượng vị kèm ợ chua, chưa xác định nguyên nhân.",
+        "plan": "Ghi nhận lại tên thuốc đã tự dùng và tái khám nếu triệu chứng tiếp diễn."
+      }
+    }
+  ],
+  "source_references": [
+    "https://www.ncbi.nlm.nih.gov/books/NBK482263/",
+    "https://www.cms.gov/sites/default/files/2019-11/docmatters-casestudy-guide.pdf"
+  ]
+}

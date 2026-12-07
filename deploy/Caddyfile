@@ -1,0 +1,85 @@
+# Caddy — điểm vào duy nhất của stack production.
+#
+# Việc nó làm: xin và tự gia hạn chứng chỉ Let's Encrypt cho app.example.com,
+# rồi chuyển request sang frontend. Không có cron renew nào để quên.
+#
+# `{$BIẾN}` được đọc từ môi trường của container (khai trong docker-compose.prod.yml)
+# thay vì ghi cứng: file này đi vào repo, còn ACME_EMAIL là thông tin cá nhân và
+# APP_DOMAIN là thứ người khác fork lại sẽ phải đổi.
+{
+	# Let's Encrypt gửi cảnh báo tới đây khi chứng chỉ sắp hết hạn mà chưa gia hạn
+	# được. Đặt sai địa chỉ thì mất luôn cái phao cuối cùng — Caddy sẽ vẫn thử
+	# gia hạn, nhưng nếu thất bại thì không ai biết cho đến khi trang sập.
+	email {$ACME_EMAIL}
+
+	# Mặc định là Let's Encrypt PRODUCTION. Đặt ACME_CA để chuyển sang STAGING khi
+	# đang thử nghiệm:
+	#
+	#   ACME_CA=https://acme-staging-v02.api.letsencrypt.org/directory
+	#
+	# Vì sao cần công tắc này: production giới hạn **5 lần cấp trùng mỗi tuần** cho
+	# cùng bộ domain. Dò cấu hình bằng cách thử đi thử lại là đốt hết quota đó, và
+	# hết quota đúng vào lúc cần cấp chứng chỉ thật thì không có cách nào ép nhanh
+	# hơn — phải chờ sang tuần. Staging có hạn mức cao hơn nhiều và tính riêng, nên
+	# mọi lần chạy thử nên dùng nó.
+	#
+	# Đánh đổi: chứng chỉ staging KHÔNG được trình duyệt tin, nên sẽ có trang cảnh
+	# báo phải bấm qua. Toàn bộ phần còn lại (thử thách HTTP-01, proxy, ứng dụng)
+	# thì giống production hoàn toàn.
+	acme_ca {$ACME_CA:https://acme-v02.api.letsencrypt.org/directory}
+}
+
+# Chuyển www về apex. Một origin duy nhất chứ không phải hai: cookie phiên đăng
+# nhập gắn với host, nên đăng nhập ở www rồi điều hướng sang apex là mất session.
+www.{$APP_DOMAIN} {
+	redir https://{$APP_DOMAIN}{uri} permanent
+}
+
+{$APP_DOMAIN} {
+	encode zstd gzip
+
+	# Log ra stdout để `docker compose logs caddy` đọc được và không có file log
+	# nào âm thầm phình lên làm hết đĩa.
+	log {
+		output stdout
+		format console
+	}
+
+	handle /api/v1/* {
+		reverse_proxy backend:8000 {
+			transport http {
+				dial_timeout 5s
+			}
+		}
+	}
+
+	# Smoke test của Jenkins gọi endpoint này sau mỗi lần deploy để xác nhận
+	# backend production đã lên. Không có route riêng thì nó rơi vào `handle`
+	# cuối và đi về frontend — trả 404 HTML, và `curl -fsS` trong pipeline fail.
+	# Payload chỉ là {"status":"ok","env":"production"}: không có PHI, không có
+	# thông tin hạ tầng.
+	handle /health {
+		reverse_proxy backend:8000 {
+			transport http {
+				dial_timeout 5s
+			}
+		}
+	}
+
+	handle {
+		reverse_proxy frontend:3000 {
+			# CỐ Ý KHÔNG đặt `response_header_timeout` hay `read_timeout`.
+			#
+			# Sinh bản nháp SOAP mất 12-60 giây (docs/deployment/deploy-options.md). Bất kỳ
+			# timeout nào dưới ngưỡng đó sẽ cắt request ở giữa, và triệu chứng nhìn từ
+			# ngoài là "bấm Sinh bản nháp rồi trang báo lỗi" trong khi backend vẫn
+			# chạy xong và ghi note vào CSDL — rất khó đoán ra vì log backend hoàn
+			# toàn bình thường. Mặc định của Caddy là không giới hạn; giữ nguyên.
+			transport http {
+				# Ngược lại, thời gian BẮT TAY thì nên ngắn: frontend nằm cùng mạng
+				# Compose nên 5 giây không kết nối được nghĩa là nó chết, không phải chậm.
+				dial_timeout 5s
+			}
+		}
+	}
+}

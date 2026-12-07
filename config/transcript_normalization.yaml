@@ -1,0 +1,244 @@
+version: 1
+
+speaker_aliases:
+  doctor:
+    canonical: "Bác sĩ"
+    aliases:
+      - "Bác sĩ"
+      - "Bác sỹ"
+      - "BS"
+      - "BS."
+      - "doctor"
+  patient:
+    canonical: "Bệnh nhân"
+    aliases:
+      - "Bệnh nhân"
+      - "BN"
+      - "BN."
+      - "patient"
+
+# Đây là danh sách tối thiểu cho dữ liệu mẫu, không phải danh mục viết tắt dùng
+# chung cho mọi cơ sở y tế. Khi triển khai, chỉ bổ sung mục đã được cơ sở khám
+# chữa bệnh phê duyệt. Các mục được so khớp như một token độc lập. File được đọc
+# lại ở mỗi lần chuẩn hoá nên có thể cập nhật mà không build/deploy lại ứng dụng.
+abbreviations:
+  # Thông tin chủ quan (S).
+  - source: "TSGĐ"
+    target: "tiền sử gia đình"
+    case_sensitive: true
+
+  # Thông tin khách quan (O): dấu hiệu sinh tồn, khám và kết quả cận lâm sàng.
+  - source: "HA"
+    target: "huyết áp"
+    case_sensitive: true
+    requires_numeric_value: true
+  - source: "M"
+    target: "mạch"
+    case_sensitive: true
+    requires_numeric_value: true
+  - source: "T°"
+    target: "nhiệt độ"
+    case_sensitive: true
+    requires_numeric_value: true
+  - source: "DHST"
+    target: "dấu hiệu sinh tồn"
+    case_sensitive: true
+  - source: "XN"
+    target: "xét nghiệm"
+    case_sensitive: true
+  - source: "CTM"
+    target: "công thức máu"
+    case_sensitive: true
+  - source: "SHM"
+    target: "sinh hóa máu"
+    case_sensitive: true
+  - source: "XQ"
+    target: "X-quang"
+    case_sensitive: true
+
+  # Nhận định (A): chẩn đoán, chẩn đoán phân biệt và bệnh nền thường gặp.
+  - source: "CĐPB"
+    target: "chẩn đoán phân biệt"
+    case_sensitive: true
+  - source: "CĐ"
+    target: "chẩn đoán"
+    case_sensitive: true
+  - source: "THA"
+    target: "tăng huyết áp"
+    case_sensitive: true
+  - source: "ĐTĐ"
+    target: "đái tháo đường"
+    case_sensitive: true
+
+  # Kế hoạch (P): thăm dò, điều trị và theo dõi.
+  - source: "CLS"
+    target: "cận lâm sàng"
+    case_sensitive: true
+
+# ---- Tự nhận diện người nói (BL-014 mở rộng) --------------------------------
+#
+# Chỉ chạy khi bản ghi KHÔNG có nhãn "Bác sĩ:"/"Bệnh nhân:" nào. Có nhãn sẵn thì
+# giữ nguyên, không đoán lại — người gõ biết rõ hơn máy.
+#
+# Vì sao cần: `_split_turns` chỉ sinh lượt thoại từ nhãn, mà cả workflow phía sau
+# đều lọc theo lượt (`extraction`, `grounding`, `icd/eligibility` đòi
+# `turn.speaker == "doctor"`). Bản ghi do đọc chính tả hay tải từ .docx lên thì
+# không có nhãn, nên trước đây workflow dừng ngay ở bước kiểm ngôn ngữ với 0 lượt.
+#
+# Bộ dấu hiệu dưới đây chọn bằng cách đối chiếu trên 24 bản ghi mẫu có nhãn ở
+# data/mock_data/transcripts_txt (xoá nhãn rồi đoán lại): 800/800 lượt đúng.
+# Các file mẫu sinh từ cùng một khuôn nên con số đó là phép thử tỉnh táo, không
+# phải mức chính xác kỳ vọng ngoài đời.
+speaker_detection:
+  # Dưới ngưỡng này thì không coi là hội thoại (một đoạn văn liền không có gì để
+  # luân phiên) và không gắn nhãn gì cả.
+  min_utterances: 2
+  # Dấu "?" nghiêng về bác sĩ: đo trên bộ mẫu, 64% lượt bác sĩ có "?" so với 7% ở
+  # lượt bệnh nhân.
+  question_weight: 1
+  # Từ bác sĩ dùng để gọi bệnh nhân. Bệnh nhân gọi ngược lại là "bác sĩ" — đó là
+  # một cue riêng bên dưới.
+  address_terms: ["bác", "anh", "chị", "em", "cô", "chú", "ông", "bà", "cháu", "con"]
+
+  # `at_start: true` = chỉ tính khi đứng ĐẦU lượt và đứng một mình (theo sau là dấu
+  # câu). Tiểu từ mở đầu câu trả lời là dấu hiệu luân phiên mạnh nhất, nhưng phải
+  # chặn "Có thấy đau không?" (bác sĩ hỏi) khỏi bị tính như "Có, đau lắm" (đáp).
+  #
+  # `requires_number: true` = chỉ tính khi ngay sau đó là con số. "huyết áp 130/85"
+  # là bác sĩ đọc sinh hiệu; "thuốc huyết áp tôi vẫn uống" là bệnh nhân kể thuốc.
+  doctor_cues:
+    - "chào {address}"
+    - "{address} có"
+    - "{address} thấy"
+    - "{address} bị"
+    - "{address} nằm"
+    - "của {address}"
+    - "cho {address}"
+    - "mời {address}"
+    - "nhé"
+    - "tôi hỏi"
+    - "tôi khám"
+    - "tôi sẽ khám"
+    - "để tôi"
+    - phrase: "được rồi"
+      at_start: true
+      weight: 2
+    - "hít sâu"
+    - "há miệng"
+    - "nghe phổi"
+    - "thăm khám"
+    - "kiểm tra"
+    - "bất thường"
+    - phrase: "huyết áp"
+      requires_number: true
+    - phrase: "mạch"
+      requires_number: true
+    - phrase: "nhiệt độ"
+      requires_number: true
+    - phrase: "nhịp thở"
+      requires_number: true
+    - phrase: "spo2"
+      requires_number: true
+    - "chẩn đoán"
+    # Cách nói giảm nhẹ khi đưa chẩn đoán sơ bộ — chỉ bác sĩ dùng. Thiếu nhóm này
+    # thì câu kết luận cuối buổi khám ("Nhiều khả năng là cảm cúm thông thường")
+    # không có dấu hiệu nào và bị luật luân phiên gán nhầm cho bệnh nhân.
+    - "nhiều khả năng"
+    - "khả năng là"
+    - "nghi ngờ"
+    - "theo dõi thêm"
+    - "chỉ định"
+    - "kê đơn"
+    - "đơn thuốc"
+    - "xét nghiệm"
+    - "công thức máu"
+    - "siêu âm"
+    - "x-quang"
+    - "kết quả"
+    - "tái khám"
+    # Nhãn mục SOAP bác sĩ tự đọc ra khi ghi chú. Weight 3 và `at_start`: đây là
+    # dấu hiệu chắc chắn nhất trong cả danh sách — bệnh nhân không mở lời bằng
+    # "Kế hoạch:" hay "Đánh giá:".
+    #
+    # Thiếu hai cue này gây lỗi thật: câu "Kế hoạch: tiếp tục amlodipine 5 mg mỗi
+    # tối..." không khớp cue nào, nên luật luân phiên gán nó cho BỆNH NHÂN. Bộ trích
+    # xuất bắt buộc `plan` phải đến từ lượt bác sĩ, nên nó trả `speaker_mismatch`
+    # mức critical và cả lần trích xuất thất bại — mất luôn note của ca khám đó, dù
+    # bản ghi đầy đủ dữ kiện.
+    - phrase: "kế hoạch"
+      at_start: true
+      weight: 3
+    - phrase: "đánh giá"
+      at_start: true
+      weight: 3
+    - phrase: "hướng xử trí"
+      weight: 2
+    - phrase: "xử trí"
+      at_start: true
+      weight: 2
+    # Câu tường thuật khám thực thể — luôn là lời bác sĩ. Cùng lý do như trên: câu
+    # "Khám tim đều, không có phù chân, phổi thông khí tốt." trước đây bị gán cho
+    # bệnh nhân.
+    - "khám tim"
+    - "khám phổi"
+    - "khám bụng"
+    - "nghe tim"
+    - "thông khí"
+    - "không có phù"
+    - "không phù"
+    - "ấn vùng"
+    - "điện giải"
+    - "creatinine"
+    - "nước tiểu"
+
+  patient_cues:
+    - "bác sĩ"
+    - "tôi bị"
+    - "tôi có"
+    - "tôi thấy"
+    - "tôi đau"
+    - "tôi đến"
+    - "tôi hiểu"
+    - "tôi hay"
+    - "tôi không"
+    - "tôi chưa"
+    - "tôi vẫn"
+    - "tôi cũng"
+    - "em bị"
+    - "cháu bị"
+    - "đúng rồi"
+    # Bệnh nhân HỎI XIN chỉ dẫn. Weight 3 để thắng `question_weight`: mặc định mọi
+    # câu hỏi được coi là của bác sĩ, nhưng "Tôi nên làm gì ở nhà?" thì rõ ràng
+    # không phải — và gán sai nó làm lượt SAU (chính là lời dặn của bác sĩ) bị coi
+    # là lời bệnh nhân, rồi `plan` bị loại vì `speaker_mismatch`.
+    - phrase: "tôi nên"
+      weight: 3
+    - phrase: "tôi phải làm"
+      weight: 3
+    - phrase: "tôi cần làm"
+      weight: 3
+    - phrase: "em nên"
+      weight: 3
+    - phrase: "cháu nên"
+      weight: 3
+    - phrase: "vâng"
+      at_start: true
+      weight: 2
+    - phrase: "dạ"
+      at_start: true
+      weight: 2
+    - phrase: "ừ"
+      at_start: true
+      weight: 2
+    - phrase: "có"
+      at_start: true
+      weight: 2
+    - phrase: "không"
+      at_start: true
+      weight: 2
+    - phrase: "á"
+      at_start: true
+      weight: 2
+    - phrase: "ồ"
+      at_start: true
+      weight: 2

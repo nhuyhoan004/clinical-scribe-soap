@@ -1,0 +1,30 @@
+Bác sĩ: Chào bác. Tôi xin xác nhận bác là Lý Thị Phượng, 39 tuổi, đúng không ạ?
+Bệnh nhân: Vâng, đúng rồi bác sĩ.
+Bác sĩ: Hôm nay bác thấy trong người thế nào?
+Bệnh nhân: Tôi đến khám vì hồi hộp, run tay, sợ nóng.
+Bác sĩ: Tình trạng hồi hộp, run tay, sợ nóng bắt đầu từ bao giờ?
+Bệnh nhân: Tôi bị khoảng hai tuần nay rồi bác sĩ.
+Bác sĩ: Trong thời gian đó, triệu chứng ảnh hưởng đến sinh hoạt và giấc ngủ của bác ra sao?
+Bệnh nhân: Ở mức nhẹ, vẫn sinh hoạt bình thường được.
+Bác sĩ: Ngoài hồi hộp và run tay, chị có ra nhiều mồ hôi hoặc khó ngủ không?
+Bệnh nhân: Tôi ra mồ hôi nhiều hơn và mấy hôm nay ngủ không ngon.
+Bác sĩ: Gần đây cân nặng của chị có thay đổi không?
+Bệnh nhân: Tôi có sụt khoảng hai cân dù vẫn ăn bình thường.
+Bác sĩ: Chị có đi ngoài nhiều lần hơn trước không?
+Bệnh nhân: Có, gần đây tôi đi ngoài thường xuyên hơn.
+Bác sĩ: Mắt có bị cộm, nhìn mờ hoặc cảm giác lồi hơn không?
+Bệnh nhân: Không, mắt tôi vẫn nhìn rõ và không khó chịu.
+Bác sĩ: Bác từng dị ứng với thuốc hoặc thức ăn nào chưa?
+Bệnh nhân: Tôi có dị ứng với penicillin, uống vào bị nổi mẩn.
+Bác sĩ: Tôi hỏi thêm về thói quen nhé: bác có hút thuốc hoặc uống rượu bia không?
+Bệnh nhân: Tôi có hút thuốc khoảng nửa gói mỗi ngày, đã hút hơn mười năm.
+Bác sĩ: Cảm ơn bác. Bây giờ tôi đo huyết áp và các chỉ số sinh hiệu nhé.
+Bác sĩ: Kết quả hiện tại là huyết áp 155 trên 70, mạch 84 lần một phút, nhiệt độ 36.7 độ C, độ bão hòa oxy 99 phần trăm.
+Bác sĩ: Tiếp theo, tôi sẽ khám tuyến giáp và kiểm tra tuần hoàn ngoại biên cho bác.
+Bác sĩ: Tôi khám thấy tuyến giáp không to, không sờ thấy hạch, da khô nhẹ.
+Bác sĩ: Những biểu hiện này có thể liên quan đến đường huyết hoặc chức năng tuyến giáp. Tôi sẽ cho bác kiểm tra đường huyết, HbA1c và các xét nghiệm chức năng tuyến giáp.
+Bệnh nhân: Vâng. Những xét nghiệm này có cần nhịn ăn không bác sĩ?
+Bác sĩ: Nhân viên y tế sẽ hướng dẫn cụ thể trước khi lấy mẫu. Trong lúc chờ kết quả, bác nên nghỉ ngơi và tránh gắng sức. Nếu các triệu chứng nặng lên hoặc xuất hiện biểu hiện bất thường, bác cần đến bệnh viện ngay.
+Bệnh nhân: Dạ, tôi hiểu rồi.
+Bác sĩ: Bác mang theo kết quả và tái khám sau mười ngày để tôi xem lại kết quả xét nghiệm nhé.
+Bệnh nhân: Vâng, cảm ơn bác sĩ. Tôi sẽ quay lại đúng hẹn.

@@ -1,0 +1,18 @@
+Bác sĩ: Chào anh. Tôi xin xác nhận anh là Trần Văn Bình, 52 tuổi, đúng không ạ?
+Bệnh nhân: Vâng, đúng rồi bác sĩ.
+Bác sĩ: Hôm nay anh thấy trong người thế nào?
+Bệnh nhân: Tôi ho có đờm vàng năm ngày nay rồi, sốt về chiều, tức ngực nhẹ.
+Bác sĩ: Anh có đo nhiệt độ ở nhà không?
+Bệnh nhân: Có, ba mươi tám độ năm.
+Bác sĩ: Anh có khó thở khi đi lại không?
+Bệnh nhân: Không khó thở, chỉ hơi mệt thôi.
+Bác sĩ: Anh có tiền sử bệnh gì không?
+Bệnh nhân: Tôi không có bệnh nền gì, cũng không dùng thuốc gì thường xuyên.
+Bác sĩ: Anh có dị ứng thuốc nào không?
+Bệnh nhân: Tôi dị ứng penicillin, uống vào nổi mẩn khắp người.
+Bác sĩ: Tôi đo sinh hiệu cho anh nhé. Huyết áp 130/85 mmHg, mạch 92 lần một phút, nhiệt độ 38,4 độ C, độ bão hòa oxy 96 phần trăm.
+Bác sĩ: Tôi nghe phổi thấy có ran ẩm đáy phổi phải, không nghe ran rít.
+Bác sĩ: Chẩn đoán là viêm phổi mắc phải cộng đồng thùy dưới phổi phải, mức độ nhẹ.
+Bác sĩ: Kế hoạch là chụp X-quang ngực thẳng, làm công thức máu và CRP.
+Bác sĩ: Tôi kê kháng sinh nhóm macrolid vì anh dị ứng penicillin, uống 500 mg mỗi ngày một lần trong bảy ngày.
+Bác sĩ: Hẹn anh tái khám sau ba ngày, hoặc đến ngay nếu khó thở tăng.

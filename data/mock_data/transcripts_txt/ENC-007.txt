@@ -1,0 +1,32 @@
+Bác sĩ: Chào bác. Tôi xin xác nhận bác là Hoàng Văn Long, 40 tuổi, đúng không ạ?
+Bệnh nhân: Vâng, đúng rồi bác sĩ.
+Bác sĩ: Hôm nay bác thấy trong người thế nào?
+Bệnh nhân: Tôi đến khám vì chóng mặt khi thay đổi tư thế.
+Bác sĩ: Tình trạng chóng mặt khi thay đổi tư thế bắt đầu từ bao giờ?
+Bệnh nhân: Tôi bị khoảng hai tuần nay rồi bác sĩ.
+Bác sĩ: Trong thời gian đó, triệu chứng ảnh hưởng đến sinh hoạt và giấc ngủ của bác ra sao?
+Bệnh nhân: Ở mức vừa phải, có ảnh hưởng chút ít đến công việc.
+Bác sĩ: Cơn chóng mặt thường xuất hiện khi anh đang làm gì?
+Bệnh nhân: Thường là lúc tôi đứng dậy hoặc ngồi dậy quá nhanh.
+Bác sĩ: Mỗi cơn kéo dài khoảng bao lâu?
+Bệnh nhân: Chỉ vài phút, ngồi yên một lúc thì đỡ.
+Bác sĩ: Khi chóng mặt anh có hồi hộp, đau ngực hoặc khó thở không?
+Bệnh nhân: Không, tôi không thấy những triệu chứng đó.
+Bác sĩ: Anh đã bao giờ ngất hẳn chưa?
+Bệnh nhân: Chưa, tôi chưa từng ngất.
+Bác sĩ: Tôi đã nắm được các triệu chứng hiện tại. Trước đây bác đã được chẩn đoán bệnh nền nào chưa?
+Bệnh nhân: Tôi bị cao huyết áp và tiểu đường type 2.
+Bác sĩ: Hiện bác đang dùng những thuốc gì, kể cả thuốc uống không thường xuyên?
+Bệnh nhân: Tôi có dùng metformin để kiểm soát đường huyết.
+Bác sĩ: Tôi hỏi thêm về thói quen nhé: bác có hút thuốc hoặc uống rượu bia không?
+Bệnh nhân: Tôi không hút thuốc, thỉnh thoảng có uống rượu bia khi tiệc tùng.
+Bác sĩ: Cảm ơn bác. Bây giờ tôi đo huyết áp và các chỉ số sinh hiệu nhé.
+Bác sĩ: Kết quả hiện tại là huyết áp 110 trên 80, mạch 68 lần một phút, nhiệt độ 37.2 độ C, độ bão hòa oxy 97 phần trăm.
+Bác sĩ: Tiếp theo, tôi sẽ nghe tim phổi và kiểm tra tuần hoàn cho bác.
+Bác sĩ: Tôi khám thấy nghe tim đều, tần số hơi nhanh, không có tiếng thổi bất thường rõ, phổi thông khí đều hai bên.
+Bác sĩ: Với những triệu chứng bác vừa mô tả, chúng ta cần kiểm tra tim mạch kỹ hơn. Tôi sẽ chỉ định điện tâm đồ, siêu âm tim và xét nghiệm men tim.
+Bệnh nhân: Vâng. Những xét nghiệm này có cần nhịn ăn không bác sĩ?
+Bác sĩ: Nhân viên y tế sẽ hướng dẫn cụ thể trước khi lấy mẫu. Trong lúc chờ kết quả, bác nên nghỉ ngơi và tránh gắng sức. Nếu các triệu chứng nặng lên hoặc xuất hiện biểu hiện bất thường, bác cần đến bệnh viện ngay.
+Bệnh nhân: Dạ, tôi hiểu rồi.
+Bác sĩ: Bác mang theo kết quả và tái khám sau một tuần để tôi xem lại kết quả xét nghiệm nhé.
+Bệnh nhân: Vâng, cảm ơn bác sĩ. Tôi sẽ quay lại đúng hẹn.

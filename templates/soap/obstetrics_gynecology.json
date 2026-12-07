@@ -1,0 +1,115 @@
+{
+  "schema_version": "2.0",
+  "template_id": "obstetrics_gynecology",
+  "display_name": "Sản phụ khoa",
+  "version": "2.0.0",
+  "language": "vi-VN",
+  "use_when": "Triệu chứng phụ khoa hoặc khám thai ngoại trú; chỉ ghi thông tin nhạy cảm cần thiết bằng ngôn ngữ trung tính.",
+  "sections": {
+    "subjective": {
+      "title": "S - Subjective",
+      "category_order": [
+        "chief_complaint",
+        "symptom",
+        "duration",
+        "past_medical_history",
+        "medication",
+        "allergy",
+        "social_history",
+        "other"
+      ],
+      "required_fields": [
+        "Lý do khám",
+        "Ngày đầu kỳ kinh cuối và đặc điểm chu kỳ khi liên quan",
+        "Khả năng hoặc tình trạng thai",
+        "Tuổi thai và cách xác định nếu có",
+        "Đau, chảy máu, dịch âm đạo và triệu chứng tiết niệu",
+        "Tiền sử sản khoa theo nguồn",
+        "Bệnh, phẫu thuật, thuốc và bổ sung",
+        "Dị ứng",
+        "Tránh thai và tình dục chỉ khi liên quan hoặc đã khai thác",
+        "An toàn và đồng thuận"
+      ],
+      "instructions": [
+        "Chỉ ghi thông tin nhạy cảm cần thiết và được cung cấp.",
+        "Không tự suy ra tuổi thai, tình trạng thai hoặc thông tin chưa được người bệnh cung cấp."
+      ]
+    },
+    "objective": {
+      "title": "O - Objective",
+      "category_order": [
+        "vital_sign",
+        "physical_exam",
+        "lab_result"
+      ],
+      "required_fields": [
+        "Dấu hiệu sinh tồn",
+        "Toàn trạng và khám bụng",
+        "Khám sản hoặc phụ khoa chỉ khi thực sự thực hiện và có đồng thuận",
+        "Tim thai hoặc bề cao tử cung nếu phù hợp tuổi thai",
+        "Test thai",
+        "Xét nghiệm và hình ảnh đã có"
+      ],
+      "instructions": [
+        "Không mô tả khám phụ khoa nếu chưa thực hiện.",
+        "Nêu nguồn và thời điểm của test thai nếu có."
+      ]
+    },
+    "assessment": {
+      "title": "A - Assessment",
+      "category_order": [
+        "assessment"
+      ],
+      "required_fields": [
+        "Tình trạng thai hoặc vấn đề phụ khoa",
+        "Mức ổn định",
+        "Căn cứ xác định tuổi thai",
+        "Chẩn đoán phân biệt, đặc biệt nguyên nhân nguy hiểm của đau hoặc chảy máu"
+      ],
+      "instructions": [
+        "Chỉ ghi tình trạng thai, chẩn đoán hoặc mức độ chưa chắc chắn bác sĩ đã nêu trong fact nguồn.",
+        "Không tự diễn giải test thai hoặc thêm chẩn đoán phân biệt."
+      ]
+    },
+    "plan": {
+      "title": "P - Plan",
+      "category_order": [
+        "investigation",
+        "plan"
+      ],
+      "required_fields": [
+        "Mức khẩn cấp",
+        "Test thai, xét nghiệm hoặc siêu âm",
+        "Thuốc chỉ theo nguồn và cân nhắc thai kỳ",
+        "Tư vấn",
+        "Dấu hiệu báo động",
+        "Theo dõi hoặc chuyển Sản phụ khoa"
+      ],
+      "instructions": [
+        "Chỉ ghi xét nghiệm, siêu âm, thuốc, tư vấn và theo dõi bác sĩ đã nêu trong fact nguồn.",
+        "Không tự chỉ định thuốc, thực phẩm bổ sung, dấu hiệu cảnh báo hoặc chuyển khám."
+      ]
+    }
+  },
+  "missing_data_policy": [
+    "Bỏ qua ngày kinh cuối, khả năng thai, đau, chảy máu, dị ứng và trường khác nếu không có fact nguồn.",
+    "Chỉ ghi việc chưa khám, chưa xét nghiệm hoặc đồng thuận khi nguồn nêu rõ.",
+    "Không suy ra vị trí thai, tuổi thai, tính an toàn của thuốc, tư vấn hoặc kế hoạch."
+  ],
+  "few_shot_examples": [
+    {
+      "example_id": "obgyn_001",
+      "input": "Bác sĩ: Chị đến khám vì lý do gì?\nBệnh nhân: Tôi trễ kinh 12 ngày và buồn nôn nhẹ buổi sáng. Ngày đầu kỳ kinh cuối tôi nhớ là 10/06/2026, chu kỳ thường 30–32 ngày. Sáng nay test thai tại nhà dương tính.\nBác sĩ: Chị có đau bụng, ra máu, choáng, sốt, tiểu buốt hoặc nôn nhiều không?\nBệnh nhân: Không. Tôi vẫn ăn uống được.\nBác sĩ: Tiền sử thai, bệnh, phẫu thuật, thuốc và dị ứng thế nào?\nBệnh nhân: Tôi chưa từng mang thai, chưa có bệnh mạn hay phẫu thuật, không dùng thuốc thường xuyên và chưa bắt đầu vitamin thai kỳ. Tôi chưa ghi nhận dị ứng thuốc.\nBác sĩ: Chị có đồng ý trao đổi và khám hôm nay không?\nBệnh nhân: Tôi đồng ý.\nBác sĩ: Mạch 82 lần/phút, huyết áp 110/70 mmHg, nhiệt độ 36,7 °C, nhịp thở 16 lần/phút, SpO2 99% khí phòng. Chị tỉnh, không mất nước; bụng mềm, không đau, không phản ứng thành bụng. Chưa khám phụ khoa, chưa làm test tại cơ sở hoặc siêu âm.\nBác sĩ: Đánh giá của tôi là trễ kinh với test thai tại nhà dương tính, chưa xác nhận tình trạng và vị trí thai tại cơ sở. Kế hoạch là làm test thai tại cơ sở và hẹn khám Sản phụ khoa để đánh giá tiếp.",
+      "output": {
+        "subjective": "Trễ kinh 12 ngày và buồn nôn nhẹ buổi sáng; ngày đầu kỳ kinh cuối nhớ là 10/06/2026, chu kỳ thường 30–32 ngày; test thai tại nhà dương tính sáng nay. Không đau bụng, ra máu, choáng, sốt, tiểu buốt hoặc nôn nhiều; vẫn ăn uống được. Chưa từng mang thai, chưa có bệnh mạn hay phẫu thuật, không dùng thuốc thường xuyên, chưa bắt đầu vitamin thai kỳ và chưa ghi nhận dị ứng thuốc. Người bệnh đồng ý trao đổi và khám.",
+        "objective": "Mạch 82 lần/phút, huyết áp 110/70 mmHg, nhiệt độ 36,7 °C, nhịp thở 16 lần/phút, SpO2 99% khí phòng. Tỉnh, không mất nước; bụng mềm, không đau, không phản ứng thành bụng. Chưa khám phụ khoa, chưa làm test tại cơ sở hoặc siêu âm.",
+        "assessment": "Trễ kinh với test thai tại nhà dương tính, chưa xác nhận tình trạng và vị trí thai tại cơ sở.",
+        "plan": "Làm test thai tại cơ sở và hẹn khám Sản phụ khoa để đánh giá tiếp."
+      }
+    }
+  ],
+  "source_references": [
+    "https://www.ncbi.nlm.nih.gov/books/NBK482263/",
+    "https://www.cms.gov/sites/default/files/2019-11/docmatters-casestudy-guide.pdf"
+  ]
+}

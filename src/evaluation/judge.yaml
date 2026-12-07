@@ -1,0 +1,47 @@
+# Cấu hình model chấm cho bộ LLM-as-Judge (lớp chẩn đoán bổ trợ cho SOAP).
+#
+# File này do src/evaluation/config.py đọc. Mọi trường đều override được từ CLI
+# (`python -m src.evaluation.runner --judge-model ...`), nhưng đây là mặc định —
+# để một report tái lập được từ cấu hình đã commit, chứ không phải từ mớ flag ai
+# đó gõ lúc chạy.
+#
+# KHÔNG đặt API key ở đây. Key lấy theo provider từ `.env` (xem `.env.example`):
+#   openai     -> OPENAI_API_KEY   (kèm OPENAI_BASE_URL nếu đi qua proxy)
+#   gemini     -> GEMINI_API_KEY
+#   groq       -> GROQ_API_KEY
+#   openrouter -> OPENROUTER_API_KEY
+# Judge dùng chung `src/llm/factory.py` với workflow nên không cần khai báo thêm
+# key riêng; đổi `provider` ở dưới là tự khắc đổi sang biến môi trường tương ứng.
+
+# Judge KHÔNG được là model đã sinh ra thứ nó chấm. Judge chấm `clinical_events`
+# của bước extraction, và `config/llm.yaml` ghim bước đó ở gpt-4o-mini. (SOAP hiện
+# ghép deterministic nên phần văn bản bệnh án không có LLM phía sau; model
+# extraction mới là thứ đang bị đem ra chấm.) Lấy chính model đó chấm output của nó
+# thì đo self-preference nhiều ngang đo chất lượng, mà sai lầm này vô hình trong
+# kết quả — số chỉ đơn giản đẹp lên. Vì vậy loader chặn thẳng. Chỉ đặt
+# `allow_self_judge: true` khi cố ý tái tạo thiên lệch đó, và phải ghi rõ khi công bố.
+primary:
+  provider: openai
+  model: gpt-5-nano
+
+# Judge thứ hai, nên khác họ model, chỉ dùng để tính inter-judge agreement
+# (Cohen's kappa). Đặt `null` để bỏ qua: chạy rẻ hơn nhưng report không còn bằng
+# chứng độ tin cậy nào.
+secondary: null
+allow_self_judge: false
+
+# Kappa thấp hơn ngưỡng này thì cả report bị đánh dấu `reportable: false`. 0.6 là
+# sàn của dải "substantial" theo Landis & Koch; dưới mức đó hai judge lệch nhau đủ
+# nhiều để số liệu chỉ còn là vật liệu soi lỗi, không phải kết luận.
+min_reportable_kappa: 0.6
+
+# Mỗi request gói một lô mệnh đề kèm nguyên transcript. Lô lớn thì rẻ hơn nhưng
+# đẩy model tới chỗ bỏ sót fact_id, và runner buộc phải ghi những mục đó là
+# `missing_response`.
+hallucination_batch_size: 20
+severity_batch_size: 15
+
+# Ngân sách thời gian tính cho MỖI request, không phải cho cả run.
+timeout_seconds: 120
+retries: 1
+max_concurrency: 4

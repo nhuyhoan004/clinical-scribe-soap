@@ -1,0 +1,32 @@
+Bác sĩ: Chào bác. Tôi xin xác nhận bác là Phạm Văn Khánh, 77 tuổi, đúng không ạ?
+Bệnh nhân: Vâng, đúng rồi bác sĩ.
+Bác sĩ: Hôm nay bác thấy trong người thế nào?
+Bệnh nhân: Tôi đến khám vì chán ăn buồn nôn.
+Bác sĩ: Tình trạng chán ăn buồn nôn bắt đầu từ bao giờ?
+Bệnh nhân: Tôi bị khoảng hai tuần nay rồi bác sĩ.
+Bác sĩ: Trong thời gian đó, triệu chứng ảnh hưởng đến sinh hoạt và giấc ngủ của bác ra sao?
+Bệnh nhân: Ở mức vừa phải, có ảnh hưởng chút ít đến công việc.
+Bác sĩ: Tôi hỏi thêm một vài biểu hiện liên quan nhé. Bác đại tiện có bất thường không?
+Bệnh nhân: Đại tiện bình thường.
+Bác sĩ: Bác gần đây có sụt cân không?
+Bệnh nhân: Sụt khoảng hai cân trong một tháng.
+Bác sĩ: Bác ăn uống có ngon miệng không?
+Bệnh nhân: Dạo này ăn kém hẳn.
+Bác sĩ: Bác có sốt không ạ?
+Bệnh nhân: Có, sốt nhẹ về chiều.
+Bác sĩ: Tôi đã nắm được các triệu chứng hiện tại. Trước đây bác đã được chẩn đoán bệnh nền nào chưa?
+Bệnh nhân: Tôi có tiền sử mỡ máu cao, có uống thuốc thỉnh thoảng.
+Bác sĩ: Hiện bác đang dùng những thuốc gì, kể cả thuốc uống không thường xuyên?
+Bệnh nhân: Hiện tại tôi không dùng thuốc gì thường xuyên.
+Bác sĩ: Bác từng dị ứng với thuốc hoặc thức ăn nào chưa?
+Bệnh nhân: Không bác sĩ, từ trước đến giờ chưa dị ứng gì.
+Bác sĩ: Tôi hỏi thêm về thói quen nhé: bác có hút thuốc hoặc uống rượu bia không?
+Bệnh nhân: Tôi không hút thuốc, không uống rượu bia.
+Bác sĩ: Tiếp theo, tôi sẽ khám tim, phổi và bụng cho bác.
+Bác sĩ: Tôi khám thấy da niêm mạc hơi nhợt nhạt, bụng mềm, không có điểm đau khu trú, gan lách không sờ thấy.
+Bác sĩ: Các biểu hiện của bác hiện chưa gợi ý một nguyên nhân duy nhất. Tôi sẽ cho làm công thức máu, xét nghiệm máu tổng quát và kiểm tra chức năng gan thận để tìm nguyên nhân rõ hơn.
+Bệnh nhân: Vâng. Những xét nghiệm này có cần nhịn ăn không bác sĩ?
+Bác sĩ: Nhân viên y tế sẽ hướng dẫn cụ thể trước khi lấy mẫu. Trong lúc chờ kết quả, bác nên nghỉ ngơi và tránh gắng sức. Nếu các triệu chứng nặng lên hoặc xuất hiện biểu hiện bất thường, bác cần đến bệnh viện ngay.
+Bệnh nhân: Dạ, tôi hiểu rồi.
+Bác sĩ: Bác mang theo kết quả và tái khám sau hai tuần để tôi xem lại kết quả xét nghiệm nhé.
+Bệnh nhân: Vâng, cảm ơn bác sĩ. Tôi sẽ quay lại đúng hẹn.

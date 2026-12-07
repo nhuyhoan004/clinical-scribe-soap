@@ -1,0 +1,205 @@
+[
+  {
+    "excel_column": "A",
+    "excel_header": "STT",
+    "standard_field": "source.sequence",
+    "meaning": "Số thứ tự bản ghi trong danh mục",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "B",
+    "excel_header": "STT CHƯƠNG",
+    "standard_field": "chapter.number",
+    "meaning": "Số chương ICD-10 dạng số La Mã",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "C",
+    "excel_header": "PHẠM VI MÃ NHÓM BỆNH",
+    "standard_field": "chapter.code_range",
+    "meaning": "Khoảng mã của chương",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "D",
+    "excel_header": "CHAPTER NAME",
+    "standard_field": "chapter.name_en",
+    "meaning": "Tên chương tiếng Anh",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "E",
+    "excel_header": "TÊN CHƯƠNG",
+    "standard_field": "chapter.name_vi",
+    "meaning": "Tên chương tiếng Việt",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "F",
+    "excel_header": "MÃ KHỐI",
+    "standard_field": "block.code_range",
+    "meaning": "Khoảng mã của khối",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "G",
+    "excel_header": "BLOCK NAME",
+    "standard_field": "block.name_en",
+    "meaning": "Tên khối tiếng Anh",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "H",
+    "excel_header": "TÊN KHỐI",
+    "standard_field": "block.name_vi",
+    "meaning": "Tên khối tiếng Việt",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "I",
+    "excel_header": "MÃ TIỂU KHỐI CẤP 1",
+    "standard_field": "subdivision_level_1.code_range",
+    "meaning": "Khoảng mã tiểu khối cấp 1",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "J",
+    "excel_header": "FIRST SUB-DIVISION NAME",
+    "standard_field": "subdivision_level_1.name_en",
+    "meaning": "Tên tiểu khối cấp 1 tiếng Anh",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "K",
+    "excel_header": "TÊN TIỂU KHỐI CẤP 1",
+    "standard_field": "subdivision_level_1.name_vi",
+    "meaning": "Tên tiểu khối cấp 1 tiếng Việt",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "L",
+    "excel_header": "MÃ TIỂU KHỐI CẤP 2",
+    "standard_field": "subdivision_level_2.code_range",
+    "meaning": "Khoảng mã tiểu khối cấp 2",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "M",
+    "excel_header": "SECOND SUB-DIVISION NAME",
+    "standard_field": "subdivision_level_2.name_en",
+    "meaning": "Tên tiểu khối cấp 2 tiếng Anh",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "N",
+    "excel_header": "TÊN TIỂU KHỐI CẤP 2",
+    "standard_field": "subdivision_level_2.name_vi",
+    "meaning": "Tên tiểu khối cấp 2 tiếng Việt",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "O",
+    "excel_header": "MÃ NHÓM BỆNH 3 KÝ TỰ",
+    "standard_field": "three_character_group.code",
+    "meaning": "Mã nhóm bệnh ba ký tự",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "P",
+    "excel_header": "3-CHARACTER SUB-CATEGORY NAME",
+    "standard_field": "three_character_group.name_en",
+    "meaning": "Tên nhóm bệnh ba ký tự tiếng Anh",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "Q",
+    "excel_header": "TÊN NHÓM BỆNH 3 KÝ TỰ",
+    "standard_field": "three_character_group.name_vi",
+    "meaning": "Tên nhóm bệnh ba ký tự tiếng Việt",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "R",
+    "excel_header": "MÃ BỆNH",
+    "standard_field": "code",
+    "meaning": "Mã ICD-10 của bản ghi",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "S",
+    "excel_header": "MÃ BỆNH KHÔNG DẤU",
+    "standard_field": "source_code_without_dot",
+    "meaning": "Mã bệnh không có dấu chấm theo nguồn",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "T",
+    "excel_header": "DISEASE NAME WHO 2019 (ENGLISH)",
+    "standard_field": "name_en",
+    "meaning": "Tên bệnh WHO 2019 tiếng Anh",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "U",
+    "excel_header": "ADDITIONAL CODING GUIDANCE WHO 2019 (ENGLISH)",
+    "standard_field": "additional_coding_guidance_en",
+    "meaning": "Hướng dẫn mã hóa bổ sung WHO 2019 tiếng Anh",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "V",
+    "excel_header": "TÊN BỆNH",
+    "standard_field": "name_vi",
+    "meaning": "Tên bệnh tiếng Việt",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "W",
+    "excel_header": "HƯỚNG DẪN MÃ HÓA BỔ SUNG CỦA WHO 2019",
+    "standard_field": "additional_coding_guidance_vi",
+    "meaning": "Hướng dẫn mã hóa bổ sung WHO 2019 tiếng Việt",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "X",
+    "excel_header": "MÃ KHÔNG ĐƯỢC DÙNG LÀ BỆNH CHÍNH",
+    "standard_field": "not_allowed_as_primary",
+    "meaning": "Cờ mã không được dùng làm bệnh chính",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "Y",
+    "excel_header": "MÃ KHÔNG KHUYẾN KHÍCH DÙNG LÀ BỆNH CHÍNH",
+    "standard_field": "discouraged_as_primary",
+    "meaning": "Cờ mã không khuyến khích dùng làm bệnh chính",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "Z",
+    "excel_header": "MÃ KHÔNG ĐƯỢC SỬ DỤNG VÌ CÓ MÃ 4 HOẶC 5 KÝ TỰ CỤ THỂ HƠN",
+    "standard_field": "requires_more_specific_code",
+    "meaning": "Cờ yêu cầu dùng mã 4 hoặc 5 ký tự cụ thể hơn",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "AA",
+    "excel_header": "CHỈ SỬ DỤNG MÃ HÓA NGUYÊN NHÂN TỬ VONG",
+    "standard_field": "mortality_only",
+    "meaning": "Cờ chỉ sử dụng để mã hóa nguyên nhân tử vong",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "AB",
+    "excel_header": "CÁC MÃ BỆNH CHỈ CÓ HOẶC CHỦ YẾU CÓ Ở NỮ GIỚI",
+    "standard_field": "female_specific",
+    "meaning": "Cờ mã bệnh chỉ có hoặc chủ yếu có ở nữ giới",
+    "meaning_identified": true
+  },
+  {
+    "excel_column": "AC",
+    "excel_header": "CÁC MÃ BỆNH CHỈ CÓ HOẶC CHỦ YẾU CÓ Ở NAM GIỚI",
+    "standard_field": "male_specific",
+    "meaning": "Cờ mã bệnh chỉ có hoặc chủ yếu có ở nam giới",
+    "meaning_identified": true
+  }
+]

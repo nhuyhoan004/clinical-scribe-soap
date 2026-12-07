@@ -1,0 +1,1186 @@
+{
+  "workflow_run_id": "manual-eval-07_multiple_assessments",
+  "input_file": "samples\\live_e2e\\07_multiple_assessments.txt",
+  "state": {
+    "workflow_run_id": "manual-eval-07_multiple_assessments",
+    "transcript": "BN: Tôi ho có đờm trong bốn ngày và đau ngực nhẹ khi ho.\nBN: Tôi không dị ứng thuốc và hiện không dùng thuốc.\nBS: Nhiệt độ 38 độ C, họng đỏ và có ran rít hai bên.\nBS: Tôi xác nhận chẩn đoán hiện tại là viêm phế quản cấp.\nBS: Đồng thời, chẩn đoán phân biệt là viêm phổi nhưng chưa xác định.\nBS: Kế hoạch là điều trị triệu chứng, chụp X-quang ngực và tái khám sau hai ngày.\n",
+    "safety_identifier": null,
+    "guardrail_decision": null,
+    "normalized_text": "Bệnh nhân: Tôi ho có đờm trong bốn ngày và đau ngực nhẹ khi ho.\nBệnh nhân: Tôi không dị ứng thuốc và hiện không dùng thuốc.\nBác sĩ: Nhiệt độ 38 °C, họng đỏ và có ran rít hai bên.\nBác sĩ: Tôi xác nhận chẩn đoán hiện tại là viêm phế quản cấp.\nBác sĩ: Đồng thời, chẩn đoán phân biệt là viêm phổi nhưng chưa xác định.\nBác sĩ: Kế hoạch là điều trị triệu chứng, chụp X-quang ngực và tái khám sau hai ngày.",
+    "normalization": {
+      "original_text": "BN: Tôi ho có đờm trong bốn ngày và đau ngực nhẹ khi ho.\nBN: Tôi không dị ứng thuốc và hiện không dùng thuốc.\nBS: Nhiệt độ 38 độ C, họng đỏ và có ran rít hai bên.\nBS: Tôi xác nhận chẩn đoán hiện tại là viêm phế quản cấp.\nBS: Đồng thời, chẩn đoán phân biệt là viêm phổi nhưng chưa xác định.\nBS: Kế hoạch là điều trị triệu chứng, chụp X-quang ngực và tái khám sau hai ngày.\n",
+      "normalized_text": "Bệnh nhân: Tôi ho có đờm trong bốn ngày và đau ngực nhẹ khi ho.\nBệnh nhân: Tôi không dị ứng thuốc và hiện không dùng thuốc.\nBác sĩ: Nhiệt độ 38 °C, họng đỏ và có ran rít hai bên.\nBác sĩ: Tôi xác nhận chẩn đoán hiện tại là viêm phế quản cấp.\nBác sĩ: Đồng thời, chẩn đoán phân biệt là viêm phổi nhưng chưa xác định.\nBác sĩ: Kế hoạch là điều trị triệu chứng, chụp X-quang ngực và tái khám sau hai ngày.",
+      "turns": [
+        {
+          "speaker": "patient",
+          "text": "Tôi ho có đờm trong bốn ngày và đau ngực nhẹ khi ho.",
+          "normalized_start": 11,
+          "normalized_end": 63,
+          "original_start": 4,
+          "original_end": 56
+        },
+        {
+          "speaker": "patient",
+          "text": "Tôi không dị ứng thuốc và hiện không dùng thuốc.",
+          "normalized_start": 75,
+          "normalized_end": 123,
+          "original_start": 61,
+          "original_end": 109
+        },
+        {
+          "speaker": "doctor",
+          "text": "Nhiệt độ 38 °C, họng đỏ và có ran rít hai bên.",
+          "normalized_start": 132,
+          "normalized_end": 178,
+          "original_start": 114,
+          "original_end": 162
+        },
+        {
+          "speaker": "doctor",
+          "text": "Tôi xác nhận chẩn đoán hiện tại là viêm phế quản cấp.",
+          "normalized_start": 187,
+          "normalized_end": 240,
+          "original_start": 167,
+          "original_end": 220
+        },
+        {
+          "speaker": "doctor",
+          "text": "Đồng thời, chẩn đoán phân biệt là viêm phổi nhưng chưa xác định.",
+          "normalized_start": 249,
+          "normalized_end": 313,
+          "original_start": 225,
+          "original_end": 289
+        },
+        {
+          "speaker": "doctor",
+          "text": "Kế hoạch là điều trị triệu chứng, chụp X-quang ngực và tái khám sau hai ngày.",
+          "normalized_start": 322,
+          "normalized_end": 399,
+          "original_start": 294,
+          "original_end": 371
+        }
+      ],
+      "offset_map": [
+        {
+          "normalized_start": 0,
+          "normalized_end": 11,
+          "original_start": 0,
+          "original_end": 4,
+          "exact": false
+        },
+        {
+          "normalized_start": 11,
+          "normalized_end": 64,
+          "original_start": 4,
+          "original_end": 57,
+          "exact": true
+        },
+        {
+          "normalized_start": 64,
+          "normalized_end": 75,
+          "original_start": 57,
+          "original_end": 61,
+          "exact": false
+        },
+        {
+          "normalized_start": 75,
+          "normalized_end": 124,
+          "original_start": 61,
+          "original_end": 110,
+          "exact": true
+        },
+        {
+          "normalized_start": 124,
+          "normalized_end": 132,
+          "original_start": 110,
+          "original_end": 114,
+          "exact": false
+        },
+        {
+          "normalized_start": 132,
+          "normalized_end": 141,
+          "original_start": 114,
+          "original_end": 123,
+          "exact": true
+        },
+        {
+          "normalized_start": 141,
+          "normalized_end": 146,
+          "original_start": 123,
+          "original_end": 130,
+          "exact": false
+        },
+        {
+          "normalized_start": 146,
+          "normalized_end": 179,
+          "original_start": 130,
+          "original_end": 163,
+          "exact": true
+        },
+        {
+          "normalized_start": 179,
+          "normalized_end": 187,
+          "original_start": 163,
+          "original_end": 167,
+          "exact": false
+        },
+        {
+          "normalized_start": 187,
+          "normalized_end": 241,
+          "original_start": 167,
+          "original_end": 221,
+          "exact": true
+        },
+        {
+          "normalized_start": 241,
+          "normalized_end": 249,
+          "original_start": 221,
+          "original_end": 225,
+          "exact": false
+        },
+        {
+          "normalized_start": 249,
+          "normalized_end": 314,
+          "original_start": 225,
+          "original_end": 290,
+          "exact": true
+        },
+        {
+          "normalized_start": 314,
+          "normalized_end": 322,
+          "original_start": 290,
+          "original_end": 294,
+          "exact": false
+        },
+        {
+          "normalized_start": 322,
+          "normalized_end": 399,
+          "original_start": 294,
+          "original_end": 371,
+          "exact": true
+        }
+      ],
+      "speaker_labels_inferred": false
+    },
+    "language_validation": {
+      "language": "vi",
+      "supported": true,
+      "vietnamese_score": 27,
+      "english_score": 0,
+      "reason": "Đã phát hiện các dấu hiệu ngôn ngữ lâm sàng tiếng Việt."
+    },
+    "clinical_facts": {
+      "facts": [
+        {
+          "fact_id": "evt_f10535d4f0d894e8",
+          "category": "symptom",
+          "concept": "ho có đờm",
+          "text": "ho có đờm bốn ngày",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 0,
+              "quote": "ho có đờm",
+              "source_span": {
+                "start": 8,
+                "end": 17
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_5db45f89cf0acbe7",
+          "category": "symptom",
+          "concept": "đau ngực nhẹ khi ho",
+          "text": "đau ngực nhẹ khi ho",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 0,
+              "quote": "đau ngực nhẹ khi ho",
+              "source_span": {
+                "start": 36,
+                "end": 55
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_d1d23c4e3b0e0cae",
+          "category": "physical_exam",
+          "concept": "Nhiệt độ 38 độ C",
+          "text": "Nhiệt độ 38 độ C",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 2,
+              "quote": "Nhiệt độ 38 độ C",
+              "source_span": {
+                "start": 114,
+                "end": 130
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_4459fe5f2b97157b",
+          "category": "physical_exam",
+          "concept": "họng đỏ",
+          "text": "họng đỏ",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 2,
+              "quote": "họng đỏ",
+              "source_span": {
+                "start": 132,
+                "end": 139
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_ab6e51c027f47b6d",
+          "category": "physical_exam",
+          "concept": "có ran rít hai bên",
+          "text": "có ran rít hai bên",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 2,
+              "quote": "có ran rít hai bên",
+              "source_span": {
+                "start": 143,
+                "end": 161
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        }
+      ],
+      "status": "degraded"
+    },
+    "clinical_events": {
+      "events": [
+        {
+          "event_id": "evt_f10535d4f0d894e8",
+          "event_type": "symptom",
+          "documentation_context": "patient_report",
+          "concept": "ho có đờm",
+          "display_text": "ho có đờm bốn ngày",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [
+            {
+              "qualifier_id": "qlf_2fc61d452619d69d",
+              "type": "duration",
+              "raw_value": "bốn ngày",
+              "normalized": {
+                "value": 4,
+                "unit": "day"
+              },
+              "source_span": {
+                "start": 24,
+                "end": 32
+              },
+              "source_type": "transcript_span",
+              "normalization_status": "success"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_bc6302f6f975a6d5",
+              "turn_index": 0,
+              "mention_quote": "ho có đờm",
+              "context_quote": "ho có đờm trong bốn ngày",
+              "mention_span": {
+                "start": 8,
+                "end": 17
+              },
+              "context_span": {
+                "start": 8,
+                "end": 32
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_5db45f89cf0acbe7",
+          "event_type": "symptom",
+          "documentation_context": "patient_report",
+          "concept": "đau ngực nhẹ khi ho",
+          "display_text": "đau ngực nhẹ khi ho",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_bc6302f6f975a6d5",
+              "turn_index": 0,
+              "mention_quote": "đau ngực nhẹ khi ho",
+              "context_quote": "đau ngực nhẹ khi ho",
+              "mention_span": {
+                "start": 36,
+                "end": 55
+              },
+              "context_span": {
+                "start": 36,
+                "end": 55
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_d1d23c4e3b0e0cae",
+          "event_type": "observation",
+          "documentation_context": "clinician_observation",
+          "concept": "Nhiệt độ 38 độ C",
+          "display_text": "Nhiệt độ 38 độ C",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [
+            {
+              "qualifier_id": "qlf_bc8ac167767c06cb",
+              "type": "value",
+              "raw_value": "38 độ C",
+              "normalized": {
+                "value": 38,
+                "unit": "độ c"
+              },
+              "source_span": {
+                "start": 123,
+                "end": 130
+              },
+              "source_type": "transcript_span",
+              "normalization_status": "success"
+            },
+            {
+              "qualifier_id": "qlf_08c73a397c88547b",
+              "type": "unit",
+              "raw_value": "38 độ C",
+              "normalized": {
+                "value": "38 độ C",
+                "unit": null
+              },
+              "source_span": {
+                "start": 123,
+                "end": 130
+              },
+              "source_type": "transcript_span",
+              "normalization_status": "success"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_bc6302f6f975a6d5",
+              "turn_index": 2,
+              "mention_quote": "Nhiệt độ 38 độ C",
+              "context_quote": "Nhiệt độ 38 độ C",
+              "mention_span": {
+                "start": 114,
+                "end": 130
+              },
+              "context_span": {
+                "start": 114,
+                "end": 130
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_4459fe5f2b97157b",
+          "event_type": "observation",
+          "documentation_context": "clinician_observation",
+          "concept": "họng đỏ",
+          "display_text": "họng đỏ",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_bc6302f6f975a6d5",
+              "turn_index": 2,
+              "mention_quote": "họng đỏ",
+              "context_quote": "họng đỏ",
+              "mention_span": {
+                "start": 132,
+                "end": 139
+              },
+              "context_span": {
+                "start": 132,
+                "end": 139
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_ab6e51c027f47b6d",
+          "event_type": "observation",
+          "documentation_context": "clinician_observation",
+          "concept": "có ran rít hai bên",
+          "display_text": "có ran rít hai bên",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_bc6302f6f975a6d5",
+              "turn_index": 2,
+              "mention_quote": "có ran rít hai bên",
+              "context_quote": "có ran rít hai bên",
+              "mention_span": {
+                "start": 143,
+                "end": 161
+              },
+              "context_span": {
+                "start": 143,
+                "end": 161
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        }
+      ],
+      "review_candidates": [
+        {
+          "review_id": "rev_6fd8f9668d1cd47e",
+          "turn_index": 0,
+          "evidence_quote": "không dị ứng thuốc",
+          "event_type": "allergy",
+          "polarity": "negated",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence_alignment": "not_grounded",
+          "criticality": "review_sensitive",
+          "reason": "evidence_not_located",
+          "suggested_action": "verify_edit_or_delete"
+        },
+        {
+          "review_id": "rev_6e91dad45c1c9004",
+          "turn_index": 0,
+          "evidence_quote": "hiện không dùng thuốc",
+          "event_type": "medication",
+          "polarity": "negated",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence_alignment": "not_grounded",
+          "criticality": "routine",
+          "reason": "evidence_not_located",
+          "suggested_action": "verify_edit_or_delete"
+        },
+        {
+          "review_id": "rev_8797c77308638098",
+          "turn_index": 2,
+          "evidence_quote": "viêm phế quản cấp",
+          "event_type": "condition",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "confirmed",
+          "qualifiers": [],
+          "evidence_alignment": "not_grounded",
+          "criticality": "review_sensitive",
+          "reason": "evidence_not_located",
+          "suggested_action": "verify_edit_or_delete"
+        },
+        {
+          "review_id": "rev_486a94817220e8d4",
+          "turn_index": 2,
+          "evidence_quote": "viêm phổi nhưng chưa xác định",
+          "event_type": "condition",
+          "polarity": "uncertain",
+          "temporal_status": "active",
+          "verification_status": "differential",
+          "qualifiers": [],
+          "evidence_alignment": "not_grounded",
+          "criticality": "review_sensitive",
+          "reason": "evidence_not_located",
+          "suggested_action": "verify_edit_or_delete"
+        },
+        {
+          "review_id": "rev_4e84239e4fde43ca",
+          "turn_index": 3,
+          "evidence_quote": "Kế hoạch là điều trị triệu chứng",
+          "event_type": "care_action",
+          "polarity": "affirmed",
+          "temporal_status": "planned",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence_alignment": "not_grounded",
+          "criticality": "routine",
+          "reason": "evidence_not_located",
+          "suggested_action": "verify_edit_or_delete"
+        },
+        {
+          "review_id": "rev_e8151085db283608",
+          "turn_index": 3,
+          "evidence_quote": "chụp X-quang ngực",
+          "event_type": "investigation",
+          "polarity": "affirmed",
+          "temporal_status": "planned",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence_alignment": "not_grounded",
+          "criticality": "routine",
+          "reason": "evidence_not_located",
+          "suggested_action": "verify_edit_or_delete"
+        },
+        {
+          "review_id": "rev_5034b28ac7cac6ab",
+          "turn_index": 3,
+          "evidence_quote": "tái khám sau hai ngày",
+          "event_type": "care_action",
+          "polarity": "affirmed",
+          "temporal_status": "planned",
+          "verification_status": "not_applicable",
+          "qualifiers": [
+            {
+              "kind": "followup_interval",
+              "quote": "hai ngày"
+            }
+          ],
+          "evidence_alignment": "not_grounded",
+          "criticality": "routine",
+          "reason": "evidence_not_located",
+          "suggested_action": "verify_edit_or_delete"
+        }
+      ],
+      "unresolved_spans": [],
+      "status": "degraded",
+      "issues": [
+        {
+          "event_index": 2,
+          "turn_index": 0,
+          "event_id": null,
+          "raw_quote": "không dị ứng thuốc",
+          "issue_type": "quote_not_found",
+          "severity": "critical",
+          "message": "Candidate được giữ trong review queue vì evidence_quote không thể ground an toàn và duy nhất trong đúng lượt nói."
+        },
+        {
+          "event_index": 3,
+          "turn_index": 0,
+          "event_id": null,
+          "raw_quote": "hiện không dùng thuốc",
+          "issue_type": "quote_not_found",
+          "severity": "critical",
+          "message": "Candidate được giữ trong review queue vì evidence_quote không thể ground an toàn và duy nhất trong đúng lượt nói."
+        },
+        {
+          "event_index": 7,
+          "turn_index": 2,
+          "event_id": null,
+          "raw_quote": "viêm phế quản cấp",
+          "issue_type": "quote_not_found",
+          "severity": "critical",
+          "message": "Candidate được giữ trong review queue vì evidence_quote không thể ground an toàn và duy nhất trong đúng lượt nói."
+        },
+        {
+          "event_index": 8,
+          "turn_index": 2,
+          "event_id": null,
+          "raw_quote": "viêm phổi nhưng chưa xác định",
+          "issue_type": "quote_not_found",
+          "severity": "critical",
+          "message": "Candidate được giữ trong review queue vì evidence_quote không thể ground an toàn và duy nhất trong đúng lượt nói."
+        },
+        {
+          "event_index": 9,
+          "turn_index": 3,
+          "event_id": null,
+          "raw_quote": "Kế hoạch là điều trị triệu chứng",
+          "issue_type": "quote_not_found",
+          "severity": "critical",
+          "message": "Candidate được giữ trong review queue vì evidence_quote không thể ground an toàn và duy nhất trong đúng lượt nói."
+        },
+        {
+          "event_index": 10,
+          "turn_index": 3,
+          "event_id": null,
+          "raw_quote": "chụp X-quang ngực",
+          "issue_type": "quote_not_found",
+          "severity": "critical",
+          "message": "Candidate được giữ trong review queue vì evidence_quote không thể ground an toàn và duy nhất trong đúng lượt nói."
+        },
+        {
+          "event_index": 11,
+          "turn_index": 3,
+          "event_id": null,
+          "raw_quote": "tái khám sau hai ngày",
+          "issue_type": "quote_not_found",
+          "severity": "critical",
+          "message": "Candidate được giữ trong review queue vì evidence_quote không thể ground an toàn và duy nhất trong đúng lượt nói."
+        },
+        {
+          "event_index": null,
+          "turn_index": 4,
+          "event_id": null,
+          "raw_quote": null,
+          "issue_type": "missing_turn_output",
+          "severity": "critical",
+          "message": "LLM không trả coverage record cho lượt nói này."
+        },
+        {
+          "event_index": null,
+          "turn_index": 5,
+          "event_id": null,
+          "raw_quote": null,
+          "issue_type": "missing_turn_output",
+          "severity": "critical",
+          "message": "LLM không trả coverage record cho lượt nói này."
+        }
+      ],
+      "schema_version": "2.1"
+    },
+    "event_extraction_issues": [
+      {
+        "event_index": 2,
+        "turn_index": 0,
+        "event_id": null,
+        "raw_quote": "không dị ứng thuốc",
+        "issue_type": "quote_not_found",
+        "severity": "critical",
+        "message": "Candidate được giữ trong review queue vì evidence_quote không thể ground an toàn và duy nhất trong đúng lượt nói."
+      },
+      {
+        "event_index": 3,
+        "turn_index": 0,
+        "event_id": null,
+        "raw_quote": "hiện không dùng thuốc",
+        "issue_type": "quote_not_found",
+        "severity": "critical",
+        "message": "Candidate được giữ trong review queue vì evidence_quote không thể ground an toàn và duy nhất trong đúng lượt nói."
+      },
+      {
+        "event_index": 7,
+        "turn_index": 2,
+        "event_id": null,
+        "raw_quote": "viêm phế quản cấp",
+        "issue_type": "quote_not_found",
+        "severity": "critical",
+        "message": "Candidate được giữ trong review queue vì evidence_quote không thể ground an toàn và duy nhất trong đúng lượt nói."
+      },
+      {
+        "event_index": 8,
+        "turn_index": 2,
+        "event_id": null,
+        "raw_quote": "viêm phổi nhưng chưa xác định",
+        "issue_type": "quote_not_found",
+        "severity": "critical",
+        "message": "Candidate được giữ trong review queue vì evidence_quote không thể ground an toàn và duy nhất trong đúng lượt nói."
+      },
+      {
+        "event_index": 9,
+        "turn_index": 3,
+        "event_id": null,
+        "raw_quote": "Kế hoạch là điều trị triệu chứng",
+        "issue_type": "quote_not_found",
+        "severity": "critical",
+        "message": "Candidate được giữ trong review queue vì evidence_quote không thể ground an toàn và duy nhất trong đúng lượt nói."
+      },
+      {
+        "event_index": 10,
+        "turn_index": 3,
+        "event_id": null,
+        "raw_quote": "chụp X-quang ngực",
+        "issue_type": "quote_not_found",
+        "severity": "critical",
+        "message": "Candidate được giữ trong review queue vì evidence_quote không thể ground an toàn và duy nhất trong đúng lượt nói."
+      },
+      {
+        "event_index": 11,
+        "turn_index": 3,
+        "event_id": null,
+        "raw_quote": "tái khám sau hai ngày",
+        "issue_type": "quote_not_found",
+        "severity": "critical",
+        "message": "Candidate được giữ trong review queue vì evidence_quote không thể ground an toàn và duy nhất trong đúng lượt nói."
+      },
+      {
+        "event_index": null,
+        "turn_index": 4,
+        "event_id": null,
+        "raw_quote": null,
+        "issue_type": "missing_turn_output",
+        "severity": "critical",
+        "message": "LLM không trả coverage record cho lượt nói này."
+      },
+      {
+        "event_index": null,
+        "turn_index": 5,
+        "event_id": null,
+        "raw_quote": null,
+        "issue_type": "missing_turn_output",
+        "severity": "critical",
+        "message": "LLM không trả coverage record cho lượt nói này."
+      }
+    ],
+    "extraction_schema_version": "2.1",
+    "extraction_status": "degraded",
+    "soap_output": null,
+    "icd_eligibility": null,
+    "icd_suggestions": [],
+    "icd_retrieval_status": "not_run",
+    "icd_retrieval_metadata": null,
+    "review_package": null,
+    "completeness_output": {
+      "missing_fields": [
+        {
+          "field": "assessment",
+          "severity": "blocking",
+          "required_source": "doctor",
+          "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'assessment'.",
+          "question_hint": "Chẩn đoán xác định hoặc chẩn đoán làm việc hiện tại của bác sĩ là gì?"
+        },
+        {
+          "field": "plan",
+          "severity": "blocking",
+          "required_source": "doctor",
+          "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'plan'.",
+          "question_hint": "Kế hoạch xử trí, điều trị, xét nghiệm hoặc theo dõi hiện tại là gì?"
+        },
+        {
+          "field": "allergy",
+          "severity": "warning",
+          "required_source": "any",
+          "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'allergy'.",
+          "question_hint": "Vui lòng xác nhận thông tin dị ứng nếu có."
+        },
+        {
+          "field": "medication",
+          "severity": "warning",
+          "required_source": "any",
+          "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'medication'.",
+          "question_hint": "Vui lòng xác nhận thuốc đang sử dụng nếu có."
+        }
+      ],
+      "actionable_review_items": [
+        {
+          "item_id": "rev_6e91dad45c1c9004",
+          "review_key": "review_b610f2fe3b5767a7b5a3",
+          "source_kind": "review_candidate",
+          "event_id": null,
+          "turn_index": 0,
+          "quote": "hiện không dùng thuốc",
+          "reason": "evidence_not_located",
+          "severity": "warning",
+          "criticality": "routine",
+          "related_field": "medication",
+          "allowed_actions": [
+            "approve",
+            "edit",
+            "delete"
+          ],
+          "issue_types": [],
+          "message": "Candidate không có evidence span đủ tin cậy; cần bác sĩ xác nhận, sửa hoặc xóa."
+        },
+        {
+          "item_id": "rev_6fd8f9668d1cd47e",
+          "review_key": "review_03ef02122b872c9f243b",
+          "source_kind": "review_candidate",
+          "event_id": null,
+          "turn_index": 0,
+          "quote": "không dị ứng thuốc",
+          "reason": "evidence_not_located",
+          "severity": "blocking",
+          "criticality": "review_sensitive",
+          "related_field": "allergy",
+          "allowed_actions": [
+            "approve",
+            "edit",
+            "delete"
+          ],
+          "issue_types": [],
+          "message": "Candidate không có evidence span đủ tin cậy; cần bác sĩ xác nhận, sửa hoặc xóa."
+        },
+        {
+          "item_id": "rev_486a94817220e8d4",
+          "review_key": "review_0fd044f235927dd10017",
+          "source_kind": "review_candidate",
+          "event_id": null,
+          "turn_index": 2,
+          "quote": "viêm phổi nhưng chưa xác định",
+          "reason": "evidence_not_located",
+          "severity": "blocking",
+          "criticality": "review_sensitive",
+          "related_field": "assessment",
+          "allowed_actions": [
+            "approve",
+            "edit",
+            "delete"
+          ],
+          "issue_types": [],
+          "message": "Candidate không có evidence span đủ tin cậy; cần bác sĩ xác nhận, sửa hoặc xóa."
+        },
+        {
+          "item_id": "rev_8797c77308638098",
+          "review_key": "review_136133d8538e42c152a7",
+          "source_kind": "review_candidate",
+          "event_id": null,
+          "turn_index": 2,
+          "quote": "viêm phế quản cấp",
+          "reason": "evidence_not_located",
+          "severity": "blocking",
+          "criticality": "review_sensitive",
+          "related_field": "assessment",
+          "allowed_actions": [
+            "approve",
+            "edit",
+            "delete"
+          ],
+          "issue_types": [],
+          "message": "Candidate không có evidence span đủ tin cậy; cần bác sĩ xác nhận, sửa hoặc xóa."
+        },
+        {
+          "item_id": "rev_4e84239e4fde43ca",
+          "review_key": "review_df9d12248d7385b8eff7",
+          "source_kind": "review_candidate",
+          "event_id": null,
+          "turn_index": 3,
+          "quote": "Kế hoạch là điều trị triệu chứng",
+          "reason": "evidence_not_located",
+          "severity": "warning",
+          "criticality": "routine",
+          "related_field": "plan",
+          "allowed_actions": [
+            "approve",
+            "edit",
+            "delete"
+          ],
+          "issue_types": [],
+          "message": "Candidate không có evidence span đủ tin cậy; cần bác sĩ xác nhận, sửa hoặc xóa."
+        },
+        {
+          "item_id": "rev_5034b28ac7cac6ab",
+          "review_key": "review_ef627ff53414ed6959a7",
+          "source_kind": "review_candidate",
+          "event_id": null,
+          "turn_index": 3,
+          "quote": "tái khám sau hai ngày",
+          "reason": "evidence_not_located",
+          "severity": "warning",
+          "criticality": "routine",
+          "related_field": "plan",
+          "allowed_actions": [
+            "approve",
+            "edit",
+            "delete"
+          ],
+          "issue_types": [],
+          "message": "Candidate không có evidence span đủ tin cậy; cần bác sĩ xác nhận, sửa hoặc xóa."
+        },
+        {
+          "item_id": "rev_e8151085db283608",
+          "review_key": "review_6aa0b95a277da61f79cc",
+          "source_kind": "review_candidate",
+          "event_id": null,
+          "turn_index": 3,
+          "quote": "chụp X-quang ngực",
+          "reason": "evidence_not_located",
+          "severity": "warning",
+          "criticality": "routine",
+          "related_field": "plan",
+          "allowed_actions": [
+            "approve",
+            "edit",
+            "delete"
+          ],
+          "issue_types": [],
+          "message": "Candidate không có evidence span đủ tin cậy; cần bác sĩ xác nhận, sửa hoặc xóa."
+        }
+      ],
+      "missing_field_diagnostics": [
+        {
+          "field": "assessment",
+          "reason": "candidate_rejected",
+          "related_issues": []
+        },
+        {
+          "field": "plan",
+          "reason": "candidate_rejected",
+          "related_issues": []
+        },
+        {
+          "field": "allergy",
+          "reason": "candidate_rejected",
+          "related_issues": []
+        },
+        {
+          "field": "medication",
+          "reason": "candidate_rejected",
+          "related_issues": []
+        }
+      ],
+      "has_blocking_missing_fields": true,
+      "has_blocking_review_items": true,
+      "ready_for_generation": false,
+      "schema_version": "2.0"
+    },
+    "missing_fields": [
+      {
+        "field": "assessment",
+        "severity": "blocking",
+        "required_source": "doctor",
+        "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'assessment'.",
+        "question_hint": "Chẩn đoán xác định hoặc chẩn đoán làm việc hiện tại của bác sĩ là gì?"
+      },
+      {
+        "field": "plan",
+        "severity": "blocking",
+        "required_source": "doctor",
+        "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'plan'.",
+        "question_hint": "Kế hoạch xử trí, điều trị, xét nghiệm hoặc theo dõi hiện tại là gì?"
+      },
+      {
+        "field": "allergy",
+        "severity": "warning",
+        "required_source": "any",
+        "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'allergy'.",
+        "question_hint": "Vui lòng xác nhận thông tin dị ứng nếu có."
+      },
+      {
+        "field": "medication",
+        "severity": "warning",
+        "required_source": "any",
+        "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'medication'.",
+        "question_hint": "Vui lòng xác nhận thuốc đang sử dụng nếu có."
+      }
+    ],
+    "has_blocking_missing_fields": true,
+    "actionable_review_items": [
+      {
+        "item_id": "rev_6e91dad45c1c9004",
+        "review_key": "review_b610f2fe3b5767a7b5a3",
+        "source_kind": "review_candidate",
+        "event_id": null,
+        "turn_index": 0,
+        "quote": "hiện không dùng thuốc",
+        "reason": "evidence_not_located",
+        "severity": "warning",
+        "criticality": "routine",
+        "related_field": "medication",
+        "allowed_actions": [
+          "approve",
+          "edit",
+          "delete"
+        ],
+        "issue_types": [],
+        "message": "Candidate không có evidence span đủ tin cậy; cần bác sĩ xác nhận, sửa hoặc xóa."
+      },
+      {
+        "item_id": "rev_6fd8f9668d1cd47e",
+        "review_key": "review_03ef02122b872c9f243b",
+        "source_kind": "review_candidate",
+        "event_id": null,
+        "turn_index": 0,
+        "quote": "không dị ứng thuốc",
+        "reason": "evidence_not_located",
+        "severity": "blocking",
+        "criticality": "review_sensitive",
+        "related_field": "allergy",
+        "allowed_actions": [
+          "approve",
+          "edit",
+          "delete"
+        ],
+        "issue_types": [],
+        "message": "Candidate không có evidence span đủ tin cậy; cần bác sĩ xác nhận, sửa hoặc xóa."
+      },
+      {
+        "item_id": "rev_486a94817220e8d4",
+        "review_key": "review_0fd044f235927dd10017",
+        "source_kind": "review_candidate",
+        "event_id": null,
+        "turn_index": 2,
+        "quote": "viêm phổi nhưng chưa xác định",
+        "reason": "evidence_not_located",
+        "severity": "blocking",
+        "criticality": "review_sensitive",
+        "related_field": "assessment",
+        "allowed_actions": [
+          "approve",
+          "edit",
+          "delete"
+        ],
+        "issue_types": [],
+        "message": "Candidate không có evidence span đủ tin cậy; cần bác sĩ xác nhận, sửa hoặc xóa."
+      },
+      {
+        "item_id": "rev_8797c77308638098",
+        "review_key": "review_136133d8538e42c152a7",
+        "source_kind": "review_candidate",
+        "event_id": null,
+        "turn_index": 2,
+        "quote": "viêm phế quản cấp",
+        "reason": "evidence_not_located",
+        "severity": "blocking",
+        "criticality": "review_sensitive",
+        "related_field": "assessment",
+        "allowed_actions": [
+          "approve",
+          "edit",
+          "delete"
+        ],
+        "issue_types": [],
+        "message": "Candidate không có evidence span đủ tin cậy; cần bác sĩ xác nhận, sửa hoặc xóa."
+      },
+      {
+        "item_id": "rev_4e84239e4fde43ca",
+        "review_key": "review_df9d12248d7385b8eff7",
+        "source_kind": "review_candidate",
+        "event_id": null,
+        "turn_index": 3,
+        "quote": "Kế hoạch là điều trị triệu chứng",
+        "reason": "evidence_not_located",
+        "severity": "warning",
+        "criticality": "routine",
+        "related_field": "plan",
+        "allowed_actions": [
+          "approve",
+          "edit",
+          "delete"
+        ],
+        "issue_types": [],
+        "message": "Candidate không có evidence span đủ tin cậy; cần bác sĩ xác nhận, sửa hoặc xóa."
+      },
+      {
+        "item_id": "rev_5034b28ac7cac6ab",
+        "review_key": "review_ef627ff53414ed6959a7",
+        "source_kind": "review_candidate",
+        "event_id": null,
+        "turn_index": 3,
+        "quote": "tái khám sau hai ngày",
+        "reason": "evidence_not_located",
+        "severity": "warning",
+        "criticality": "routine",
+        "related_field": "plan",
+        "allowed_actions": [
+          "approve",
+          "edit",
+          "delete"
+        ],
+        "issue_types": [],
+        "message": "Candidate không có evidence span đủ tin cậy; cần bác sĩ xác nhận, sửa hoặc xóa."
+      },
+      {
+        "item_id": "rev_e8151085db283608",
+        "review_key": "review_6aa0b95a277da61f79cc",
+        "source_kind": "review_candidate",
+        "event_id": null,
+        "turn_index": 3,
+        "quote": "chụp X-quang ngực",
+        "reason": "evidence_not_located",
+        "severity": "warning",
+        "criticality": "routine",
+        "related_field": "plan",
+        "allowed_actions": [
+          "approve",
+          "edit",
+          "delete"
+        ],
+        "issue_types": [],
+        "message": "Candidate không có evidence span đủ tin cậy; cần bác sĩ xác nhận, sửa hoặc xóa."
+      }
+    ],
+    "has_blocking_review_items": true,
+    "actionable_review_round": 0,
+    "max_actionable_review_rounds": 2,
+    "actionable_review_history": [],
+    "resolved_actionable_review_keys": [],
+    "ready_for_generation": false,
+    "clarification_questions": [
+      {
+        "field": "assessment",
+        "question": "Chẩn đoán xác định hoặc chẩn đoán làm việc hiện tại của bác sĩ là gì?",
+        "required_source": "doctor",
+        "missing_reason": "candidate_rejected",
+        "related_issues": [],
+        "allowed_actions": [
+          "provide_diagnosis",
+          "confirm_undetermined"
+        ]
+      },
+      {
+        "field": "plan",
+        "question": "Kế hoạch xử trí, điều trị, xét nghiệm hoặc theo dõi hiện tại là gì?",
+        "required_source": "doctor",
+        "missing_reason": "candidate_rejected",
+        "related_issues": [],
+        "allowed_actions": [
+          "provide_information"
+        ]
+      }
+    ],
+    "missing_field_diagnostics": [
+      {
+        "field": "assessment",
+        "reason": "candidate_rejected",
+        "related_issues": []
+      },
+      {
+        "field": "plan",
+        "reason": "candidate_rejected",
+        "related_issues": []
+      },
+      {
+        "field": "allergy",
+        "reason": "candidate_rejected",
+        "related_issues": []
+      },
+      {
+        "field": "medication",
+        "reason": "candidate_rejected",
+        "related_issues": []
+      }
+    ],
+    "clarification_round": 0,
+    "max_clarification_rounds": 2,
+    "clarification_history": [],
+    "workflow_status": "needs_clarification",
+    "errors": []
+  }
+}

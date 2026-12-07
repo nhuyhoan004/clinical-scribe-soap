@@ -1,0 +1,807 @@
+{
+  "workflow_run_id": "manual-eval-06_resolved_past_diagnosis",
+  "input_file": "samples\\live_e2e\\06_resolved_past_diagnosis.txt",
+  "state": {
+    "workflow_run_id": "manual-eval-06_resolved_past_diagnosis",
+    "transcript": "BN: Tôi đến khám vì ho nhẹ từ sáng nay.\nBN: Tôi không dị ứng thuốc và hiện không dùng thuốc.\nBS: Đánh giá của bác sĩ là viêm phổi trước đây đã khỏi hoàn toàn; đây không phải chẩn đoán hiện tại.\nBS: Hiện phổi thông khí đều và không có ran.\nBS: Kế hoạch là theo dõi triệu chứng và tái khám nếu ho kéo dài quá ba ngày.\n",
+    "safety_identifier": null,
+    "guardrail_decision": null,
+    "normalized_text": "Bệnh nhân: Tôi đến khám vì ho nhẹ từ sáng nay.\nBệnh nhân: Tôi không dị ứng thuốc và hiện không dùng thuốc.\nBác sĩ: Đánh giá của bác sĩ là viêm phổi trước đây đã khỏi hoàn toàn; đây không phải chẩn đoán hiện tại.\nBác sĩ: Hiện phổi thông khí đều và không có ran.\nBác sĩ: Kế hoạch là theo dõi triệu chứng và tái khám nếu ho kéo dài quá ba ngày.",
+    "normalization": {
+      "original_text": "BN: Tôi đến khám vì ho nhẹ từ sáng nay.\nBN: Tôi không dị ứng thuốc và hiện không dùng thuốc.\nBS: Đánh giá của bác sĩ là viêm phổi trước đây đã khỏi hoàn toàn; đây không phải chẩn đoán hiện tại.\nBS: Hiện phổi thông khí đều và không có ran.\nBS: Kế hoạch là theo dõi triệu chứng và tái khám nếu ho kéo dài quá ba ngày.\n",
+      "normalized_text": "Bệnh nhân: Tôi đến khám vì ho nhẹ từ sáng nay.\nBệnh nhân: Tôi không dị ứng thuốc và hiện không dùng thuốc.\nBác sĩ: Đánh giá của bác sĩ là viêm phổi trước đây đã khỏi hoàn toàn; đây không phải chẩn đoán hiện tại.\nBác sĩ: Hiện phổi thông khí đều và không có ran.\nBác sĩ: Kế hoạch là theo dõi triệu chứng và tái khám nếu ho kéo dài quá ba ngày.",
+      "turns": [
+        {
+          "speaker": "patient",
+          "text": "Tôi đến khám vì ho nhẹ từ sáng nay.",
+          "normalized_start": 11,
+          "normalized_end": 46,
+          "original_start": 4,
+          "original_end": 39
+        },
+        {
+          "speaker": "patient",
+          "text": "Tôi không dị ứng thuốc và hiện không dùng thuốc.",
+          "normalized_start": 58,
+          "normalized_end": 106,
+          "original_start": 44,
+          "original_end": 92
+        },
+        {
+          "speaker": "doctor",
+          "text": "Đánh giá của bác sĩ là viêm phổi trước đây đã khỏi hoàn toàn; đây không phải chẩn đoán hiện tại.",
+          "normalized_start": 115,
+          "normalized_end": 211,
+          "original_start": 97,
+          "original_end": 193
+        },
+        {
+          "speaker": "doctor",
+          "text": "Hiện phổi thông khí đều và không có ran.",
+          "normalized_start": 220,
+          "normalized_end": 260,
+          "original_start": 198,
+          "original_end": 238
+        },
+        {
+          "speaker": "doctor",
+          "text": "Kế hoạch là theo dõi triệu chứng và tái khám nếu ho kéo dài quá ba ngày.",
+          "normalized_start": 269,
+          "normalized_end": 341,
+          "original_start": 243,
+          "original_end": 315
+        }
+      ],
+      "offset_map": [
+        {
+          "normalized_start": 0,
+          "normalized_end": 11,
+          "original_start": 0,
+          "original_end": 4,
+          "exact": false
+        },
+        {
+          "normalized_start": 11,
+          "normalized_end": 47,
+          "original_start": 4,
+          "original_end": 40,
+          "exact": true
+        },
+        {
+          "normalized_start": 47,
+          "normalized_end": 58,
+          "original_start": 40,
+          "original_end": 44,
+          "exact": false
+        },
+        {
+          "normalized_start": 58,
+          "normalized_end": 107,
+          "original_start": 44,
+          "original_end": 93,
+          "exact": true
+        },
+        {
+          "normalized_start": 107,
+          "normalized_end": 115,
+          "original_start": 93,
+          "original_end": 97,
+          "exact": false
+        },
+        {
+          "normalized_start": 115,
+          "normalized_end": 212,
+          "original_start": 97,
+          "original_end": 194,
+          "exact": true
+        },
+        {
+          "normalized_start": 212,
+          "normalized_end": 220,
+          "original_start": 194,
+          "original_end": 198,
+          "exact": false
+        },
+        {
+          "normalized_start": 220,
+          "normalized_end": 261,
+          "original_start": 198,
+          "original_end": 239,
+          "exact": true
+        },
+        {
+          "normalized_start": 261,
+          "normalized_end": 269,
+          "original_start": 239,
+          "original_end": 243,
+          "exact": false
+        },
+        {
+          "normalized_start": 269,
+          "normalized_end": 341,
+          "original_start": 243,
+          "original_end": 315,
+          "exact": true
+        }
+      ],
+      "speaker_labels_inferred": false
+    },
+    "language_validation": {
+      "language": "vi",
+      "supported": true,
+      "vietnamese_score": 28,
+      "english_score": 0,
+      "reason": "Đã phát hiện các dấu hiệu ngôn ngữ lâm sàng tiếng Việt."
+    },
+    "clinical_facts": {
+      "facts": [
+        {
+          "fact_id": "evt_bb2b265919c61766",
+          "category": "symptom",
+          "concept": "ho nhẹ",
+          "text": "ho nhẹ sáng nay",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 0,
+              "quote": "ho nhẹ",
+              "source_span": {
+                "start": 20,
+                "end": 26
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_25144e6fc55ef4d4",
+          "category": "allergy",
+          "concept": "không dị ứng thuốc",
+          "text": "không dị ứng thuốc",
+          "assertion": "negated",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 1,
+              "quote": "không dị ứng thuốc",
+              "source_span": {
+                "start": 48,
+                "end": 66
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_5daddcc002cd7a32",
+          "category": "medication",
+          "concept": "hiện không dùng thuốc",
+          "text": "hiện không dùng thuốc",
+          "assertion": "negated",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 1,
+              "quote": "hiện không dùng thuốc",
+              "source_span": {
+                "start": 70,
+                "end": 91
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_2d0a8f347662631b",
+          "category": "assessment",
+          "concept": "viêm phổi trước đây đã khỏi hoàn toàn",
+          "text": "viêm phổi trước đây đã khỏi hoàn toàn",
+          "assertion": "present",
+          "temporality": "resolved",
+          "evidence": [
+            {
+              "turn_index": 2,
+              "quote": "viêm phổi trước đây đã khỏi hoàn toàn",
+              "source_span": {
+                "start": 120,
+                "end": 157
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": "confirmed_diagnosis"
+        },
+        {
+          "fact_id": "evt_fb47eb1cab429b4d",
+          "category": "physical_exam",
+          "concept": "phổi thông khí đều",
+          "text": "phổi thông khí đều",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 3,
+              "quote": "phổi thông khí đều",
+              "source_span": {
+                "start": 203,
+                "end": 221
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_90a2787743a6d98d",
+          "category": "physical_exam",
+          "concept": "không có ran",
+          "text": "không có ran",
+          "assertion": "negated",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 3,
+              "quote": "không có ran",
+              "source_span": {
+                "start": 225,
+                "end": 237
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_f3f27b94a3078a4d",
+          "category": "plan",
+          "concept": "theo dõi triệu chứng",
+          "text": "theo dõi triệu chứng",
+          "assertion": "present",
+          "temporality": "planned",
+          "evidence": [
+            {
+              "turn_index": 4,
+              "quote": "theo dõi triệu chứng",
+              "source_span": {
+                "start": 255,
+                "end": 275
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_e05c191140a7f74b",
+          "category": "plan",
+          "concept": "tái khám nếu ho kéo dài quá ba ngày",
+          "text": "tái khám nếu ho kéo dài quá ba ngày",
+          "assertion": "present",
+          "temporality": "planned",
+          "evidence": [
+            {
+              "turn_index": 4,
+              "quote": "tái khám nếu ho kéo dài quá ba ngày",
+              "source_span": {
+                "start": 279,
+                "end": 314
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        }
+      ],
+      "status": "degraded"
+    },
+    "clinical_events": {
+      "events": [
+        {
+          "event_id": "evt_bb2b265919c61766",
+          "event_type": "symptom",
+          "documentation_context": "patient_report",
+          "concept": "ho nhẹ",
+          "display_text": "ho nhẹ sáng nay",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [
+            {
+              "qualifier_id": "qlf_fa9491e41c47a034",
+              "type": "onset",
+              "raw_value": "sáng nay",
+              "normalized": {
+                "value": "sáng nay",
+                "unit": null
+              },
+              "source_span": {
+                "start": 30,
+                "end": 38
+              },
+              "source_type": "transcript_span",
+              "normalization_status": "success"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_1ec2a1c82bc781a3",
+              "turn_index": 0,
+              "mention_quote": "ho nhẹ",
+              "context_quote": "ho nhẹ từ sáng nay",
+              "mention_span": {
+                "start": 20,
+                "end": 26
+              },
+              "context_span": {
+                "start": 20,
+                "end": 38
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_25144e6fc55ef4d4",
+          "event_type": "allergy",
+          "documentation_context": "patient_report",
+          "concept": "không dị ứng thuốc",
+          "display_text": "không dị ứng thuốc",
+          "polarity": "negated",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_1ec2a1c82bc781a3",
+              "turn_index": 1,
+              "mention_quote": "không dị ứng thuốc",
+              "context_quote": "không dị ứng thuốc",
+              "mention_span": {
+                "start": 48,
+                "end": 66
+              },
+              "context_span": {
+                "start": 48,
+                "end": 66
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_5daddcc002cd7a32",
+          "event_type": "medication",
+          "documentation_context": "patient_report",
+          "concept": "hiện không dùng thuốc",
+          "display_text": "hiện không dùng thuốc",
+          "polarity": "negated",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_1ec2a1c82bc781a3",
+              "turn_index": 1,
+              "mention_quote": "hiện không dùng thuốc",
+              "context_quote": "hiện không dùng thuốc",
+              "mention_span": {
+                "start": 70,
+                "end": 91
+              },
+              "context_span": {
+                "start": 70,
+                "end": 91
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_2d0a8f347662631b",
+          "event_type": "condition",
+          "documentation_context": "clinician_assessment",
+          "concept": "viêm phổi trước đây đã khỏi hoàn toàn",
+          "display_text": "viêm phổi trước đây đã khỏi hoàn toàn",
+          "polarity": "affirmed",
+          "temporal_status": "resolved",
+          "verification_status": "confirmed",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_1ec2a1c82bc781a3",
+              "turn_index": 2,
+              "mention_quote": "viêm phổi trước đây đã khỏi hoàn toàn",
+              "context_quote": "viêm phổi trước đây đã khỏi hoàn toàn",
+              "mention_span": {
+                "start": 120,
+                "end": 157
+              },
+              "context_span": {
+                "start": 120,
+                "end": 157
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_466ac671ae1e1cc1",
+          "event_type": "condition",
+          "documentation_context": "clinician_assessment",
+          "concept": "đây không phải chẩn đoán hiện tại",
+          "display_text": "đây không phải chẩn đoán hiện tại",
+          "polarity": "negated",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_1ec2a1c82bc781a3",
+              "turn_index": 2,
+              "mention_quote": "đây không phải chẩn đoán hiện tại",
+              "context_quote": "đây không phải chẩn đoán hiện tại",
+              "mention_span": {
+                "start": 159,
+                "end": 192
+              },
+              "context_span": {
+                "start": 159,
+                "end": 192
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "needs_review",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_fb47eb1cab429b4d",
+          "event_type": "observation",
+          "documentation_context": "clinician_observation",
+          "concept": "phổi thông khí đều",
+          "display_text": "phổi thông khí đều",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_1ec2a1c82bc781a3",
+              "turn_index": 3,
+              "mention_quote": "phổi thông khí đều",
+              "context_quote": "phổi thông khí đều",
+              "mention_span": {
+                "start": 203,
+                "end": 221
+              },
+              "context_span": {
+                "start": 203,
+                "end": 221
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_90a2787743a6d98d",
+          "event_type": "observation",
+          "documentation_context": "clinician_observation",
+          "concept": "không có ran",
+          "display_text": "không có ran",
+          "polarity": "negated",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_1ec2a1c82bc781a3",
+              "turn_index": 3,
+              "mention_quote": "không có ran",
+              "context_quote": "không có ran",
+              "mention_span": {
+                "start": 225,
+                "end": 237
+              },
+              "context_span": {
+                "start": 225,
+                "end": 237
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_f3f27b94a3078a4d",
+          "event_type": "care_action",
+          "documentation_context": "clinician_plan",
+          "concept": "theo dõi triệu chứng",
+          "display_text": "theo dõi triệu chứng",
+          "polarity": "affirmed",
+          "temporal_status": "planned",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_1ec2a1c82bc781a3",
+              "turn_index": 4,
+              "mention_quote": "theo dõi triệu chứng",
+              "context_quote": "theo dõi triệu chứng",
+              "mention_span": {
+                "start": 255,
+                "end": 275
+              },
+              "context_span": {
+                "start": 255,
+                "end": 275
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_e05c191140a7f74b",
+          "event_type": "care_action",
+          "documentation_context": "clinician_plan",
+          "concept": "tái khám nếu ho kéo dài quá ba ngày",
+          "display_text": "tái khám nếu ho kéo dài quá ba ngày",
+          "polarity": "affirmed",
+          "temporal_status": "planned",
+          "verification_status": "not_applicable",
+          "qualifiers": [
+            {
+              "qualifier_id": "qlf_34cef2378f6ddb3f",
+              "type": "followup_interval",
+              "raw_value": "quá ba ngày",
+              "normalized": {
+                "value": 3,
+                "unit": "day"
+              },
+              "source_span": {
+                "start": 303,
+                "end": 314
+              },
+              "source_type": "transcript_span",
+              "normalization_status": "success"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_1ec2a1c82bc781a3",
+              "turn_index": 4,
+              "mention_quote": "tái khám nếu ho kéo dài quá ba ngày",
+              "context_quote": "tái khám nếu ho kéo dài quá ba ngày",
+              "mention_span": {
+                "start": 279,
+                "end": 314
+              },
+              "context_span": {
+                "start": 279,
+                "end": 314
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        }
+      ],
+      "review_candidates": [],
+      "unresolved_spans": [
+        {
+          "source_id": "src_1ec2a1c82bc781a3",
+          "turn_index": 2,
+          "quote": "đây không phải chẩn đoán hiện tại",
+          "source_span": {
+            "start": 159,
+            "end": 192
+          },
+          "reason": "semantic_conflict"
+        }
+      ],
+      "status": "degraded",
+      "issues": [
+        {
+          "event_index": 4,
+          "turn_index": 2,
+          "event_id": "evt_466ac671ae1e1cc1",
+          "raw_quote": "đây không phải chẩn đoán hiện tại",
+          "issue_type": "semantic_contract_error",
+          "severity": "critical",
+          "message": "Clinician condition yêu cầu verification_status."
+        }
+      ],
+      "schema_version": "2.1"
+    },
+    "event_extraction_issues": [
+      {
+        "event_index": 4,
+        "turn_index": 2,
+        "event_id": "evt_466ac671ae1e1cc1",
+        "raw_quote": "đây không phải chẩn đoán hiện tại",
+        "issue_type": "semantic_contract_error",
+        "severity": "critical",
+        "message": "Clinician condition yêu cầu verification_status."
+      }
+    ],
+    "extraction_schema_version": "2.1",
+    "extraction_status": "degraded",
+    "soap_output": null,
+    "icd_eligibility": null,
+    "icd_suggestions": [],
+    "icd_retrieval_status": "not_run",
+    "icd_retrieval_metadata": null,
+    "review_package": null,
+    "completeness_output": {
+      "missing_fields": [
+        {
+          "field": "assessment",
+          "severity": "blocking",
+          "required_source": "doctor",
+          "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'assessment'.",
+          "question_hint": "Chẩn đoán xác định hoặc chẩn đoán làm việc hiện tại của bác sĩ là gì?"
+        }
+      ],
+      "actionable_review_items": [
+        {
+          "item_id": "evt_466ac671ae1e1cc1",
+          "review_key": "review_f6be5e23619814ca795b",
+          "source_kind": "event",
+          "event_id": "evt_466ac671ae1e1cc1",
+          "turn_index": 2,
+          "quote": "đây không phải chẩn đoán hiện tại",
+          "reason": "semantic_contract_error",
+          "severity": "blocking",
+          "criticality": "review_sensitive",
+          "related_field": "assessment",
+          "allowed_actions": [
+            "edit",
+            "delete"
+          ],
+          "issue_types": [
+            "semantic_contract_error"
+          ],
+          "message": "Clinician condition yêu cầu verification_status."
+        }
+      ],
+      "missing_field_diagnostics": [
+        {
+          "field": "assessment",
+          "reason": "insufficient_semantics",
+          "related_issues": [
+            {
+              "event_index": 4,
+              "turn_index": 2,
+              "event_id": "evt_466ac671ae1e1cc1",
+              "raw_quote": "đây không phải chẩn đoán hiện tại",
+              "issue_type": "semantic_contract_error",
+              "severity": "critical",
+              "message": "Clinician condition yêu cầu verification_status."
+            }
+          ]
+        }
+      ],
+      "has_blocking_missing_fields": true,
+      "has_blocking_review_items": true,
+      "ready_for_generation": false,
+      "schema_version": "2.0"
+    },
+    "missing_fields": [
+      {
+        "field": "assessment",
+        "severity": "blocking",
+        "required_source": "doctor",
+        "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'assessment'.",
+        "question_hint": "Chẩn đoán xác định hoặc chẩn đoán làm việc hiện tại của bác sĩ là gì?"
+      }
+    ],
+    "has_blocking_missing_fields": true,
+    "actionable_review_items": [
+      {
+        "item_id": "evt_466ac671ae1e1cc1",
+        "review_key": "review_f6be5e23619814ca795b",
+        "source_kind": "event",
+        "event_id": "evt_466ac671ae1e1cc1",
+        "turn_index": 2,
+        "quote": "đây không phải chẩn đoán hiện tại",
+        "reason": "semantic_contract_error",
+        "severity": "blocking",
+        "criticality": "review_sensitive",
+        "related_field": "assessment",
+        "allowed_actions": [
+          "edit",
+          "delete"
+        ],
+        "issue_types": [
+          "semantic_contract_error"
+        ],
+        "message": "Clinician condition yêu cầu verification_status."
+      }
+    ],
+    "has_blocking_review_items": true,
+    "actionable_review_round": 0,
+    "max_actionable_review_rounds": 2,
+    "actionable_review_history": [],
+    "resolved_actionable_review_keys": [],
+    "ready_for_generation": false,
+    "clarification_questions": [
+      {
+        "field": "assessment",
+        "question": "Chẩn đoán xác định hoặc chẩn đoán làm việc hiện tại của bác sĩ là gì?",
+        "required_source": "doctor",
+        "missing_reason": "insufficient_semantics",
+        "related_issues": [
+          {
+            "event_index": 4,
+            "turn_index": 2,
+            "event_id": "evt_466ac671ae1e1cc1",
+            "raw_quote": "đây không phải chẩn đoán hiện tại",
+            "issue_type": "semantic_contract_error",
+            "severity": "critical",
+            "message": "Clinician condition yêu cầu verification_status."
+          }
+        ],
+        "allowed_actions": [
+          "provide_diagnosis",
+          "confirm_undetermined"
+        ]
+      }
+    ],
+    "missing_field_diagnostics": [
+      {
+        "field": "assessment",
+        "reason": "insufficient_semantics",
+        "related_issues": [
+          {
+            "event_index": 4,
+            "turn_index": 2,
+            "event_id": "evt_466ac671ae1e1cc1",
+            "raw_quote": "đây không phải chẩn đoán hiện tại",
+            "issue_type": "semantic_contract_error",
+            "severity": "critical",
+            "message": "Clinician condition yêu cầu verification_status."
+          }
+        ]
+      }
+    ],
+    "clarification_round": 0,
+    "max_clarification_rounds": 2,
+    "clarification_history": [],
+    "workflow_status": "needs_clarification",
+    "errors": []
+  }
+}

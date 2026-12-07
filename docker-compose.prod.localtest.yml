@@ -1,0 +1,39 @@
+# Chạy thử stack production KHI CHƯA CÓ DOMAIN. Không phải file để deploy.
+#
+#   docker compose -f docker-compose.prod.yml -f docker-compose.prod.localtest.yml \
+#     --env-file .env.prod up -d
+#   # mở http://localhost:3000
+#
+# Việc nó làm: bỏ Caddy ra khỏi stack và mở cổng frontend ra localhost. Ba service
+# còn lại (postgres, backend, frontend) chạy ĐÚNG như production — cùng image, cùng
+# `APP_ENV=production`, cùng migration, cùng đường proxy `/api/v1/*` của Next.
+#
+# Vì sao bỏ Caddy thay vì cho nó dùng chứng chỉ tự ký: khi chưa có domain thì Caddy
+# không có gì để xin chứng chỉ cho, mà mọi lần thử sai đều tính vào giới hạn **5 lần
+# cấp trùng mỗi tuần** của Let's Encrypt. Hết quota lúc domain thật về là phải chờ
+# sang tuần.
+#
+# THỨ DUY NHẤT không được kiểm ở đây là TLS và redirect www -> apex. Toàn bộ phần
+# còn lại — đăng nhập, phân quyền, sinh SOAP, tra ICD — đi đúng đường của production.
+#
+# Sau khi có domain thật thì KHÔNG dùng file này nữa: chỉ cần `-f docker-compose.prod.yml`.
+
+services:
+  # `!reset null` gỡ hẳn phần `ports` của service, không phải ghi đè bằng danh sách
+  # rỗng. Cần thiết vì Compose mặc định GỘP danh sách port giữa các file, nên khai
+  # `ports: []` không xoá được 80/443 mà chỉ thêm vào.
+  caddy:
+    ports: !reset null
+    # Không tự khởi động cùng `up`: profile không được kích hoạt thì service bị bỏ qua.
+    profiles: ["khong-dung-khi-test-cuc-bo"]
+
+  frontend:
+    ports:
+      # CHỈ bind vào 127.0.0.1, không phải 0.0.0.0. Nếu chạy file này trên máy có IP
+      # công khai thì `- "3000:3000"` sẽ phơi ứng dụng ra Internet qua http chưa mã
+      # hoá — mật khẩu đăng nhập đi trên đường truyền dạng rõ.
+      #
+      # Cổng đổi được vì stack dev (`docker-compose.yml`) cũng dùng 3000: chạy cả
+      # hai cùng lúc thì container này chết với "address already in use". Khi đó
+      # đặt LOCALTEST_PORT=3100 thay vì phải tắt stack dev đang làm dở.
+      - "127.0.0.1:${LOCALTEST_PORT:-3000}:3000"

@@ -1,0 +1,78 @@
+@startuml
+title Clinical Scribe SOAP — Component diagram
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam linetype ortho
+skinparam nodesep 55
+skinparam ranksep 70
+skinparam ComponentFontSize 13
+skinparam ArrowFontSize 12
+
+actor "Bác sĩ\n(clinician)" as Clinician
+actor "Quản trị viên\n(admin)" as Admin
+
+rectangle "Web application\nNext.js / React" as Web #E8F0FE
+
+package "FastAPI backend" as API #FFF8E1 {
+  component "Access-token perimeter\nJWT authentication + RBAC" as Auth
+
+  package "API layer" as ApiLayer #FFFDE7 {
+    component "Clinical APIs\npatients, encounters, transcripts,\nrecordings, notes, SOAP" as ClinicalAPI
+    component "Operations APIs\nusers, audit logs, recording metadata" as OpsAPI
+  }
+
+  package "Clinical intelligence" as ClinIntel #FFF3E0 {
+    component "Clinical-note workflow\nLangGraph" as Workflow
+    component "Guardrails + transcript\nnormalization + completeness" as Safety
+    component "SOAP composer" as SOAP
+    component "ICD retrieval\nlexical + dense + rerank" as ICD
+    component "Copilot chat agent" as Chat
+  }
+}
+
+package "Data stores" #E8F5E9 {
+  database "PostgreSQL + pgvector\nclinical data, users,\nnotes, ICD catalog, audit log" as DB
+  folder "Persistent upload volume\noriginal transcript/audio files" as Storage
+}
+
+cloud "OpenAI speech-to-text\ngpt-4o-transcribe" as STT #F3E5F5
+package "LLM providers" #F3E5F5 {
+  cloud "OpenAI / OpenRouter / Gemini" as LLM
+}
+
+Clinician --> Web
+Admin --> Web
+Web --> Auth : HTTPS / REST + Bearer token
+Auth -down-> ClinicalAPI
+Auth -down-> OpsAPI
+
+ClinicalAPI -right-> STT : audio in / transcript out
+ClinicalAPI -down-> Workflow : generate draft note
+ClinicalAPI -down-> Chat : copilot query
+ClinicalAPI --> DB
+ClinicalAPI --> Storage
+OpsAPI --> DB
+
+Workflow -down-> Safety
+Workflow -right-> SOAP
+SOAP -right-> ICD
+Safety -down-> LLM : policy / extraction
+SOAP -down-> LLM
+Chat -down-> LLM
+ICD --> DB : ICD catalog
+
+note right of Admin
+  Operational role only:
+  - manage user accounts
+  - read audit logs
+  - read permitted metadata
+
+  No transcript, SOAP, or other PHI access.
+  Admin never approves or signs a clinical note.
+end note
+
+note bottom of ClinIntel
+  Produces a review package / draft only.
+  A clinician must review and sign.
+end note
+@enduml

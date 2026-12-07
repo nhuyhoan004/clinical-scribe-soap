@@ -1,0 +1,113 @@
+{
+  "schema_version": "2.0",
+  "template_id": "endocrinology",
+  "display_name": "Nội tiết",
+  "version": "2.0.0",
+  "language": "vi-VN",
+  "use_when": "Đái tháo đường, bệnh tuyến giáp, béo phì, rối loạn lipid hoặc vấn đề nội tiết khác.",
+  "sections": {
+    "subjective": {
+      "title": "S - Subjective",
+      "category_order": [
+        "chief_complaint",
+        "symptom",
+        "duration",
+        "past_medical_history",
+        "medication",
+        "allergy",
+        "social_history",
+        "other"
+      ],
+      "required_fields": [
+        "Lý do khám hoặc mục tiêu theo dõi",
+        "Triệu chứng hạ hoặc tăng đường huyết, cường hoặc suy giáp liên quan",
+        "Nhật ký đo tại nhà",
+        "Dinh dưỡng và vận động",
+        "Thuốc, cách dùng và tuân thủ",
+        "Biến cố hạ đường huyết",
+        "Dị ứng",
+        "Biến chứng và bệnh đồng mắc",
+        "Thai kỳ hoặc ý định mang thai khi liên quan"
+      ],
+      "instructions": [
+        "Ghi thời gian và đơn vị của số đo tại nhà nếu nguồn có.",
+        "Chỉ ghi thuốc, sinh hoạt, triệu chứng và mục tiêu điều trị có fact nguồn."
+      ]
+    },
+    "objective": {
+      "title": "O - Objective",
+      "category_order": [
+        "vital_sign",
+        "physical_exam",
+        "lab_result"
+      ],
+      "required_fields": [
+        "Dấu hiệu sinh tồn",
+        "Cân nặng, chiều cao và BMI nếu có",
+        "Khám tuyến giáp, da, chân, thần kinh hoặc tim mạch theo vấn đề",
+        "Xét nghiệm kèm ngày đo",
+        "Thiết bị theo dõi nếu có"
+      ],
+      "instructions": [
+        "Giữ nguyên đơn vị và ngày xét nghiệm.",
+        "Không tính hoặc điền BMI nếu thiếu cân nặng hay chiều cao."
+      ]
+    },
+    "assessment": {
+      "title": "A - Assessment",
+      "category_order": [
+        "assessment"
+      ],
+      "required_fields": [
+        "Mỗi bệnh nội tiết và mức kiểm soát dựa trên dữ liệu",
+        "Biến chứng hoặc nguy cơ",
+        "Yếu tố ảnh hưởng",
+        "Dữ liệu còn thiếu hoặc mục tiêu cá thể hóa chưa được xác nhận"
+      ],
+      "instructions": [
+        "Chỉ ghi mức kiểm soát, biến chứng hoặc nguy cơ khi bác sĩ đã nêu hay xác nhận trong fact nguồn.",
+        "Không tự đặt mục tiêu cá thể hóa; giữ nguyên thời điểm của kết quả nguồn."
+      ]
+    },
+    "plan": {
+      "title": "P - Plan",
+      "category_order": [
+        "investigation",
+        "plan"
+      ],
+      "required_fields": [
+        "Xét nghiệm và theo dõi",
+        "Thuốc chỉ theo nguồn",
+        "Kế hoạch dinh dưỡng và vận động",
+        "Phòng và xử trí hạ đường huyết khi liên quan",
+        "Sàng lọc biến chứng",
+        "Dấu hiệu báo động và tái khám"
+      ],
+      "instructions": [
+        "Chỉ ghi xét nghiệm, theo dõi, thuốc, dinh dưỡng và vận động bác sĩ đã nêu trong fact nguồn.",
+        "Không tự tăng giảm thuốc, đặt mục tiêu, đề xuất sàng lọc hoặc thêm lời khuyên."
+      ]
+    }
+  },
+  "missing_data_policy": [
+    "Bỏ qua trường không có fact nguồn; không tạo nhãn thiếu ngày, đơn vị hoặc kết quả.",
+    "Chỉ ghi trạng thái chưa khai thác, chưa có kết quả hoặc phủ định khi nguồn nêu rõ.",
+    "Không tự tạo mục tiêu HbA1c, đường huyết, cân nặng, thuốc, tư vấn hoặc kế hoạch."
+  ],
+  "few_shot_examples": [
+    {
+      "example_id": "endocrinology_001",
+      "input": "Bác sĩ: Chú đến tái khám bệnh gì và đường huyết gần đây thế nào?\nBệnh nhân: Tôi tái khám đái tháo đường type 2. Đường huyết đói hai tuần nay từ 7,2 đến 9,0 mmol/L. Tôi không run tay, vã mồ hôi, lú lẫn, khát nhiều hay tiểu nhiều.\nBác sĩ: Chú dùng thuốc và sinh hoạt thế nào?\nBệnh nhân: Tôi uống metformin 500 mg sau ăn sáng và tối nhưng tuần rồi quên hai liều. Tôi đi bộ 20 phút ba buổi mỗi tuần và thường uống nước ngọt cuối tuần. Tôi chưa ghi nhận dị ứng thuốc.\nBác sĩ: Có bệnh khác hoặc biến chứng gì không?\nBệnh nhân: Tôi tăng huyết áp, không có loét chân. Lần khám mắt đã hơn một năm; tôi không nhớ xét nghiệm thận hay albumin niệu.\nBác sĩ: Mạch 80 lần/phút, huyết áp 132/82 mmHg, nhiệt độ 36,5 °C, nhịp thở 16 lần/phút, SpO2 98% khí phòng. Cân nặng 78 kg, cao 1,68 m, BMI 27,6 kg/m². Da chân nguyên vẹn, không loét, mạch mu chân bắt được; chưa khám monofilament. HbA1c ngày 20/07/2026 là 7,8%; chưa có creatinine hay albumin niệu mới.\nBác sĩ: Đánh giá của tôi là đái tháo đường type 2 với HbA1c 7,8%, có quên thuốc. Kế hoạch là tiếp tục metformin 500 mg sau ăn sáng và tối theo đơn hiện hành và tiếp tục ghi đường huyết đói.",
+      "output": {
+        "subjective": "Tái khám đái tháo đường type 2. Đường huyết đói tại nhà 7,2–9,0 mmol/L trong hai tuần; không run tay, vã mồ hôi, lú lẫn, khát nhiều hoặc tiểu nhiều. Uống metformin 500 mg sau ăn sáng và tối nhưng quên hai liều tuần qua. Đi bộ 20 phút ba buổi/tuần, uống nước ngọt cuối tuần. Chưa ghi nhận dị ứng thuốc. Có tăng huyết áp, không có loét chân; lần khám mắt đã hơn một năm và không nhớ xét nghiệm thận hay albumin niệu.",
+        "objective": "Mạch 80 lần/phút, huyết áp 132/82 mmHg, nhiệt độ 36,5 °C, nhịp thở 16 lần/phút, SpO2 98% khí phòng. Cân nặng 78 kg, chiều cao 1,68 m, BMI 27,6 kg/m². Da chân nguyên vẹn, không loét, mạch mu chân bắt được; chưa khám monofilament. HbA1c ngày 20/07/2026 là 7,8%; chưa có creatinine hay albumin niệu mới.",
+        "assessment": "Đái tháo đường type 2 với HbA1c 7,8%, có quên thuốc.",
+        "plan": "Tiếp tục metformin 500 mg sau ăn sáng và tối theo đơn hiện hành và tiếp tục ghi đường huyết đói."
+      }
+    }
+  ],
+  "source_references": [
+    "https://www.ncbi.nlm.nih.gov/books/NBK482263/",
+    "https://www.cms.gov/sites/default/files/2019-11/docmatters-casestudy-guide.pdf"
+  ]
+}

@@ -1,0 +1,1147 @@
+{
+  "schema_version": "1.0",
+  "benchmark_id": "clinical-scribe-aci-112-v1",
+  "purpose": "development_evaluation",
+  "integrity_note": "Targets are acceptance criteria, not fabricated results. Gold must never be changed from model predictions.",
+  "source_directory": "benchmarks/SOAP-Benchmark-VN/aci-benchmark-vi",
+  "fact_gold_directory": "benchmarks/SOAP-Benchmark-VN/fact-gold-vi-transcript",
+  "case_count": 112,
+  "fact_count": 1284,
+  "split_counts": {
+    "clef_taskC_test3": 22,
+    "clinicalnlp_taskB_test1": 22,
+    "clinicalnlp_taskC_test2": 22,
+    "train": 35,
+    "valid": 11
+  },
+  "acceptance_targets": {
+    "eligible_final_prediction_coverage": 1.0,
+    "clinical_score": 0.8,
+    "evidence_aligned_recall": 0.7,
+    "polarity_accuracy": 0.8,
+    "qualifier_requirement_coverage": 0.8
+  },
+  "suite_sha256": "451f2f64f7db507921d55050654304a9af9a507867a3a268dc435b5dca92cc03",
+  "cases": [
+    {
+      "case_id": "D2N033-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N033-aci.json",
+      "source_sha256": "0a74c83e1574d6b99218bf3f36cea92ffed439096ff28e6c86ca54e0dea91950",
+      "gold_file": "D2N033-aci.json",
+      "gold_sha256": "76bfe3823dfb9e3fa47f725a6f5ebb2f93e478c13309d0741809620468ff1c92",
+      "fact_count": 23
+    },
+    {
+      "case_id": "D2N034-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N034-aci.json",
+      "source_sha256": "e1464f53c18591ad3e4eeb7cbf23f730ee7be1e699e360652d40bb964868ac61",
+      "gold_file": "D2N034-aci.json",
+      "gold_sha256": "89700287442757df29bcbd0f711a44dbfb29edacca748b65701d42686146e93d",
+      "fact_count": 7
+    },
+    {
+      "case_id": "D2N035-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N035-aci.json",
+      "source_sha256": "d7e040744aada804b834fae20d9f4c0667f0353b30a8a259c9de7b752c7610a9",
+      "gold_file": "D2N035-aci.json",
+      "gold_sha256": "e1fc0c6483ab512930baf4dec55097a1c9ac514cd9ca4db10a3930dbe7226564",
+      "fact_count": 2
+    },
+    {
+      "case_id": "D2N036-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N036-aci.json",
+      "source_sha256": "a21257455da72830e9d5ce9a26e61b0b59079f0ce13d464706ccc3e9eecb9281",
+      "gold_file": "D2N036-aci.json",
+      "gold_sha256": "8f17a0ebdd95402064b1c77a4e5aa013013f71d4748195b17ee63441a9dbfb42",
+      "fact_count": 3
+    },
+    {
+      "case_id": "D2N037-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N037-aci.json",
+      "source_sha256": "ed7d469a847b1201337ae7f5b024ff6eae61671f4fe2e8f404245c555eea44c2",
+      "gold_file": "D2N037-aci.json",
+      "gold_sha256": "4a4fca3b911a51fa8339ec6540a8d836285017ac8f0249e01df70f85302f17b0",
+      "fact_count": 5
+    },
+    {
+      "case_id": "D2N038-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N038-aci.json",
+      "source_sha256": "92139c6b39686adb95fa44b43bdda34cb9570fa0b1c0f97726789c169cae891e",
+      "gold_file": "D2N038-aci.json",
+      "gold_sha256": "2aa9675f8a70e5db159c71908af5678424c21b04f7a16e5cbec469b4329adad1",
+      "fact_count": 14
+    },
+    {
+      "case_id": "D2N039-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N039-aci.json",
+      "source_sha256": "e6a6a5c5183d744333b1bff2b1cf160276c905b8d5f8a820aeb1ca73b531eea2",
+      "gold_file": "D2N039-aci.json",
+      "gold_sha256": "b0776286f727c5f27bc750473a820a5cbd0c951b6784cf886f1646b5ffb83b44",
+      "fact_count": 9
+    },
+    {
+      "case_id": "D2N040-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N040-aci.json",
+      "source_sha256": "78311e7c3bed53eb2ca2e97790426c602c6584886944ca61d25bf616624329da",
+      "gold_file": "D2N040-aci.json",
+      "gold_sha256": "1a8d8076af942955511ea4a21c05f8736dc09f3406b05bf1b791f4f7d1608dc1",
+      "fact_count": 11
+    },
+    {
+      "case_id": "D2N041-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N041-aci.json",
+      "source_sha256": "98686f38a458a4d6be53394e5f412a3582d237350737a471c6cf15d1366d7d2f",
+      "gold_file": "D2N041-aci.json",
+      "gold_sha256": "74616f9f117dde349c13796580a0612098eb577dd628345c404ef689de3daac8",
+      "fact_count": 21
+    },
+    {
+      "case_id": "D2N042-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N042-aci.json",
+      "source_sha256": "adc741c41bceee5df3bc7b8acbd0711bab4362fe36ce4926037a6ca5b7f9dc9b",
+      "gold_file": "D2N042-aci.json",
+      "gold_sha256": "819b8f76d9d6bad8606efa9c363fd04efbdb9b4fcb437c278d9033575b00f66c",
+      "fact_count": 16
+    },
+    {
+      "case_id": "D2N043-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N043-aci.json",
+      "source_sha256": "2132f7a1cd1756f7f4b2262fd56f721331aaaf60ab2d13ae0ec69fe13799d0a5",
+      "gold_file": "D2N043-aci.json",
+      "gold_sha256": "14e1c697b45df5513aceb18778bca28c2eaf0da4682115472c733b6babd12aba",
+      "fact_count": 18
+    },
+    {
+      "case_id": "D2N044-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N044-aci.json",
+      "source_sha256": "45c524a7d0d3e281f5fa622d14206b39a0ac6d3e9ae8a61d4008134402d46907",
+      "gold_file": "D2N044-aci.json",
+      "gold_sha256": "23b787359191a249dcd8ba78c0bc8ec9b11102ee9fa4316b430dae6734426243",
+      "fact_count": 11
+    },
+    {
+      "case_id": "D2N045-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N045-aci.json",
+      "source_sha256": "4054d84259d69ca2bfd4fb8a4a4297fa3cf85e7d57a85ebba91943f5022c1440",
+      "gold_file": "D2N045-aci.json",
+      "gold_sha256": "199cac2113ed0b486a156a41fed81217b1b7156f120d33e6f67c82c624d76857",
+      "fact_count": 3
+    },
+    {
+      "case_id": "D2N046-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N046-aci.json",
+      "source_sha256": "1d809507ded16b178f3b3ff4167c9795a2ded9df5d43b71a4467fb44d29b82a3",
+      "gold_file": "D2N046-aci.json",
+      "gold_sha256": "4fa0a8790b187f64d34be06060ba09d292e046e3639ef86e16b3d47f9ff827b8",
+      "fact_count": 13
+    },
+    {
+      "case_id": "D2N047-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N047-aci.json",
+      "source_sha256": "d333045e300ab1d22cf01553492fc04bbda33e2f005a5f30dbe5ed9702cad89e",
+      "gold_file": "D2N047-aci.json",
+      "gold_sha256": "c3850f9bc72af6858f208f886725fecf748b82053092c0d9f9033abcf5051a9d",
+      "fact_count": 17
+    },
+    {
+      "case_id": "D2N048-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N048-aci.json",
+      "source_sha256": "3ef803f7a3e50cd00ad02067a9ee659cec07c5897f4c3d9b8c81ad91dc786df9",
+      "gold_file": "D2N048-aci.json",
+      "gold_sha256": "39fe4b3782ad0ff7a58f0a0f22bb7ab189e0ecc9ca689880dfe672fe221d0334",
+      "fact_count": 3
+    },
+    {
+      "case_id": "D2N049-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N049-aci.json",
+      "source_sha256": "5d26c305752e9841f9d5bff15cab04b24d3ac9c59c9c65a51374b36fe91f6587",
+      "gold_file": "D2N049-aci.json",
+      "gold_sha256": "f4d49c0f2bb71dd3d562c8b3263cd7fc78934f870eedeea11dcb8349771c7a88",
+      "fact_count": 13
+    },
+    {
+      "case_id": "D2N050-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N050-aci.json",
+      "source_sha256": "b14ccaa1df83df58a363dacd95461e117914dc9d6f016eb4f2ce732f71673ca6",
+      "gold_file": "D2N050-aci.json",
+      "gold_sha256": "8147aa11e44c01869d18fe8188ab36ead50f83ea3f8ad2ea9f7689ddead2f86c",
+      "fact_count": 5
+    },
+    {
+      "case_id": "D2N051-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N051-aci.json",
+      "source_sha256": "6b121411858346683129f98f2432ff1963cc1ddc87b4845c00fadd22c7486956",
+      "gold_file": "D2N051-aci.json",
+      "gold_sha256": "af2bad81a7ecad698ee8bf00f708b28479d81fe1aa522565fa02b2d9713662c9",
+      "fact_count": 13
+    },
+    {
+      "case_id": "D2N052-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N052-aci.json",
+      "source_sha256": "0f71c3896399e35776de95ffb256e443124e258505f439c9d64b408951bdd7da",
+      "gold_file": "D2N052-aci.json",
+      "gold_sha256": "8f2dc8c07bc583429ca9354b079aa2e4236693bc94404e3537844f2af4160773",
+      "fact_count": 11
+    },
+    {
+      "case_id": "D2N053-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N053-aci.json",
+      "source_sha256": "c9bd8b808be01413efd9464a886a7e29d3ad27b9245a9c41a3dde59154a82561",
+      "gold_file": "D2N053-aci.json",
+      "gold_sha256": "6bdacef848fc5f3b8ec810eded53631805733263c4ca9d23ccb56cc5cd3f7811",
+      "fact_count": 9
+    },
+    {
+      "case_id": "D2N054-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N054-aci.json",
+      "source_sha256": "d7a2b52cb4a34d82d1adc582960d90a4e4d8e318ead00e55782242cd40bfc7e2",
+      "gold_file": "D2N054-aci.json",
+      "gold_sha256": "b7a9d44ca46a0159b280e4a9e53221e32bc22ce9dcab9aeeacebe47d73bc0218",
+      "fact_count": 12
+    },
+    {
+      "case_id": "D2N055-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N055-aci.json",
+      "source_sha256": "4e70f59dcb7ecfc55892e77785fbafe26d72074c3f19b27abbe0f1c43438aa5f",
+      "gold_file": "D2N055-aci.json",
+      "gold_sha256": "d4d775121d39b47cde10ba2b0ecd0be8639ee06a4b55736d252cd1a7795704a9",
+      "fact_count": 11
+    },
+    {
+      "case_id": "D2N056-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N056-aci.json",
+      "source_sha256": "5f261eb4b749ad08c5a433b4e44f603328400f22f46e5964c13376423d5bab58",
+      "gold_file": "D2N056-aci.json",
+      "gold_sha256": "dd9b06ca3c2ae6ab8aa87a06bfb61865409d0e975bd0af5bb60cf82ec1dbe13f",
+      "fact_count": 17
+    },
+    {
+      "case_id": "D2N057-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N057-aci.json",
+      "source_sha256": "3a49b1ad9f83587312f66ad92d4f8326c0c582e6cecee73a2e66c32c6b348d55",
+      "gold_file": "D2N057-aci.json",
+      "gold_sha256": "4acc7f076a998909181f39a4902a8c1c74d1ea4d304d235261735f669d1f366c",
+      "fact_count": 2
+    },
+    {
+      "case_id": "D2N058-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N058-aci.json",
+      "source_sha256": "8481ae3f446b8d9e94a32914f8ddb670248525a12b1964638e08b1e569dbe3aa",
+      "gold_file": "D2N058-aci.json",
+      "gold_sha256": "c4ecab12914b7bb3520dd6b878c72a4db6b6fabe7e3342dab523d8f877bfc992",
+      "fact_count": 15
+    },
+    {
+      "case_id": "D2N059-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N059-aci.json",
+      "source_sha256": "753ddcf03f53110c7f6f4eb436a6545433667eb8c666395b1a9c44204c09af4c",
+      "gold_file": "D2N059-aci.json",
+      "gold_sha256": "838a4286a452e7e4ea03708aca43e64e1cb58e97e18ad549e0b4527f78472e8f",
+      "fact_count": 9
+    },
+    {
+      "case_id": "D2N060-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N060-aci.json",
+      "source_sha256": "91f32eedc996f59af9294454ba9e98c50b124ff558ba6b41be0f4adf68df5f83",
+      "gold_file": "D2N060-aci.json",
+      "gold_sha256": "2d57cf3edf442da9c4f42054c374cd865708b91b846a893a3d3330b5c6d0285d",
+      "fact_count": 3
+    },
+    {
+      "case_id": "D2N061-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N061-aci.json",
+      "source_sha256": "2d703535f70a1b76097c6bc4904a8b183f67ecc1cd27ebc7d673fc3ea6918974",
+      "gold_file": "D2N061-aci.json",
+      "gold_sha256": "bf67be3c8c3784d55a6d68ca7f1e8dc7a72efb2163c722b7639a43fe144e8c9c",
+      "fact_count": 12
+    },
+    {
+      "case_id": "D2N062-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N062-aci.json",
+      "source_sha256": "3ac128af9d53e81959a515076200b0020e8c85cbc835294b1db6117b8c9c06c0",
+      "gold_file": "D2N062-aci.json",
+      "gold_sha256": "5101fb329a259593394acc727ba8eef1d010f4cdc2825cac9ea19c5ca86c507e",
+      "fact_count": 12
+    },
+    {
+      "case_id": "D2N063-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N063-aci.json",
+      "source_sha256": "2a55887ff7eb4a2bfe99a06df0826f8d8bb4a5abfcc49c2c0e5d86a0f9a4113d",
+      "gold_file": "D2N063-aci.json",
+      "gold_sha256": "11bdef9a3bbc0e44cb715837cb9af8805ed24b8c26ba0fbcceeb059ff780603f",
+      "fact_count": 17
+    },
+    {
+      "case_id": "D2N064-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N064-aci.json",
+      "source_sha256": "92b4e3750718474789b305681fdefdb04cc1061a1d5013081dc42688608d4c07",
+      "gold_file": "D2N064-aci.json",
+      "gold_sha256": "d63cf3a9b97f749910c66aa5dff8522e6d8a171a274137ffdc704558af7c86b0",
+      "fact_count": 11
+    },
+    {
+      "case_id": "D2N065-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N065-aci.json",
+      "source_sha256": "0b7b341e91d080f168e09da40e8d0c9b5d0a76bbcfb5485898826b3495d35f3c",
+      "gold_file": "D2N065-aci.json",
+      "gold_sha256": "4a75992665ec3e192e1985dc127c45ec18f24ecafe6e68a68a7561c306064286",
+      "fact_count": 8
+    },
+    {
+      "case_id": "D2N066-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N066-aci.json",
+      "source_sha256": "0d0c105e7e7d7dc94f2f9df0df1811fb508003b68e40e378921553282eeac4f7",
+      "gold_file": "D2N066-aci.json",
+      "gold_sha256": "c4df051fef8ff0bd25e8a73d6226f3300297359fbe737d01971bbabf1319bcfe",
+      "fact_count": 8
+    },
+    {
+      "case_id": "D2N067-aci",
+      "split": "train",
+      "interaction_mode": "aci",
+      "source_file": "D2N067-aci.json",
+      "source_sha256": "a54150fbd0d430dd3e4de1b8fa793d42bb121938cf3ab44dc8ecbd5dfba5dfe1",
+      "gold_file": "D2N067-aci.json",
+      "gold_sha256": "28ceb30a6b2c56ace894ed7c925b1de11a3a71fc8a1f2f38dc10ca3e1ad48aee",
+      "fact_count": 5
+    },
+    {
+      "case_id": "D2N077-aci",
+      "split": "valid",
+      "interaction_mode": "aci",
+      "source_file": "D2N077-aci.json",
+      "source_sha256": "fc282542a8e8801108b4f38c1ae11c301c37776aa1a41307e79bd03c836b24f8",
+      "gold_file": "D2N077-aci.json",
+      "gold_sha256": "db744cbabed2ec7129cc4cdf79b234b0be1c9a0f220f1d9d3bc136ae7b0173a3",
+      "fact_count": 3
+    },
+    {
+      "case_id": "D2N078-aci",
+      "split": "valid",
+      "interaction_mode": "aci",
+      "source_file": "D2N078-aci.json",
+      "source_sha256": "39a45536a684c5008cd3e8791a8be5d28e061dc1eb31be782b558cac55435343",
+      "gold_file": "D2N078-aci.json",
+      "gold_sha256": "539978c3880ca958b26c4885513c6bd09aafdf66b33654d9716f46609cd36737",
+      "fact_count": 9
+    },
+    {
+      "case_id": "D2N079-aci",
+      "split": "valid",
+      "interaction_mode": "aci",
+      "source_file": "D2N079-aci.json",
+      "source_sha256": "4fe99b52ff77b58955a3ea408b097d83a063079e64eb7671401522c2a42d5455",
+      "gold_file": "D2N079-aci.json",
+      "gold_sha256": "037da950da823580e78787e230ebe1e1e673456431e39784788ccfe066b25e03",
+      "fact_count": 11
+    },
+    {
+      "case_id": "D2N080-aci",
+      "split": "valid",
+      "interaction_mode": "aci",
+      "source_file": "D2N080-aci.json",
+      "source_sha256": "fb89c535c79c41d48b2cd13052e1539eab24b667661f2b9539fd7618bf851890",
+      "gold_file": "D2N080-aci.json",
+      "gold_sha256": "d97d2827d6d9eecc5fe913a8165592ba2f7c2fc709a6c4db57193854224146fb",
+      "fact_count": 7
+    },
+    {
+      "case_id": "D2N081-aci",
+      "split": "valid",
+      "interaction_mode": "aci",
+      "source_file": "D2N081-aci.json",
+      "source_sha256": "ecd2241998dfccc3495a604a07edbb34263451cdc6efd845ad3f0f6f88d242b5",
+      "gold_file": "D2N081-aci.json",
+      "gold_sha256": "2ade77a22e848eee3ac583747c79e07ab6f475c21150bc57c7a5afabd9358fad",
+      "fact_count": 18
+    },
+    {
+      "case_id": "D2N082-aci",
+      "split": "valid",
+      "interaction_mode": "aci",
+      "source_file": "D2N082-aci.json",
+      "source_sha256": "1a9d50939a1981cfa1e048d3101937bfda18e83a29368d8689c5b7f4223da841",
+      "gold_file": "D2N082-aci.json",
+      "gold_sha256": "a971a4b664bbce73ef581ddf77f9f3f814fc1130990462e628004dabafbed1ab",
+      "fact_count": 10
+    },
+    {
+      "case_id": "D2N083-aci",
+      "split": "valid",
+      "interaction_mode": "aci",
+      "source_file": "D2N083-aci.json",
+      "source_sha256": "7e32762bd81d4d2dcbab9d46e6b77be3fae3e8a32b6c765dbdfe6a01100ba261",
+      "gold_file": "D2N083-aci.json",
+      "gold_sha256": "da9eb6881cead9cb8d5a2689ad8e6c0ff9b8f8164318410ddd7a0405af793558",
+      "fact_count": 3
+    },
+    {
+      "case_id": "D2N084-aci",
+      "split": "valid",
+      "interaction_mode": "aci",
+      "source_file": "D2N084-aci.json",
+      "source_sha256": "3597f7517cbd457ce958c3aa3fed26093d7d2f21fe341f51ca45f3c24217618b",
+      "gold_file": "D2N084-aci.json",
+      "gold_sha256": "15ac7673d6283d725c2204c40c0cdd814fc1a6721290ffeee00b2a8a8fe2d31a",
+      "fact_count": 17
+    },
+    {
+      "case_id": "D2N085-aci",
+      "split": "valid",
+      "interaction_mode": "aci",
+      "source_file": "D2N085-aci.json",
+      "source_sha256": "e90c72c6790b3fada5eef98d1fd44c4be91d119b0fe6e936f3261dfdd20ad9f6",
+      "gold_file": "D2N085-aci.json",
+      "gold_sha256": "d5632798452d19ce5156c692beb8853935a658cd0f815499dfe7c9273a89b25c",
+      "fact_count": 8
+    },
+    {
+      "case_id": "D2N086-aci",
+      "split": "valid",
+      "interaction_mode": "aci",
+      "source_file": "D2N086-aci.json",
+      "source_sha256": "274584eb195534e0a4d196d1ab372ccf9d0fd59578669fbaa61e2c72fd6821e8",
+      "gold_file": "D2N086-aci.json",
+      "gold_sha256": "659b9592047a580797691d5bc1c538bdbfabfac0d47be1ea19197363f6483ea1",
+      "fact_count": 25
+    },
+    {
+      "case_id": "D2N087-aci",
+      "split": "valid",
+      "interaction_mode": "aci",
+      "source_file": "D2N087-aci.json",
+      "source_sha256": "64d9f805ad84f2311f54a644d34541fbe5b5eca5523f802fb228be642d6e5654",
+      "gold_file": "D2N087-aci.json",
+      "gold_sha256": "104e2c26fefe28870ee604d241a9ff05048a0f916bae78283fc79d8a4262bb3a",
+      "fact_count": 16
+    },
+    {
+      "case_id": "D2N106-aci",
+      "split": "clinicalnlp_taskB_test1",
+      "interaction_mode": "aci",
+      "source_file": "D2N106-aci.json",
+      "source_sha256": "5bfa802a781198c25f98ca0d314be4a38fc464c38a2e028cf4d10a662df77d44",
+      "gold_file": "D2N106-aci.json",
+      "gold_sha256": "b5afac3805d7afd78fd05803f0536424e29871e71e64ff11a3220e214f20a476",
+      "fact_count": 14
+    },
+    {
+      "case_id": "D2N107-aci",
+      "split": "clinicalnlp_taskB_test1",
+      "interaction_mode": "aci",
+      "source_file": "D2N107-aci.json",
+      "source_sha256": "0b3f27f2f1002a459147bc0198fe88de6b5d395ac73cde1caf366f077c474c1a",
+      "gold_file": "D2N107-aci.json",
+      "gold_sha256": "4785bc387edff8823a2e5e7365f9e3367c43b79182b47b34ad49cea2bced7229",
+      "fact_count": 5
+    },
+    {
+      "case_id": "D2N108-aci",
+      "split": "clinicalnlp_taskB_test1",
+      "interaction_mode": "aci",
+      "source_file": "D2N108-aci.json",
+      "source_sha256": "6a77588706f23b588d92e48a991a02577465509ec68c57f87e9180a38fd60ead",
+      "gold_file": "D2N108-aci.json",
+      "gold_sha256": "fa9ab9d87d3f28bbbd4915fb99d7bae1f16ad26b22ef4d37a53112c0788a631b",
+      "fact_count": 4
+    },
+    {
+      "case_id": "D2N109-aci",
+      "split": "clinicalnlp_taskB_test1",
+      "interaction_mode": "aci",
+      "source_file": "D2N109-aci.json",
+      "source_sha256": "77749d67f85d3edb87677fb548e968cf65da05d6181115d25acaf2c23fb4cca5",
+      "gold_file": "D2N109-aci.json",
+      "gold_sha256": "10314c8fc34a6bf0c59cf60c26aaeca5ca1530817f2a300769addae04750ebd8",
+      "fact_count": 5
+    },
+    {
+      "case_id": "D2N110-aci",
+      "split": "clinicalnlp_taskB_test1",
+      "interaction_mode": "aci",
+      "source_file": "D2N110-aci.json",
+      "source_sha256": "527d4bfe0a5bcb53e5cddc82ed64326476c1ffb17c006e4fa9be40dad26d94b5",
+      "gold_file": "D2N110-aci.json",
+      "gold_sha256": "b41a6e48d5d5c23854ba09fe485d4d44b28bce4d11c832e57bb509a03239d223",
+      "fact_count": 9
+    },
+    {
+      "case_id": "D2N111-aci",
+      "split": "clinicalnlp_taskB_test1",
+      "interaction_mode": "aci",
+      "source_file": "D2N111-aci.json",
+      "source_sha256": "b0bec6f816c2aa51118e018db791700d20166f6d73e24f7378820bddca775213",
+      "gold_file": "D2N111-aci.json",
+      "gold_sha256": "7705c52f3f1373d71e5bc430e4509428bfcdbc9147a63bdd0b75c00e0b59c665",
+      "fact_count": 5
+    },
+    {
+      "case_id": "D2N112-aci",
+      "split": "clinicalnlp_taskB_test1",
+      "interaction_mode": "aci",
+      "source_file": "D2N112-aci.json",
+      "source_sha256": "74e5c0694b2f0a408084a9c2f0ab220ef1dff05dcdffc1384883d103ccae9f11",
+      "gold_file": "D2N112-aci.json",
+      "gold_sha256": "f712ec4c1f8b9fd2a4c54e7d13ade5a9b4395457a75b388ea187ff39fea300a9",
+      "fact_count": 13
+    },
+    {
+      "case_id": "D2N113-aci",
+      "split": "clinicalnlp_taskB_test1",
+      "interaction_mode": "aci",
+      "source_file": "D2N113-aci.json",
+      "source_sha256": "2efd59531a24c0507e52f1845dc0d3e40aeb30b5e983817342085d878eb4a1b3",
+      "gold_file": "D2N113-aci.json",
+      "gold_sha256": "6b87c1afe9290eb60fa695e787cab3bc0a9855766382fb292e1973467fbd5a66",
+      "fact_count": 19
+    },
+    {
+      "case_id": "D2N114-aci",
+      "split": "clinicalnlp_taskB_test1",
+      "interaction_mode": "aci",
+      "source_file": "D2N114-aci.json",
+      "source_sha256": "68e8dad078232cff8bd3e443ab61639ccac7a99c014a99d3329b2b7459c16a21",
+      "gold_file": "D2N114-aci.json",
+      "gold_sha256": "c10d91dae35f83e3129c580f168163f77f9f158df49a462a422e8f2c2d01a212",
+      "fact_count": 11
+    },
+    {
+      "case_id": "D2N115-aci",
+      "split": "clinicalnlp_taskB_test1",
+      "interaction_mode": "aci",
+      "source_file": "D2N115-aci.json",
+      "source_sha256": "0f56893aafc6b1951cd7b82e9f2e7b2db35886ce602a268eb66d3d0e8da75361",
+      "gold_file": "D2N115-aci.json",
+      "gold_sha256": "0d33b51a719fc9de4ee72b7c7406935f704564223fba1e6000230c001fef7c84",
+      "fact_count": 9
+    },
+    {
+      "case_id": "D2N116-aci",
+      "split": "clinicalnlp_taskB_test1",
+      "interaction_mode": "aci",
+      "source_file": "D2N116-aci.json",
+      "source_sha256": "12217ef07f64aa6c15a4150eda3d018bdaa4f7e12c70842195196c34993e04e6",
+      "gold_file": "D2N116-aci.json",
+      "gold_sha256": "b97971b1988a1154ab6f3ed8553fc993854f3d9de0d093b19cecfe1977136848",
+      "fact_count": 9
+    },
+    {
+      "case_id": "D2N117-aci",
+      "split": "clinicalnlp_taskB_test1",
+      "interaction_mode": "aci",
+      "source_file": "D2N117-aci.json",
+      "source_sha256": "a45e0fa77ca2f21914fdea7bff633da53bf23fa6ea00c8233cc4073d7c60786d",
+      "gold_file": "D2N117-aci.json",
+      "gold_sha256": "8a51c0debb668837eb85b72d5064f559c089b59540e4f9f7245ab881daa98651",
+      "fact_count": 22
+    },
+    {
+      "case_id": "D2N118-aci",
+      "split": "clinicalnlp_taskB_test1",
+      "interaction_mode": "aci",
+      "source_file": "D2N118-aci.json",
+      "source_sha256": "e83dcc14f3a14d7b01fdab15e55710558bc857e4156809964681d2edc03fa091",
+      "gold_file": "D2N118-aci.json",
+      "gold_sha256": "5fc4facfc1ffc3fe3b63a1c4d9279d0cb7093472191d118517b39ebef7963705",
+      "fact_count": 17
+    },
+    {
+      "case_id": "D2N119-aci",
+      "split": "clinicalnlp_taskB_test1",
+      "interaction_mode": "aci",
+      "source_file": "D2N119-aci.json",
+      "source_sha256": "c413bd8aa8712f0318c7bdd8ae002b93aa88fe0d2a89a0de2a4bb37cd8d49516",
+      "gold_file": "D2N119-aci.json",
+      "gold_sha256": "7a5a2fd00a376e1355558aa3189a23f5310926048a63f9a224d1e3af89bebfd5",
+      "fact_count": 13
+    },
+    {
+      "case_id": "D2N120-aci",
+      "split": "clinicalnlp_taskB_test1",
+      "interaction_mode": "aci",
+      "source_file": "D2N120-aci.json",
+      "source_sha256": "add5af5f0238f65ce5aef5b143e0de65eaa609d8b0a1e126033047d4bddc3f62",
+      "gold_file": "D2N120-aci.json",
+      "gold_sha256": "0eebef26e4362302b4634a81889c11c6db16e7a5e356569efa26dca93272d9c1",
+      "fact_count": 12
+    },
+    {
+      "case_id": "D2N121-aci",
+      "split": "clinicalnlp_taskB_test1",
+      "interaction_mode": "aci",
+      "source_file": "D2N121-aci.json",
+      "source_sha256": "0c5155b73c0dd65fd1a1b85ba628d300fdd714872d03c268a1322b8df265e367",
+      "gold_file": "D2N121-aci.json",
+      "gold_sha256": "9abe8a103f996647954646fae10f08a7b6abd572bd0bf15dff041c395e52cc40",
+      "fact_count": 9
+    },
+    {
+      "case_id": "D2N122-aci",
+      "split": "clinicalnlp_taskB_test1",
+      "interaction_mode": "aci",
+      "source_file": "D2N122-aci.json",
+      "source_sha256": "47624089960fbdea29fb6d0182910084dc70368cd45ae8a39d5cf18993e564bd",
+      "gold_file": "D2N122-aci.json",
+      "gold_sha256": "6d127617112c2babb2f9dc333a25397062f7ff9afe2f234ce04ec0a7951c0f77",
+      "fact_count": 25
+    },
+    {
+      "case_id": "D2N123-aci",
+      "split": "clinicalnlp_taskB_test1",
+      "interaction_mode": "aci",
+      "source_file": "D2N123-aci.json",
+      "source_sha256": "3458046920087e45d9178babf4ac7636a9f216c848ee109c76dfa483fa7bb1e0",
+      "gold_file": "D2N123-aci.json",
+      "gold_sha256": "73d4515ff8bf3231512f21c3714622754ffe19c972b2f39c296ea1d98e5d7d96",
+      "fact_count": 27
+    },
+    {
+      "case_id": "D2N124-aci",
+      "split": "clinicalnlp_taskB_test1",
+      "interaction_mode": "aci",
+      "source_file": "D2N124-aci.json",
+      "source_sha256": "e3befbd131882f9a4476c7f15065500e7b44d6808fb3f386e8611ccc86ce51d6",
+      "gold_file": "D2N124-aci.json",
+      "gold_sha256": "4d8d3db90817ce076ac414bba229054e4ae38512bb6f71cb083073a2b3d21afe",
+      "fact_count": 0
+    },
+    {
+      "case_id": "D2N125-aci",
+      "split": "clinicalnlp_taskB_test1",
+      "interaction_mode": "aci",
+      "source_file": "D2N125-aci.json",
+      "source_sha256": "1326c47714cb63b6584f4a8273305e8ac8d25692b454982ca31938b004737da9",
+      "gold_file": "D2N125-aci.json",
+      "gold_sha256": "da1a4f606962c70770491a386b6fe0ab3cc66e3520e0ddaf8f5b31c5b1b628b0",
+      "fact_count": 4
+    },
+    {
+      "case_id": "D2N126-aci",
+      "split": "clinicalnlp_taskB_test1",
+      "interaction_mode": "aci",
+      "source_file": "D2N126-aci.json",
+      "source_sha256": "e602737c96d6add84a3bfb27f29c21926b655312fa3d08e5fbfb0fa1d370d066",
+      "gold_file": "D2N126-aci.json",
+      "gold_sha256": "204b10739c90d126d0d796596b22b36b86c1cefb34ebe96d63c61f7d2aff6357",
+      "fact_count": 10
+    },
+    {
+      "case_id": "D2N127-aci",
+      "split": "clinicalnlp_taskB_test1",
+      "interaction_mode": "aci",
+      "source_file": "D2N127-aci.json",
+      "source_sha256": "b3a98c72c36823471b337ce080f51c2175d6bd6e158c207f98f0e7ba47127797",
+      "gold_file": "D2N127-aci.json",
+      "gold_sha256": "99e38f95cd62c5ae7dcf42be514cbc267777310a23fc53bc274c066e4764bb6b",
+      "fact_count": 10
+    },
+    {
+      "case_id": "D2N146-aci",
+      "split": "clinicalnlp_taskC_test2",
+      "interaction_mode": "aci",
+      "source_file": "D2N146-aci.json",
+      "source_sha256": "ce55f11922ac2e3a4cee97ff1be67edf1ad5bab8e371743353123201fe77cd81",
+      "gold_file": "D2N146-aci.json",
+      "gold_sha256": "85bcb49648ece7e4ee6dda117d26f18eadf0135e9f4e4365990c1fdfb5794426",
+      "fact_count": 11
+    },
+    {
+      "case_id": "D2N147-aci",
+      "split": "clinicalnlp_taskC_test2",
+      "interaction_mode": "aci",
+      "source_file": "D2N147-aci.json",
+      "source_sha256": "d8a41cf2c3cc1c0a39ccd3e21fa5607b3fb2c40612a5a11287965edc28a0b4c2",
+      "gold_file": "D2N147-aci.json",
+      "gold_sha256": "454a742289a7fbf832dd037745500051f2c843847c6621ef23851cdfc275a9a2",
+      "fact_count": 10
+    },
+    {
+      "case_id": "D2N148-aci",
+      "split": "clinicalnlp_taskC_test2",
+      "interaction_mode": "aci",
+      "source_file": "D2N148-aci.json",
+      "source_sha256": "a7ac8ec4ea82af3fc49b8bac50c16d4abf69d58f4e5f38dbe901a4574b9892cb",
+      "gold_file": "D2N148-aci.json",
+      "gold_sha256": "54b72e19ed695bc8494b3a306e3afad9430b67d9e9fd0b4e3541f4ed16c5d5a2",
+      "fact_count": 19
+    },
+    {
+      "case_id": "D2N149-aci",
+      "split": "clinicalnlp_taskC_test2",
+      "interaction_mode": "aci",
+      "source_file": "D2N149-aci.json",
+      "source_sha256": "964306a0adc1395194920d60ebadbf30a2be9534224f6dbd6988c65968f68ce0",
+      "gold_file": "D2N149-aci.json",
+      "gold_sha256": "8fd31587b45bbf45b83cbecdbe427e023afa4ba1ce8005b348241ff15257cae0",
+      "fact_count": 24
+    },
+    {
+      "case_id": "D2N150-aci",
+      "split": "clinicalnlp_taskC_test2",
+      "interaction_mode": "aci",
+      "source_file": "D2N150-aci.json",
+      "source_sha256": "33c4c1a1298c291a85c1353d862d5d06c1b77d9f3f5811938e73181733bcf80c",
+      "gold_file": "D2N150-aci.json",
+      "gold_sha256": "a04b4d9ff6abeba92ba153d32086e93853710b6a7aade6360074e5cdc47ade24",
+      "fact_count": 6
+    },
+    {
+      "case_id": "D2N151-aci",
+      "split": "clinicalnlp_taskC_test2",
+      "interaction_mode": "aci",
+      "source_file": "D2N151-aci.json",
+      "source_sha256": "c17790232f41af59f8cf5c20889f4556f4e4e8b37417a5d31d0aadbcce4f6294",
+      "gold_file": "D2N151-aci.json",
+      "gold_sha256": "0e7dee6c8ffeeb02b082ea9639ea0d3334a8d3b057c6e31eb90b850b0a202353",
+      "fact_count": 18
+    },
+    {
+      "case_id": "D2N152-aci",
+      "split": "clinicalnlp_taskC_test2",
+      "interaction_mode": "aci",
+      "source_file": "D2N152-aci.json",
+      "source_sha256": "219739d3648488ee758fc697b8d746ae9b0213f889a9a8f9df97f9edba041a78",
+      "gold_file": "D2N152-aci.json",
+      "gold_sha256": "d32ec9ff9b3c3ea2e014709e0ca303be5e9a586ed68314371b25ea0f55dfb64f",
+      "fact_count": 10
+    },
+    {
+      "case_id": "D2N153-aci",
+      "split": "clinicalnlp_taskC_test2",
+      "interaction_mode": "aci",
+      "source_file": "D2N153-aci.json",
+      "source_sha256": "93466d977bc950fcc0fc96e92e4468377f04b5f1ab3d236498d10a23fb4c3a44",
+      "gold_file": "D2N153-aci.json",
+      "gold_sha256": "863610760be944133947373e3ed295c3c35531eb894561805960548909ff5f09",
+      "fact_count": 8
+    },
+    {
+      "case_id": "D2N154-aci",
+      "split": "clinicalnlp_taskC_test2",
+      "interaction_mode": "aci",
+      "source_file": "D2N154-aci.json",
+      "source_sha256": "d8879510170939f5e013382704506efbc284bc71859e4e058e712a57a7cf8fc4",
+      "gold_file": "D2N154-aci.json",
+      "gold_sha256": "1ab44785622faf28f754e8960cd32fb70b51b73db4ec4b9f2581d3a1dd670173",
+      "fact_count": 3
+    },
+    {
+      "case_id": "D2N155-aci",
+      "split": "clinicalnlp_taskC_test2",
+      "interaction_mode": "aci",
+      "source_file": "D2N155-aci.json",
+      "source_sha256": "cd903b834461d62cbaaf7525d1c8506c607cf11284aacf34ccdcc5922413a730",
+      "gold_file": "D2N155-aci.json",
+      "gold_sha256": "8c4e7e655f730fa9a85a32989151d6a1a0738a4d48278f83f0a3da623f9be881",
+      "fact_count": 14
+    },
+    {
+      "case_id": "D2N156-aci",
+      "split": "clinicalnlp_taskC_test2",
+      "interaction_mode": "aci",
+      "source_file": "D2N156-aci.json",
+      "source_sha256": "56831c84f69009c82e04478d56d78aee6e741d67c3f8dc34b2fd34f25fdd5029",
+      "gold_file": "D2N156-aci.json",
+      "gold_sha256": "f619dbdd00220fc70f60b1577141404a3e8ddabf800c2e662bbc7ff716126025",
+      "fact_count": 28
+    },
+    {
+      "case_id": "D2N157-aci",
+      "split": "clinicalnlp_taskC_test2",
+      "interaction_mode": "aci",
+      "source_file": "D2N157-aci.json",
+      "source_sha256": "2cf1a595778d7f1568b064378514d7977d44d0d4af327bb4b44c1534f5587fcf",
+      "gold_file": "D2N157-aci.json",
+      "gold_sha256": "3ed5d5b957d76181de799e67db8b5926da35858842196b560d0ccb0bba467892",
+      "fact_count": 21
+    },
+    {
+      "case_id": "D2N158-aci",
+      "split": "clinicalnlp_taskC_test2",
+      "interaction_mode": "aci",
+      "source_file": "D2N158-aci.json",
+      "source_sha256": "c8137c3c8799d75ad34a18d1b5596c99c331e1ad306d9004aeb07c2a56b4a570",
+      "gold_file": "D2N158-aci.json",
+      "gold_sha256": "2681114ac2dc27fdd0667b05f1a3291eb77679647d872c96ee09638477eaedca",
+      "fact_count": 21
+    },
+    {
+      "case_id": "D2N159-aci",
+      "split": "clinicalnlp_taskC_test2",
+      "interaction_mode": "aci",
+      "source_file": "D2N159-aci.json",
+      "source_sha256": "2bbb589e98bf94c1424614b71237a51371f13d16b26b7187e334e81857ba5834",
+      "gold_file": "D2N159-aci.json",
+      "gold_sha256": "35894d414fbb6cbc95f842c7a54c3aaa0587d42aa164d3e3d35de8cbded74524",
+      "fact_count": 3
+    },
+    {
+      "case_id": "D2N160-aci",
+      "split": "clinicalnlp_taskC_test2",
+      "interaction_mode": "aci",
+      "source_file": "D2N160-aci.json",
+      "source_sha256": "ff0def594aa122f1c2ab94e3beb331d50ee78241cfd2c0ae8960783237e1e291",
+      "gold_file": "D2N160-aci.json",
+      "gold_sha256": "a9ba953232913eb1f3e44b27703ee335952a8b58e48fcc6d2b4f5da62fef9e4c",
+      "fact_count": 8
+    },
+    {
+      "case_id": "D2N161-aci",
+      "split": "clinicalnlp_taskC_test2",
+      "interaction_mode": "aci",
+      "source_file": "D2N161-aci.json",
+      "source_sha256": "bbf7e112f9183fad2b48a5c63d9962a640694ab451202e4415b3d6e6c3eb1cf2",
+      "gold_file": "D2N161-aci.json",
+      "gold_sha256": "21cf46c827b4134aa437dca8e03a90cdb8bac371b05b5982ae229e688214c607",
+      "fact_count": 22
+    },
+    {
+      "case_id": "D2N162-aci",
+      "split": "clinicalnlp_taskC_test2",
+      "interaction_mode": "aci",
+      "source_file": "D2N162-aci.json",
+      "source_sha256": "afa6cfa7f9704fcaa24902cc6f8b25f8e587f71356476f3c556ac979761473d2",
+      "gold_file": "D2N162-aci.json",
+      "gold_sha256": "0fb61a4fc55f690fa79a2b1726bb249d2c028aaf484a22a00e11430034584ebc",
+      "fact_count": 18
+    },
+    {
+      "case_id": "D2N163-aci",
+      "split": "clinicalnlp_taskC_test2",
+      "interaction_mode": "aci",
+      "source_file": "D2N163-aci.json",
+      "source_sha256": "c844623187e6770085af17544c901071301fa93720f77c1517b75bcc4fb0fb82",
+      "gold_file": "D2N163-aci.json",
+      "gold_sha256": "c4c680d995405e6d4a3a1c5f02f074030b6a46460214f1a409f64caf19d821c2",
+      "fact_count": 12
+    },
+    {
+      "case_id": "D2N164-aci",
+      "split": "clinicalnlp_taskC_test2",
+      "interaction_mode": "aci",
+      "source_file": "D2N164-aci.json",
+      "source_sha256": "77e3aa1e0a3b0b6003880a223c2d38a2ea216ef90e88ba6a8024306f210c3975",
+      "gold_file": "D2N164-aci.json",
+      "gold_sha256": "b280c0dba4aff4cb66f5b80c04ad589e061073c26e80afd5bfa155dd29ae558a",
+      "fact_count": 13
+    },
+    {
+      "case_id": "D2N165-aci",
+      "split": "clinicalnlp_taskC_test2",
+      "interaction_mode": "aci",
+      "source_file": "D2N165-aci.json",
+      "source_sha256": "267bbe88aad10a20c5d2f59ad5465c52bee2d0a5ff78ff114e774593629f46ef",
+      "gold_file": "D2N165-aci.json",
+      "gold_sha256": "a3301e67f777b7bb59a6992471a00aa32fd9ed6c71f452fe114d12367090cb72",
+      "fact_count": 13
+    },
+    {
+      "case_id": "D2N166-aci",
+      "split": "clinicalnlp_taskC_test2",
+      "interaction_mode": "aci",
+      "source_file": "D2N166-aci.json",
+      "source_sha256": "beef916efa48703e2c453b28596ab349db9fcb9902a24d0cef5c850bac6fa839",
+      "gold_file": "D2N166-aci.json",
+      "gold_sha256": "395830050e7d85a9bdb9b0ff5da12233d128103dceb0d7a48a954912cb2fb528",
+      "fact_count": 10
+    },
+    {
+      "case_id": "D2N167-aci",
+      "split": "clinicalnlp_taskC_test2",
+      "interaction_mode": "aci",
+      "source_file": "D2N167-aci.json",
+      "source_sha256": "cf42d4403197f179dcb13e49e8f7cf02076007ff52dae79790183de1b61f7b44",
+      "gold_file": "D2N167-aci.json",
+      "gold_sha256": "e542c0a9f5397152b413a6ef0f2a76e64b42984aeb8bcfa9bef506e6376a6233",
+      "fact_count": 6
+    },
+    {
+      "case_id": "D2N186-aci",
+      "split": "clef_taskC_test3",
+      "interaction_mode": "aci",
+      "source_file": "D2N186-aci.json",
+      "source_sha256": "fafb9d1795c40fe1e030b87c5689f3faedc86dbd986b37cef6223ad47cafa5c3",
+      "gold_file": "D2N186-aci.json",
+      "gold_sha256": "1220e476a224dcc15a37a5efbe5ce7fcd9889a5de040f516516875db4e539fa4",
+      "fact_count": 4
+    },
+    {
+      "case_id": "D2N187-aci",
+      "split": "clef_taskC_test3",
+      "interaction_mode": "aci",
+      "source_file": "D2N187-aci.json",
+      "source_sha256": "5e3b99cbf60ce33e68646f03bc6b07947a728eef1245423a1e6783e0367aac1f",
+      "gold_file": "D2N187-aci.json",
+      "gold_sha256": "9935b0b4300c5a001322146a990e22fae25ef560636d0c74609c140ed2c87980",
+      "fact_count": 8
+    },
+    {
+      "case_id": "D2N188-aci",
+      "split": "clef_taskC_test3",
+      "interaction_mode": "aci",
+      "source_file": "D2N188-aci.json",
+      "source_sha256": "db3e7c331b0686f51835ec0cfb157967ae2521fa2443f61869050f8dfd3759c3",
+      "gold_file": "D2N188-aci.json",
+      "gold_sha256": "46dd35ed7f8cd7e583588769188ba0b1c6a0da445e75440e6d3f85ce062f70ac",
+      "fact_count": 9
+    },
+    {
+      "case_id": "D2N189-aci",
+      "split": "clef_taskC_test3",
+      "interaction_mode": "aci",
+      "source_file": "D2N189-aci.json",
+      "source_sha256": "2cd44decd5e33199a01316fa567af20e7518bb7749584c907817215fabe5b7c1",
+      "gold_file": "D2N189-aci.json",
+      "gold_sha256": "dc12029dc0a3b2cb47440a55cc27bd6cbf671d734b58e7521f19ce0b41ed1b23",
+      "fact_count": 11
+    },
+    {
+      "case_id": "D2N190-aci",
+      "split": "clef_taskC_test3",
+      "interaction_mode": "aci",
+      "source_file": "D2N190-aci.json",
+      "source_sha256": "d890e6a60b095eab468f46c5c3c988d899c08425bd590a4a2ae98ba52a938663",
+      "gold_file": "D2N190-aci.json",
+      "gold_sha256": "53d87a840de0c58b4fe04673c257603706d52e3e7e47a9b9b9a8faf70c17dac3",
+      "fact_count": 5
+    },
+    {
+      "case_id": "D2N191-aci",
+      "split": "clef_taskC_test3",
+      "interaction_mode": "aci",
+      "source_file": "D2N191-aci.json",
+      "source_sha256": "adb5ba11ac7b96dd7ddd4790bc095314d6a23162476d0244c512ba712aadda03",
+      "gold_file": "D2N191-aci.json",
+      "gold_sha256": "d0c2131258b513c87785ae85acb67b79b077f693993823a331b2c19263b43c56",
+      "fact_count": 10
+    },
+    {
+      "case_id": "D2N192-aci",
+      "split": "clef_taskC_test3",
+      "interaction_mode": "aci",
+      "source_file": "D2N192-aci.json",
+      "source_sha256": "bee87e6a748dd928c823ad1e9c3464c71b5b58889edb0399fa3f4e6aac811cf5",
+      "gold_file": "D2N192-aci.json",
+      "gold_sha256": "ba8c1fb623f4fed3304b47ac258df4cd9eceea284ad526a2f6a8263b69f1adc3",
+      "fact_count": 14
+    },
+    {
+      "case_id": "D2N193-aci",
+      "split": "clef_taskC_test3",
+      "interaction_mode": "aci",
+      "source_file": "D2N193-aci.json",
+      "source_sha256": "eff690ad2ed03831f44a95b09e092a8041391068b366a20a4430dcae524df99f",
+      "gold_file": "D2N193-aci.json",
+      "gold_sha256": "a95220bd254cd9d972fc2f8e4b560f73a5d20a4285788b399467148283760e6a",
+      "fact_count": 17
+    },
+    {
+      "case_id": "D2N194-aci",
+      "split": "clef_taskC_test3",
+      "interaction_mode": "aci",
+      "source_file": "D2N194-aci.json",
+      "source_sha256": "070799d686540c632643aca30211d49ce37758f1349359fa91a631c8329c0c6a",
+      "gold_file": "D2N194-aci.json",
+      "gold_sha256": "4c66fee8a4f0312460fc4630e90f9e14ba2f4f61d0104e8fa813e060aa1f6efc",
+      "fact_count": 10
+    },
+    {
+      "case_id": "D2N195-aci",
+      "split": "clef_taskC_test3",
+      "interaction_mode": "aci",
+      "source_file": "D2N195-aci.json",
+      "source_sha256": "4525b1439ca259896f107502e8b1b926598bf9447f41075a7a5967701e80de54",
+      "gold_file": "D2N195-aci.json",
+      "gold_sha256": "8300b3b2de1f79513f923b642f76bdb6487a9495a73754974105883117f57f43",
+      "fact_count": 15
+    },
+    {
+      "case_id": "D2N196-aci",
+      "split": "clef_taskC_test3",
+      "interaction_mode": "aci",
+      "source_file": "D2N196-aci.json",
+      "source_sha256": "958b58ea4da6cee386f292aad025d5db062e5add2e331a9d03732d27b64f575f",
+      "gold_file": "D2N196-aci.json",
+      "gold_sha256": "9ceafea5514323c0c66d0e9cf0659faa668fbd47f6366f6068f004a2634a5340",
+      "fact_count": 23
+    },
+    {
+      "case_id": "D2N197-aci",
+      "split": "clef_taskC_test3",
+      "interaction_mode": "aci",
+      "source_file": "D2N197-aci.json",
+      "source_sha256": "0161ea6c5c3a3e9c19313569145f311d37ab4815491b38f00eb783381b89dfd3",
+      "gold_file": "D2N197-aci.json",
+      "gold_sha256": "722afdcf0806225f6f8aedbcbde4abe027594aeb8292f63158bd2d6d0e694a98",
+      "fact_count": 18
+    },
+    {
+      "case_id": "D2N198-aci",
+      "split": "clef_taskC_test3",
+      "interaction_mode": "aci",
+      "source_file": "D2N198-aci.json",
+      "source_sha256": "d935b01d84bc7f8843975c751b2f86e05ddb870e76f4a95e005ded8e671fa74a",
+      "gold_file": "D2N198-aci.json",
+      "gold_sha256": "41b4c3878dfda2a90299b66d33784f700e8ea586a41c14a50dd014f395807f13",
+      "fact_count": 6
+    },
+    {
+      "case_id": "D2N199-aci",
+      "split": "clef_taskC_test3",
+      "interaction_mode": "aci",
+      "source_file": "D2N199-aci.json",
+      "source_sha256": "9fa751e152b70460ef2de3371d87c318d51aecc3288c10e006a2bcf1e59a0646",
+      "gold_file": "D2N199-aci.json",
+      "gold_sha256": "051bb502eb3b175949b0fba1d20f840d88184c34552ac7c00b0315182cb20194",
+      "fact_count": 26
+    },
+    {
+      "case_id": "D2N200-aci",
+      "split": "clef_taskC_test3",
+      "interaction_mode": "aci",
+      "source_file": "D2N200-aci.json",
+      "source_sha256": "362dc55ba08fc5e05c1e0461dfad658f0d62677e42089a6ff3d17f29a1451f55",
+      "gold_file": "D2N200-aci.json",
+      "gold_sha256": "8c7485c66cc9166884d46c6d1034e0c9a277d8e9f307b322b0ca553ef932ac41",
+      "fact_count": 13
+    },
+    {
+      "case_id": "D2N201-aci",
+      "split": "clef_taskC_test3",
+      "interaction_mode": "aci",
+      "source_file": "D2N201-aci.json",
+      "source_sha256": "de34514e9aad26abf8a0e0d3de0aaa89eae7d30474d42b9465ef3039655a0c67",
+      "gold_file": "D2N201-aci.json",
+      "gold_sha256": "3e952b607203f98c049ff34042d05932c0e04740f1b5b6253de56bb52c581255",
+      "fact_count": 10
+    },
+    {
+      "case_id": "D2N202-aci",
+      "split": "clef_taskC_test3",
+      "interaction_mode": "aci",
+      "source_file": "D2N202-aci.json",
+      "source_sha256": "c078acf48b9bc054c850805e6f6f5ff4f5bf4b05b6f204565795eb956c9421cd",
+      "gold_file": "D2N202-aci.json",
+      "gold_sha256": "fcd2027a360455bbe35493b47b0afb43997f3830346e8dc827fa690f1fbd7509",
+      "fact_count": 5
+    },
+    {
+      "case_id": "D2N203-aci",
+      "split": "clef_taskC_test3",
+      "interaction_mode": "aci",
+      "source_file": "D2N203-aci.json",
+      "source_sha256": "56af0d7ab7f992974a3d9b229cbced958901161ed01738ee4b4ed67ecd8380b0",
+      "gold_file": "D2N203-aci.json",
+      "gold_sha256": "76f75536889d745b6523db0769a6754a6a41b0e82dcde6e947eac33863c8c6b3",
+      "fact_count": 9
+    },
+    {
+      "case_id": "D2N204-aci",
+      "split": "clef_taskC_test3",
+      "interaction_mode": "aci",
+      "source_file": "D2N204-aci.json",
+      "source_sha256": "c86488e5fcb937ec449ed99630aa0086b188ab8d2e93af0f7ea717bd600a3c90",
+      "gold_file": "D2N204-aci.json",
+      "gold_sha256": "2c2220c2cf34ea729dedb82183b92337af2019deb95dd34d6447a0083cb3c17b",
+      "fact_count": 2
+    },
+    {
+      "case_id": "D2N205-aci",
+      "split": "clef_taskC_test3",
+      "interaction_mode": "aci",
+      "source_file": "D2N205-aci.json",
+      "source_sha256": "63fe1337fa8aa7291882cdf42479e357ec5e7d207dd209881d5315a718357f1a",
+      "gold_file": "D2N205-aci.json",
+      "gold_sha256": "257c9b75ed6fd5c142d41bd45e64c4e439decc8218350ee8ab5c3d038af1b2fb",
+      "fact_count": 8
+    },
+    {
+      "case_id": "D2N206-aci",
+      "split": "clef_taskC_test3",
+      "interaction_mode": "aci",
+      "source_file": "D2N206-aci.json",
+      "source_sha256": "fda4242174451d750f83f20c750a5cc9ec1c9117e6e71bc667cf5605003c1f6a",
+      "gold_file": "D2N206-aci.json",
+      "gold_sha256": "5147c5a0404817d479361df7f2d923f317a6785cc55813522ed03ff8806dd77c",
+      "fact_count": 8
+    },
+    {
+      "case_id": "D2N207-aci",
+      "split": "clef_taskC_test3",
+      "interaction_mode": "aci",
+      "source_file": "D2N207-aci.json",
+      "source_sha256": "2ab7484c6acbf373f7c01d642c025d6371b51f55730481bbd3574fa5f52664cf",
+      "gold_file": "D2N207-aci.json",
+      "gold_sha256": "17713878537a84b0dd2441efa4d436edab4cb5a54a400ca0dca84ef1196fe609",
+      "fact_count": 7
+    }
+  ]
+}

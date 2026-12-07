@@ -1,0 +1,34 @@
+Bác sĩ: Chào bác. Tôi xin xác nhận bác là Ngô Văn Quang, 65 tuổi, đúng không ạ?
+Bệnh nhân: Vâng, đúng rồi bác sĩ.
+Bác sĩ: Hôm nay bác thấy trong người thế nào?
+Bệnh nhân: Tôi đến khám vì đau âm ỉ vùng thượng vị.
+Bác sĩ: Tình trạng đau âm ỉ vùng thượng vị bắt đầu từ bao giờ?
+Bệnh nhân: Tôi bị khoảng mười ngày nay rồi bác sĩ.
+Bác sĩ: Trong thời gian đó, triệu chứng ảnh hưởng đến sinh hoạt và giấc ngủ của bác ra sao?
+Bệnh nhân: Ở mức khá nhiều, ảnh hưởng rõ đến sinh hoạt và giấc ngủ.
+Bác sĩ: Tôi hỏi thêm một vài biểu hiện liên quan nhé. Bác có buồn nôn hay nôn ói không?
+Bệnh nhân: Không buồn nôn.
+Bác sĩ: Bác đại tiện có bất thường không?
+Bệnh nhân: Đại tiện bình thường.
+Bác sĩ: Bác có sốt không ạ?
+Bệnh nhân: Không, không sốt.
+Bác sĩ: Bác gần đây có sụt cân không?
+Bệnh nhân: Cân nặng vẫn ổn định.
+Bác sĩ: Tôi đã nắm được các triệu chứng hiện tại. Trước đây bác đã được chẩn đoán bệnh nền nào chưa?
+Bệnh nhân: Tôi bị tiểu đường type 2 khoảng năm năm nay.
+Bác sĩ: Hiện bác đang dùng những thuốc gì, kể cả thuốc uống không thường xuyên?
+Bệnh nhân: Tôi có dùng metformin để kiểm soát đường huyết.
+Bác sĩ: Bác từng dị ứng với thuốc hoặc thức ăn nào chưa?
+Bệnh nhân: Không bác sĩ, từ trước đến giờ chưa dị ứng gì.
+Bác sĩ: Tôi hỏi thêm về thói quen nhé: bác có hút thuốc hoặc uống rượu bia không?
+Bệnh nhân: Tôi có hút thuốc khoảng nửa gói mỗi ngày, đã hút hơn mười năm.
+Bác sĩ: Cảm ơn bác. Bây giờ tôi đo huyết áp và các chỉ số sinh hiệu nhé.
+Bác sĩ: Kết quả hiện tại là huyết áp 155 trên 70, mạch 68 lần một phút, nhiệt độ 36.6 độ C, độ bão hòa oxy 97 phần trăm.
+Bác sĩ: Tiếp theo, tôi sẽ khám tim, phổi và bụng cho bác.
+Bác sĩ: Tôi khám thấy thể trạng trung bình, tim phổi nghe bình thường, bụng mềm không đau.
+Bác sĩ: Các biểu hiện của bác hiện chưa gợi ý một nguyên nhân duy nhất. Tôi sẽ cho làm công thức máu, xét nghiệm máu tổng quát và kiểm tra chức năng gan thận để tìm nguyên nhân rõ hơn.
+Bệnh nhân: Vâng. Những xét nghiệm này có cần nhịn ăn không bác sĩ?
+Bác sĩ: Nhân viên y tế sẽ hướng dẫn cụ thể trước khi lấy mẫu. Trong lúc chờ kết quả, bác nên nghỉ ngơi và tránh gắng sức. Nếu các triệu chứng nặng lên hoặc xuất hiện biểu hiện bất thường, bác cần đến bệnh viện ngay.
+Bệnh nhân: Dạ, tôi hiểu rồi.
+Bác sĩ: Bác mang theo kết quả và tái khám sau một tuần để tôi xem lại kết quả xét nghiệm nhé.
+Bệnh nhân: Vâng, cảm ơn bác sĩ. Tôi sẽ quay lại đúng hẹn.

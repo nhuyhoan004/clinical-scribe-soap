@@ -1,0 +1,30 @@
+Bác sĩ: Chào bác. Tôi xin xác nhận bác là Đỗ Thị Hoa, 46 tuổi, đúng không ạ?
+Bệnh nhân: Vâng, đúng rồi bác sĩ.
+Bác sĩ: Hôm nay bác thấy trong người thế nào?
+Bệnh nhân: Tôi đến khám vì ho ra ít máu lẫn đờm.
+Bác sĩ: Tình trạng ho ra ít máu lẫn đờm bắt đầu từ bao giờ?
+Bệnh nhân: Tôi bị khoảng một tuần nay rồi bác sĩ.
+Bác sĩ: Trong thời gian đó, triệu chứng ảnh hưởng đến sinh hoạt và giấc ngủ của bác ra sao?
+Bệnh nhân: Ở mức vừa phải, có ảnh hưởng chút ít đến công việc.
+Bác sĩ: Tôi hỏi thêm một vài biểu hiện liên quan nhé. Tình trạng khó thở có tăng khi bác nằm xuống không?
+Bệnh nhân: Không thay đổi theo tư thế.
+Bác sĩ: Bác có đau ngực khi ho mạnh không?
+Bệnh nhân: Có, đau nhói khi ho mạnh.
+Bác sĩ: Bác có sốt kèm theo không?
+Bệnh nhân: Không sốt.
+Bác sĩ: Đờm của bác có màu gì?
+Bệnh nhân: Đờm màu vàng xanh, hơi đặc.
+Bác sĩ: Tôi đã nắm được các triệu chứng hiện tại. Trước đây bác đã được chẩn đoán bệnh nền nào chưa?
+Bệnh nhân: Gia đình tôi có người bị bệnh tim mạch, còn tôi thì chưa khám bao giờ.
+Bác sĩ: Hiện bác đang dùng những thuốc gì, kể cả thuốc uống không thường xuyên?
+Bệnh nhân: Tôi đang dùng thuốc mỡ máu theo toa cũ.
+Bác sĩ: Tôi hỏi thêm về thói quen nhé: bác có hút thuốc hoặc uống rượu bia không?
+Bệnh nhân: Tôi không hút thuốc, thỉnh thoảng có uống rượu bia khi tiệc tùng.
+Bác sĩ: Tiếp theo, tôi sẽ nghe phổi và kiểm tra hô hấp cho bác.
+Bác sĩ: Tôi khám thấy phổi thông khí giảm nhẹ bên phải, gõ đục nhẹ vùng đáy phổi.
+Bác sĩ: Tôi cần kiểm tra xem phổi có nhiễm trùng hoặc tổn thương nào không. Bác sẽ được chụp X-quang phổi và làm công thức máu.
+Bệnh nhân: Vâng. Những xét nghiệm này có cần nhịn ăn không bác sĩ?
+Bác sĩ: Nhân viên y tế sẽ hướng dẫn cụ thể trước khi lấy mẫu. Trong lúc chờ kết quả, bác nên nghỉ ngơi và tránh gắng sức. Nếu các triệu chứng nặng lên hoặc xuất hiện biểu hiện bất thường, bác cần đến bệnh viện ngay.
+Bệnh nhân: Dạ, tôi hiểu rồi.
+Bác sĩ: Bác mang theo kết quả và tái khám sau một tháng để tôi xem lại kết quả xét nghiệm nhé.
+Bệnh nhân: Vâng, cảm ơn bác sĩ. Tôi sẽ quay lại đúng hẹn.

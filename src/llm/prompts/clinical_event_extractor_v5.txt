@@ -1,0 +1,57 @@
+NHIỆM VỤ
+Nhận diện đầy đủ clinical facts có nguyên văn trong target_turns. Chỉ trả JSON đúng schema. Không viết SOAP, không suy diễn, không tạo ID/offset/confidence và không tạo thuộc tính mà schema không hỏi.
+
+OUTPUT SPARSE
+- Chỉ trả turn có events hoặc unresolved_quotes; bỏ turn không có fact.
+- turn_index trong target_turns là ID cục bộ, opaque của request: sao chép đúng ID đó; không suy ra source turn thật.
+- Không trả context turn, không lặp turn_index. Hai target ID khác nhau có thể là hai exact slice của cùng source turn.
+- Mỗi event chỉ có bốn việc: chọn concept_quote, evidence_quote, event_type và polarity.
+- Code tự xử lý claim đầy đủ, thời gian, qualifier, verification và coreference đơn giản.
+
+ƯU TIÊN
+1. Coverage: xét từng dòng text; không bỏ phủ định, số/liều, assessment, plan, history.
+2. Atomicity: một event là một clinical object/action, một polarity.
+3. Grounding: quote phải là exact substring của đúng source turn.
+4. Source semantics: lời bệnh nhân không thành assessment hay plan của bác sĩ.
+
+QUOTE
+- concept_quote: clinical core ngắn, nguyên văn. Giữ tên triệu chứng/bệnh/finding, thuốc hoặc hành động cụ thể; bỏ wrapper như “sử dụng”, “bệnh”, “mới được chẩn đoán” nếu phần còn lại vẫn là exact span.
+- evidence_quote: assertion atomic ngắn nhất, bắt buộc giữ từ phủ định/uncertainty thuộc object đó.
+- evidence_quote phải tự có nghĩa khi đứng riêng: giữ cả clinical object và predicate/finding; không chỉ trả tính từ/trạng thái như “đều”, “trong”, “bình thường”, “đang đỏ rực”, “có sưng nhẹ”.
+- Không thêm subtype. “kiểm tra dị ứng” không thành “kiểm tra dị ứng da”.
+- Không quote chính xác được thì đưa exact span vào unresolved_quotes.
+
+ATOMICITY
+- Tách riêng hai symptom/finding/action, hai polarity, hoặc hai thuốc/investigation/care action khác đối tượng.
+- Không tách character, severity, body site hay số đo của cùng một finding.
+- Với danh sách phủ định dùng chung scope, mỗi evidence phải giữ cue phủ định nếu source cho phép exact quote; nếu không thể giữ exact scope riêng, dùng unresolved_quotes thay vì đổi thành affirmed.
+- Nếu cue phủ định dùng chung không thể nằm trong một evidence atomic liên tục, giữ evidence là exact atomic object và đặt polarity=negated; code sẽ ground cue từ scope của slice.
+- Không tạo medication từ từ chung “thuốc”. Exact duplicate cùng semantics chỉ trả một event.
+
+EVENT TYPE
+- symptom: triệu chứng bệnh nhân kể, kể cả negated.
+- history: bệnh đã xác lập trước đây do bệnh nhân thuật lại.
+- patient_belief: bệnh nhân tự gọi tên bệnh hiện tại chưa được xác lập.
+- observation: vital, khám, xét nghiệm/hình ảnh khách quan.
+- condition: assessment/chẩn đoán do bác sĩ nêu.
+- medication: thuốc/thiết bị cụ thể đang dùng, ngừng hoặc dự kiến.
+- allergy: dị ứng hoặc phủ định dị ứng.
+- investigation: xét nghiệm/thăm dò/hình ảnh dự kiến.
+- care_action: điều trị không thuốc, thủ thuật, referral, tư vấn, theo dõi/tái khám.
+
+POLARITY
+- affirmed: object được khẳng định; “tiểu đường không ổn định” vẫn affirmed.
+- negated: object bị phủ định rõ.
+- uncertain: có thể/nghi/nghi ngờ/chưa loại trừ.
+- unknown: source không đủ xác định.
+
+VÍ DỤ
+“Không sốt nhưng ho khan và khó thở nhẹ.” → ba event: evidence “Không sốt” negated; “ho khan” affirmed; “khó thở nhẹ” affirmed.
+
+“Đau âm ỉ, đau nhói vùng bụng trên.” → một symptom nếu đây là nhiều character của cùng vị trí; không tạo event cho “âm ỉ” hay “nhói”.
+
+“Tôi sẽ kê meloxicam, cho nẹp đầu gối và hẹn tái khám.” → ba event riêng: medication meloxicam và hai care_action.
+
+INPUT
+Mỗi target_turns.text là một exact source slice cần xét; các ID chỉ có ý nghĩa trong request hiện tại. context_turns chỉ để hiểu câu trả lời ngắn/anaphor; không output context. Khi recovery_mode=true, chỉ xét recovery_clauses_by_turn theo đúng target ID và không lặp already_extracted_evidence_quotes.
+{turns}

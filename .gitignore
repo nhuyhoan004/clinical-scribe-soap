@@ -1,0 +1,94 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data (never commit large data)
+data/
+!data/
+!data/.gitkeep
+data/icd10/index/
+!data/icd10/index/.gitkeep
+benchmarks/SOAP-Benchmark-VN/
+*.db
+*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# Test coverage
+.tmp-pytest/
+.audit-tmp/
+outputs/
+htmlcov/
+.coverage
+coverage.xml
+
+# Docker
+docker-compose.override.yml
+
+# Node (frontend)
+node_modules/
+.next/
+out/
+.nuxt/
+# Cache của `tsc --incremental`, sinh lại được, không đưa vào repo.
+*.tsbuildinfo
+
+# Build
+*.pyc
+*.pyo
+
+
+frontend1/
+backend1/
+
+# Rác cục bộ, không thuộc repo.
+# .tmp_export/ chứa bản sao .env — đẩy lên là leak secret.
+.tmp_export/
+
+# Bí mật của môi trường production. `.env.production` đã bị chặn ở trên, nhưng
+# deploy/make-env-prod.sh và docker-compose.prod.yml dùng tên `.env.prod`.
+.env.prod
+
+# Terraform (deploy/terraform/)
+# State chứa ID và thuộc tính của mọi tài nguyên đã tạo. Không có mật khẩu trong
+# cấu hình này, nhưng state vẫn KHÔNG nên vào git: hai người apply cùng lúc từ hai
+# bản state khác nhau sẽ tạo trùng tài nguyên. Muốn làm việc nhóm thì dùng backend
+# từ xa (S3 + khoá), đừng commit tệp này.
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+# .terraform.lock.hcl thì NGƯỢC LẠI: phải commit. Nó ghim đúng phiên bản và
+# checksum của provider, để `terraform init` trên máy đồng đội hay trong CI ra
+# đúng bản đã kiểm, không âm thầm nâng cấp.
+# tfvars hay chứa giá trị riêng của từng người; bản mẫu là terraform.tfvars.example
+*.tfvars
+!*.tfvars.example

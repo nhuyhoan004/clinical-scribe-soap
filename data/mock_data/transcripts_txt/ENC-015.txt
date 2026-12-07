@@ -1,0 +1,32 @@
+Bác sĩ: Chào bác. Tôi xin xác nhận bác là Hoàng Thị Én, 64 tuổi, đúng không ạ?
+Bệnh nhân: Vâng, đúng rồi bác sĩ.
+Bác sĩ: Hôm nay bác thấy trong người thế nào?
+Bệnh nhân: Tôi đến khám vì đau tức ngực khi hít sâu.
+Bác sĩ: Tình trạng đau tức ngực khi hít sâu bắt đầu từ bao giờ?
+Bệnh nhân: Tôi bị khoảng năm ngày nay rồi bác sĩ.
+Bác sĩ: Trong thời gian đó, triệu chứng ảnh hưởng đến sinh hoạt và giấc ngủ của bác ra sao?
+Bệnh nhân: Ở mức khá nhiều, ảnh hưởng rõ đến sinh hoạt và giấc ngủ.
+Bác sĩ: Tôi hỏi thêm một vài biểu hiện liên quan nhé. Bác có sốt kèm theo không?
+Bệnh nhân: Có sốt nhẹ vài hôm nay.
+Bác sĩ: Đờm của bác có màu gì?
+Bệnh nhân: Đờm màu vàng xanh, hơi đặc.
+Bác sĩ: Tình trạng khó thở có tăng khi bác nằm xuống không?
+Bệnh nhân: Có, nằm xuống khó thở hơn.
+Bác sĩ: Giọng nói của bác có bị khàn không?
+Bệnh nhân: Giọng hơi khàn mấy ngày nay.
+Bác sĩ: Tôi đã nắm được các triệu chứng hiện tại. Trước đây bác đã được chẩn đoán bệnh nền nào chưa?
+Bệnh nhân: Tôi có mỡ máu cao, ngoài ra chưa phát hiện bệnh nào khác.
+Bác sĩ: Hiện bác đang dùng những thuốc gì, kể cả thuốc uống không thường xuyên?
+Bệnh nhân: Tôi đang dùng thuốc mỡ máu theo toa cũ.
+Bác sĩ: Tôi hỏi thêm về thói quen nhé: bác có hút thuốc hoặc uống rượu bia không?
+Bệnh nhân: Tôi không hút thuốc, thỉnh thoảng có uống rượu bia khi tiệc tùng.
+Bác sĩ: Cảm ơn bác. Bây giờ tôi đo huyết áp và các chỉ số sinh hiệu nhé.
+Bác sĩ: Kết quả hiện tại là huyết áp 132 trên 75, mạch 68 lần một phút, nhiệt độ 36.8 độ C, độ bão hòa oxy 96 phần trăm.
+Bác sĩ: Tiếp theo, tôi sẽ nghe phổi và kiểm tra hô hấp cho bác.
+Bác sĩ: Tôi khám thấy phổi thông khí giảm nhẹ bên phải, gõ đục nhẹ vùng đáy phổi.
+Bác sĩ: Tôi cần kiểm tra xem phổi có nhiễm trùng hoặc tổn thương nào không. Bác sẽ được chụp X-quang phổi và làm công thức máu.
+Bệnh nhân: Vâng. Những xét nghiệm này có cần nhịn ăn không bác sĩ?
+Bác sĩ: Nhân viên y tế sẽ hướng dẫn cụ thể trước khi lấy mẫu. Trong lúc chờ kết quả, bác nên nghỉ ngơi và tránh gắng sức. Nếu các triệu chứng nặng lên hoặc xuất hiện biểu hiện bất thường, bác cần đến bệnh viện ngay.
+Bệnh nhân: Dạ, tôi hiểu rồi.
+Bác sĩ: Bác mang theo kết quả và tái khám sau mười ngày để tôi xem lại kết quả xét nghiệm nhé.
+Bệnh nhân: Vâng, cảm ơn bác sĩ. Tôi sẽ quay lại đúng hẹn.

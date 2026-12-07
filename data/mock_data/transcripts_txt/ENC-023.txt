@@ -1,0 +1,34 @@
+Bác sĩ: Chào bác. Tôi xin xác nhận bác là Đỗ Văn Minh, 44 tuổi, đúng không ạ?
+Bệnh nhân: Vâng, đúng rồi bác sĩ.
+Bác sĩ: Hôm nay bác thấy trong người thế nào?
+Bệnh nhân: Tôi đến khám vì tê bì đầu ngón chân tay.
+Bác sĩ: Tình trạng tê bì đầu ngón chân tay bắt đầu từ bao giờ?
+Bệnh nhân: Tôi bị khoảng ba ngày nay rồi bác sĩ.
+Bác sĩ: Trong thời gian đó, triệu chứng ảnh hưởng đến sinh hoạt và giấc ngủ của bác ra sao?
+Bệnh nhân: Ở mức nhẹ, vẫn sinh hoạt bình thường được.
+Bác sĩ: Cảm giác tê xuất hiện ở cả tay và chân hay chủ yếu ở vị trí nào?
+Bệnh nhân: Chủ yếu là các đầu ngón chân, hai bên khá giống nhau.
+Bác sĩ: Anh có hay khát nước, tiểu nhiều hoặc tiểu đêm không?
+Bệnh nhân: Tôi hay khát và gần đây tiểu đêm ba đến bốn lần.
+Bác sĩ: Anh có thấy yếu chân tay hoặc đi lại khó khăn không?
+Bệnh nhân: Không, sức cơ và việc đi lại vẫn bình thường.
+Bác sĩ: Những vết xước nhỏ có lâu lành hơn trước không?
+Bệnh nhân: Không, vết thương của tôi vẫn lành bình thường.
+Bác sĩ: Tôi đã nắm được các triệu chứng hiện tại. Trước đây bác đã được chẩn đoán bệnh nền nào chưa?
+Bệnh nhân: Tôi có mỡ máu cao, ngoài ra chưa phát hiện bệnh nào khác.
+Bác sĩ: Hiện bác đang dùng những thuốc gì, kể cả thuốc uống không thường xuyên?
+Bệnh nhân: Tôi đang dùng thuốc mỡ máu theo toa cũ.
+Bác sĩ: Bác từng dị ứng với thuốc hoặc thức ăn nào chưa?
+Bệnh nhân: Không bác sĩ, từ trước đến giờ chưa dị ứng gì.
+Bác sĩ: Tôi hỏi thêm về thói quen nhé: bác có hút thuốc hoặc uống rượu bia không?
+Bệnh nhân: Trước đây tôi hút thuốc nhưng đã bỏ được hai năm nay.
+Bác sĩ: Cảm ơn bác. Bây giờ tôi đo huyết áp và các chỉ số sinh hiệu nhé.
+Bác sĩ: Kết quả hiện tại là huyết áp 110 trên 75, mạch 84 lần một phút, nhiệt độ 36.9 độ C, độ bão hòa oxy 96 phần trăm.
+Bác sĩ: Tiếp theo, tôi sẽ khám tuyến giáp và kiểm tra tuần hoàn ngoại biên cho bác.
+Bác sĩ: Tôi khám thấy thể trạng thừa cân, không phù, mạch ngoại biên bắt rõ.
+Bác sĩ: Những biểu hiện này có thể liên quan đến đường huyết hoặc chức năng tuyến giáp. Tôi sẽ cho bác kiểm tra đường huyết, HbA1c và các xét nghiệm chức năng tuyến giáp.
+Bệnh nhân: Vâng. Những xét nghiệm này có cần nhịn ăn không bác sĩ?
+Bác sĩ: Nhân viên y tế sẽ hướng dẫn cụ thể trước khi lấy mẫu. Trong lúc chờ kết quả, bác nên nghỉ ngơi và tránh gắng sức. Nếu các triệu chứng nặng lên hoặc xuất hiện biểu hiện bất thường, bác cần đến bệnh viện ngay.
+Bệnh nhân: Dạ, tôi hiểu rồi.
+Bác sĩ: Bác mang theo kết quả và tái khám sau một tháng để tôi xem lại kết quả xét nghiệm nhé.
+Bệnh nhân: Vâng, cảm ơn bác sĩ. Tôi sẽ quay lại đúng hẹn.

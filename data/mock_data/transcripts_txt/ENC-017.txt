@@ -1,0 +1,34 @@
+Bác sĩ: Chào bác. Tôi xin xác nhận bác là Lý Văn Vinh, 76 tuổi, đúng không ạ?
+Bệnh nhân: Vâng, đúng rồi bác sĩ.
+Bác sĩ: Hôm nay bác thấy trong người thế nào?
+Bệnh nhân: Tôi đến khám vì ho có đờm màu xanh.
+Bác sĩ: Tình trạng ho có đờm màu xanh bắt đầu từ bao giờ?
+Bệnh nhân: Tôi bị khoảng một tuần nay rồi bác sĩ.
+Bác sĩ: Trong thời gian đó, triệu chứng ảnh hưởng đến sinh hoạt và giấc ngủ của bác ra sao?
+Bệnh nhân: Ở mức vừa phải, có ảnh hưởng chút ít đến công việc.
+Bác sĩ: Tôi hỏi thêm một vài biểu hiện liên quan nhé. Bác có đau ngực khi ho mạnh không?
+Bệnh nhân: Không đau.
+Bác sĩ: Tình trạng khó thở có tăng khi bác nằm xuống không?
+Bệnh nhân: Không thay đổi theo tư thế.
+Bác sĩ: Khi ho bác khạc ra nhiều đờm không, màu sắc thế nào?
+Bệnh nhân: Đờm màu xanh, khá đặc nhưng lượng không nhiều.
+Bác sĩ: Giọng nói của bác có bị khàn không?
+Bệnh nhân: Giọng hơi khàn mấy ngày nay.
+Bác sĩ: Tôi đã nắm được các triệu chứng hiện tại. Trước đây bác đã được chẩn đoán bệnh nền nào chưa?
+Bệnh nhân: Trước đây tôi khỏe mạnh, chưa từng phát hiện bệnh gì.
+Bác sĩ: Hiện bác đang dùng những thuốc gì, kể cả thuốc uống không thường xuyên?
+Bệnh nhân: Hiện tại tôi không dùng thuốc gì thường xuyên.
+Bác sĩ: Bác từng dị ứng với thuốc hoặc thức ăn nào chưa?
+Bệnh nhân: Không bác sĩ, từ trước đến giờ chưa dị ứng gì.
+Bác sĩ: Tôi hỏi thêm về thói quen nhé: bác có hút thuốc hoặc uống rượu bia không?
+Bệnh nhân: Tôi không hút thuốc, không uống rượu bia.
+Bác sĩ: Cảm ơn bác. Bây giờ tôi đo huyết áp và các chỉ số sinh hiệu nhé.
+Bác sĩ: Kết quả hiện tại là huyết áp 110 trên 70, mạch 78 lần một phút, nhiệt độ 36.6 độ C, độ bão hòa oxy 98 phần trăm.
+Bác sĩ: Tiếp theo, tôi sẽ nghe phổi và kiểm tra hô hấp cho bác.
+Bác sĩ: Tôi khám thấy nghe phổi có ran ẩm nhỏ hạt ở đáy phổi phải, không co kéo cơ hô hấp phụ.
+Bác sĩ: Tôi cần kiểm tra xem phổi có nhiễm trùng hoặc tổn thương nào không. Bác sẽ được chụp X-quang phổi và làm công thức máu.
+Bệnh nhân: Vâng. Những xét nghiệm này có cần nhịn ăn không bác sĩ?
+Bác sĩ: Nhân viên y tế sẽ hướng dẫn cụ thể trước khi lấy mẫu. Trong lúc chờ kết quả, bác nên nghỉ ngơi và tránh gắng sức. Nếu các triệu chứng nặng lên hoặc xuất hiện biểu hiện bất thường, bác cần đến bệnh viện ngay.
+Bệnh nhân: Dạ, tôi hiểu rồi.
+Bác sĩ: Bác mang theo kết quả và tái khám sau một tuần để tôi xem lại kết quả xét nghiệm nhé.
+Bệnh nhân: Vâng, cảm ơn bác sĩ. Tôi sẽ quay lại đúng hẹn.

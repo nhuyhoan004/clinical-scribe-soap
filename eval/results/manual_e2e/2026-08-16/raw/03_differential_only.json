@@ -1,0 +1,932 @@
+{
+  "workflow_run_id": "manual-eval-03_differential_only",
+  "input_file": "samples\\live_e2e\\03_differential_only.txt",
+  "state": {
+    "workflow_run_id": "manual-eval-03_differential_only",
+    "transcript": "BN: Tôi sốt, ho và đau ngực khi hít sâu từ hôm qua.\nBN: Tôi không dị ứng thuốc và không dùng thuốc thường xuyên.\nBS: Nhiệt độ 38,5 độ C, nghe phổi có ran nổ đáy phổi phải.\nBS: Chẩn đoán phân biệt hiện tại là viêm phổi, chưa thể xác định.\nBS: Kế hoạch là chụp X-quang ngực và làm công thức máu hôm nay.\n",
+    "safety_identifier": null,
+    "guardrail_decision": null,
+    "normalized_text": "Bệnh nhân: Tôi sốt, ho và đau ngực khi hít sâu từ hôm qua.\nBệnh nhân: Tôi không dị ứng thuốc và không dùng thuốc thường xuyên.\nBác sĩ: Nhiệt độ 38,5 °C, nghe phổi có ran nổ đáy phổi phải.\nBác sĩ: Chẩn đoán phân biệt hiện tại là viêm phổi, chưa thể xác định.\nBác sĩ: Kế hoạch là chụp X-quang ngực và làm công thức máu hôm nay.",
+    "normalization": {
+      "original_text": "BN: Tôi sốt, ho và đau ngực khi hít sâu từ hôm qua.\nBN: Tôi không dị ứng thuốc và không dùng thuốc thường xuyên.\nBS: Nhiệt độ 38,5 độ C, nghe phổi có ran nổ đáy phổi phải.\nBS: Chẩn đoán phân biệt hiện tại là viêm phổi, chưa thể xác định.\nBS: Kế hoạch là chụp X-quang ngực và làm công thức máu hôm nay.\n",
+      "normalized_text": "Bệnh nhân: Tôi sốt, ho và đau ngực khi hít sâu từ hôm qua.\nBệnh nhân: Tôi không dị ứng thuốc và không dùng thuốc thường xuyên.\nBác sĩ: Nhiệt độ 38,5 °C, nghe phổi có ran nổ đáy phổi phải.\nBác sĩ: Chẩn đoán phân biệt hiện tại là viêm phổi, chưa thể xác định.\nBác sĩ: Kế hoạch là chụp X-quang ngực và làm công thức máu hôm nay.",
+      "turns": [
+        {
+          "speaker": "patient",
+          "text": "Tôi sốt, ho và đau ngực khi hít sâu từ hôm qua.",
+          "normalized_start": 11,
+          "normalized_end": 58,
+          "original_start": 4,
+          "original_end": 51
+        },
+        {
+          "speaker": "patient",
+          "text": "Tôi không dị ứng thuốc và không dùng thuốc thường xuyên.",
+          "normalized_start": 70,
+          "normalized_end": 126,
+          "original_start": 56,
+          "original_end": 112
+        },
+        {
+          "speaker": "doctor",
+          "text": "Nhiệt độ 38,5 °C, nghe phổi có ran nổ đáy phổi phải.",
+          "normalized_start": 135,
+          "normalized_end": 187,
+          "original_start": 117,
+          "original_end": 171
+        },
+        {
+          "speaker": "doctor",
+          "text": "Chẩn đoán phân biệt hiện tại là viêm phổi, chưa thể xác định.",
+          "normalized_start": 196,
+          "normalized_end": 257,
+          "original_start": 176,
+          "original_end": 237
+        },
+        {
+          "speaker": "doctor",
+          "text": "Kế hoạch là chụp X-quang ngực và làm công thức máu hôm nay.",
+          "normalized_start": 266,
+          "normalized_end": 325,
+          "original_start": 242,
+          "original_end": 301
+        }
+      ],
+      "offset_map": [
+        {
+          "normalized_start": 0,
+          "normalized_end": 11,
+          "original_start": 0,
+          "original_end": 4,
+          "exact": false
+        },
+        {
+          "normalized_start": 11,
+          "normalized_end": 59,
+          "original_start": 4,
+          "original_end": 52,
+          "exact": true
+        },
+        {
+          "normalized_start": 59,
+          "normalized_end": 70,
+          "original_start": 52,
+          "original_end": 56,
+          "exact": false
+        },
+        {
+          "normalized_start": 70,
+          "normalized_end": 127,
+          "original_start": 56,
+          "original_end": 113,
+          "exact": true
+        },
+        {
+          "normalized_start": 127,
+          "normalized_end": 135,
+          "original_start": 113,
+          "original_end": 117,
+          "exact": false
+        },
+        {
+          "normalized_start": 135,
+          "normalized_end": 144,
+          "original_start": 117,
+          "original_end": 126,
+          "exact": true
+        },
+        {
+          "normalized_start": 144,
+          "normalized_end": 151,
+          "original_start": 126,
+          "original_end": 135,
+          "exact": false
+        },
+        {
+          "normalized_start": 151,
+          "normalized_end": 188,
+          "original_start": 135,
+          "original_end": 172,
+          "exact": true
+        },
+        {
+          "normalized_start": 188,
+          "normalized_end": 196,
+          "original_start": 172,
+          "original_end": 176,
+          "exact": false
+        },
+        {
+          "normalized_start": 196,
+          "normalized_end": 258,
+          "original_start": 176,
+          "original_end": 238,
+          "exact": true
+        },
+        {
+          "normalized_start": 258,
+          "normalized_end": 266,
+          "original_start": 238,
+          "original_end": 242,
+          "exact": false
+        },
+        {
+          "normalized_start": 266,
+          "normalized_end": 325,
+          "original_start": 242,
+          "original_end": 301,
+          "exact": true
+        }
+      ],
+      "speaker_labels_inferred": false
+    },
+    "language_validation": {
+      "language": "vi",
+      "supported": true,
+      "vietnamese_score": 17,
+      "english_score": 0,
+      "reason": "Đã phát hiện các dấu hiệu ngôn ngữ lâm sàng tiếng Việt."
+    },
+    "clinical_facts": {
+      "facts": [
+        {
+          "fact_id": "evt_0f3b8dac2c3c95c4",
+          "category": "symptom",
+          "concept": "sốt",
+          "text": "sốt hôm qua",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 0,
+              "quote": "sốt",
+              "source_span": {
+                "start": 8,
+                "end": 11
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_ae92c08dba45d736",
+          "category": "symptom",
+          "concept": "ho",
+          "text": "ho hôm qua",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 0,
+              "quote": "ho",
+              "source_span": {
+                "start": 13,
+                "end": 15
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_1fc173ec4cb4d606",
+          "category": "symptom",
+          "concept": "đau ngực khi hít sâu",
+          "text": "đau ngực khi hít sâu hôm qua",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 0,
+              "quote": "đau ngực khi hít sâu",
+              "source_span": {
+                "start": 19,
+                "end": 39
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_65d377aa108bd0ad",
+          "category": "allergy",
+          "concept": "không dị ứng thuốc",
+          "text": "không dị ứng thuốc",
+          "assertion": "negated",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 1,
+              "quote": "không dị ứng thuốc",
+              "source_span": {
+                "start": 60,
+                "end": 78
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_26a4a68426e44dd3",
+          "category": "medication",
+          "concept": "không dùng thuốc thường xuyên",
+          "text": "không dùng thuốc thường xuyên",
+          "assertion": "negated",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 1,
+              "quote": "không dùng thuốc thường xuyên",
+              "source_span": {
+                "start": 82,
+                "end": 111
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_3a286796c84cfffa",
+          "category": "physical_exam",
+          "concept": "Nhiệt độ 38,5 độ C",
+          "text": "Nhiệt độ 38,5 độ C",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 2,
+              "quote": "Nhiệt độ 38,5 độ C",
+              "source_span": {
+                "start": 117,
+                "end": 135
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_298cf1adb29df3ae",
+          "category": "physical_exam",
+          "concept": "nghe phổi có ran nổ đáy phổi phải",
+          "text": "nghe phổi có ran nổ đáy phổi phải",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 2,
+              "quote": "nghe phổi có ran nổ đáy phổi phải",
+              "source_span": {
+                "start": 137,
+                "end": 170
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_af2bd4aca5d05590",
+          "category": "assessment",
+          "concept": "viêm phổi",
+          "text": "Chẩn đoán phân biệt hiện tại là viêm phổi",
+          "assertion": "uncertain",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 3,
+              "quote": "Chẩn đoán phân biệt hiện tại là viêm phổi",
+              "source_span": {
+                "start": 176,
+                "end": 217
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": "differential"
+        },
+        {
+          "fact_id": "evt_4a21c753de0a2885",
+          "category": "assessment",
+          "concept": "chưa thể xác định",
+          "text": "chưa thể xác định",
+          "assertion": "uncertain",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 3,
+              "quote": "chưa thể xác định",
+              "source_span": {
+                "start": 219,
+                "end": 236
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": "undifferentiated"
+        },
+        {
+          "fact_id": "evt_0d50c174f7da9113",
+          "category": "investigation",
+          "concept": "chụp X-quang ngực",
+          "text": "chụp X-quang ngực",
+          "assertion": "present",
+          "temporality": "planned",
+          "evidence": [
+            {
+              "turn_index": 4,
+              "quote": "chụp X-quang ngực",
+              "source_span": {
+                "start": 254,
+                "end": 271
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_946482b6af90d962",
+          "category": "investigation",
+          "concept": "làm công thức máu",
+          "text": "làm công thức máu",
+          "assertion": "present",
+          "temporality": "planned",
+          "evidence": [
+            {
+              "turn_index": 4,
+              "quote": "làm công thức máu",
+              "source_span": {
+                "start": 275,
+                "end": 292
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        }
+      ],
+      "status": "degraded"
+    },
+    "clinical_events": {
+      "events": [
+        {
+          "event_id": "evt_0f3b8dac2c3c95c4",
+          "event_type": "symptom",
+          "documentation_context": "patient_report",
+          "concept": "sốt",
+          "display_text": "sốt hôm qua",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [
+            {
+              "qualifier_id": "qlf_057f6782d38f08cb",
+              "type": "onset",
+              "raw_value": "hôm qua",
+              "normalized": {
+                "value": "hôm qua",
+                "unit": null
+              },
+              "source_span": {
+                "start": 43,
+                "end": 50
+              },
+              "source_type": "transcript_span",
+              "normalization_status": "success"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_a7f2b511706b1299",
+              "turn_index": 0,
+              "mention_quote": "sốt",
+              "context_quote": "sốt, ho và đau ngực khi hít sâu từ hôm qua",
+              "mention_span": {
+                "start": 8,
+                "end": 11
+              },
+              "context_span": {
+                "start": 8,
+                "end": 50
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_ae92c08dba45d736",
+          "event_type": "symptom",
+          "documentation_context": "patient_report",
+          "concept": "ho",
+          "display_text": "ho hôm qua",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [
+            {
+              "qualifier_id": "qlf_d2f1f1158737e5ff",
+              "type": "onset",
+              "raw_value": "hôm qua",
+              "normalized": {
+                "value": "hôm qua",
+                "unit": null
+              },
+              "source_span": {
+                "start": 43,
+                "end": 50
+              },
+              "source_type": "transcript_span",
+              "normalization_status": "success"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_a7f2b511706b1299",
+              "turn_index": 0,
+              "mention_quote": "ho",
+              "context_quote": "ho và đau ngực khi hít sâu từ hôm qua",
+              "mention_span": {
+                "start": 13,
+                "end": 15
+              },
+              "context_span": {
+                "start": 13,
+                "end": 50
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_1fc173ec4cb4d606",
+          "event_type": "symptom",
+          "documentation_context": "patient_report",
+          "concept": "đau ngực khi hít sâu",
+          "display_text": "đau ngực khi hít sâu hôm qua",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [
+            {
+              "qualifier_id": "qlf_88e894c43a78c5e1",
+              "type": "onset",
+              "raw_value": "hôm qua",
+              "normalized": {
+                "value": "hôm qua",
+                "unit": null
+              },
+              "source_span": {
+                "start": 43,
+                "end": 50
+              },
+              "source_type": "transcript_span",
+              "normalization_status": "success"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_a7f2b511706b1299",
+              "turn_index": 0,
+              "mention_quote": "đau ngực khi hít sâu",
+              "context_quote": "đau ngực khi hít sâu từ hôm qua",
+              "mention_span": {
+                "start": 19,
+                "end": 39
+              },
+              "context_span": {
+                "start": 19,
+                "end": 50
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_65d377aa108bd0ad",
+          "event_type": "allergy",
+          "documentation_context": "patient_report",
+          "concept": "không dị ứng thuốc",
+          "display_text": "không dị ứng thuốc",
+          "polarity": "negated",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_a7f2b511706b1299",
+              "turn_index": 1,
+              "mention_quote": "không dị ứng thuốc",
+              "context_quote": "không dị ứng thuốc",
+              "mention_span": {
+                "start": 60,
+                "end": 78
+              },
+              "context_span": {
+                "start": 60,
+                "end": 78
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_26a4a68426e44dd3",
+          "event_type": "medication",
+          "documentation_context": "patient_report",
+          "concept": "không dùng thuốc thường xuyên",
+          "display_text": "không dùng thuốc thường xuyên",
+          "polarity": "negated",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_a7f2b511706b1299",
+              "turn_index": 1,
+              "mention_quote": "không dùng thuốc thường xuyên",
+              "context_quote": "không dùng thuốc thường xuyên",
+              "mention_span": {
+                "start": 82,
+                "end": 111
+              },
+              "context_span": {
+                "start": 82,
+                "end": 111
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_3a286796c84cfffa",
+          "event_type": "observation",
+          "documentation_context": "clinician_observation",
+          "concept": "Nhiệt độ 38,5 độ C",
+          "display_text": "Nhiệt độ 38,5 độ C",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_a7f2b511706b1299",
+              "turn_index": 2,
+              "mention_quote": "Nhiệt độ 38,5 độ C",
+              "context_quote": "Nhiệt độ 38,5 độ C",
+              "mention_span": {
+                "start": 117,
+                "end": 135
+              },
+              "context_span": {
+                "start": 117,
+                "end": 135
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_298cf1adb29df3ae",
+          "event_type": "observation",
+          "documentation_context": "clinician_observation",
+          "concept": "nghe phổi có ran nổ đáy phổi phải",
+          "display_text": "nghe phổi có ran nổ đáy phổi phải",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_a7f2b511706b1299",
+              "turn_index": 2,
+              "mention_quote": "nghe phổi có ran nổ đáy phổi phải",
+              "context_quote": "nghe phổi có ran nổ đáy phổi phải",
+              "mention_span": {
+                "start": 137,
+                "end": 170
+              },
+              "context_span": {
+                "start": 137,
+                "end": 170
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_af2bd4aca5d05590",
+          "event_type": "condition",
+          "documentation_context": "clinician_assessment",
+          "concept": "viêm phổi",
+          "display_text": "Chẩn đoán phân biệt hiện tại là viêm phổi",
+          "polarity": "uncertain",
+          "temporal_status": "active",
+          "verification_status": "differential",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_a7f2b511706b1299",
+              "turn_index": 3,
+              "mention_quote": "Chẩn đoán phân biệt hiện tại là viêm phổi",
+              "context_quote": "Chẩn đoán phân biệt hiện tại là viêm phổi",
+              "mention_span": {
+                "start": 176,
+                "end": 217
+              },
+              "context_span": {
+                "start": 176,
+                "end": 217
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_4a21c753de0a2885",
+          "event_type": "condition",
+          "documentation_context": "clinician_assessment",
+          "concept": "chưa thể xác định",
+          "display_text": "chưa thể xác định",
+          "polarity": "uncertain",
+          "temporal_status": "active",
+          "verification_status": "undifferentiated",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_a7f2b511706b1299",
+              "turn_index": 3,
+              "mention_quote": "chưa thể xác định",
+              "context_quote": "chưa thể xác định",
+              "mention_span": {
+                "start": 219,
+                "end": 236
+              },
+              "context_span": {
+                "start": 219,
+                "end": 236
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_0d50c174f7da9113",
+          "event_type": "investigation",
+          "documentation_context": "clinician_plan",
+          "concept": "chụp X-quang ngực",
+          "display_text": "chụp X-quang ngực",
+          "polarity": "affirmed",
+          "temporal_status": "planned",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_a7f2b511706b1299",
+              "turn_index": 4,
+              "mention_quote": "chụp X-quang ngực",
+              "context_quote": "chụp X-quang ngực",
+              "mention_span": {
+                "start": 254,
+                "end": 271
+              },
+              "context_span": {
+                "start": 254,
+                "end": 271
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_946482b6af90d962",
+          "event_type": "investigation",
+          "documentation_context": "clinician_plan",
+          "concept": "làm công thức máu",
+          "display_text": "làm công thức máu",
+          "polarity": "affirmed",
+          "temporal_status": "planned",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_a7f2b511706b1299",
+              "turn_index": 4,
+              "mention_quote": "làm công thức máu",
+              "context_quote": "làm công thức máu",
+              "mention_span": {
+                "start": 275,
+                "end": 292
+              },
+              "context_span": {
+                "start": 275,
+                "end": 292
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        }
+      ],
+      "review_candidates": [],
+      "unresolved_spans": [
+        {
+          "source_id": "src_a7f2b511706b1299",
+          "turn_index": 4,
+          "quote": "hôm nay",
+          "source_span": {
+            "start": 293,
+            "end": 300
+          },
+          "reason": "model_unresolved"
+        }
+      ],
+      "status": "degraded",
+      "issues": [
+        {
+          "event_index": null,
+          "turn_index": 4,
+          "event_id": null,
+          "raw_quote": "hôm nay",
+          "issue_type": "unresolved_clinical_quote",
+          "severity": "warning",
+          "message": "Model nhận diện clinical span nhưng không chắc taxonomy; giữ lại để review."
+        }
+      ],
+      "schema_version": "2.1"
+    },
+    "event_extraction_issues": [
+      {
+        "event_index": null,
+        "turn_index": 4,
+        "event_id": null,
+        "raw_quote": "hôm nay",
+        "issue_type": "unresolved_clinical_quote",
+        "severity": "warning",
+        "message": "Model nhận diện clinical span nhưng không chắc taxonomy; giữ lại để review."
+      }
+    ],
+    "extraction_schema_version": "2.1",
+    "extraction_status": "degraded",
+    "soap_output": null,
+    "icd_eligibility": null,
+    "icd_suggestions": [],
+    "icd_retrieval_status": "not_run",
+    "icd_retrieval_metadata": null,
+    "review_package": null,
+    "completeness_output": {
+      "missing_fields": [
+        {
+          "field": "assessment",
+          "severity": "blocking",
+          "required_source": "doctor",
+          "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'assessment'.",
+          "question_hint": "Chẩn đoán xác định hoặc chẩn đoán làm việc hiện tại của bác sĩ là gì?"
+        }
+      ],
+      "actionable_review_items": [
+        {
+          "item_id": "unr_ee6c214568ca484d2a3a",
+          "review_key": "review_ee6c214568ca484d2a3a",
+          "source_kind": "unresolved_span",
+          "event_id": null,
+          "turn_index": 4,
+          "quote": "hôm nay",
+          "reason": "model_unresolved",
+          "severity": "warning",
+          "criticality": "routine",
+          "related_field": null,
+          "allowed_actions": [
+            "edit",
+            "delete"
+          ],
+          "issue_types": [
+            "unresolved_clinical_quote"
+          ],
+          "message": "Đoạn lâm sàng có thật nhưng chưa được phân loại chắc chắn."
+        }
+      ],
+      "missing_field_diagnostics": [
+        {
+          "field": "assessment",
+          "reason": "insufficient_semantics",
+          "related_issues": []
+        }
+      ],
+      "has_blocking_missing_fields": true,
+      "has_blocking_review_items": false,
+      "ready_for_generation": false,
+      "schema_version": "2.0"
+    },
+    "missing_fields": [
+      {
+        "field": "assessment",
+        "severity": "blocking",
+        "required_source": "doctor",
+        "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'assessment'.",
+        "question_hint": "Chẩn đoán xác định hoặc chẩn đoán làm việc hiện tại của bác sĩ là gì?"
+      }
+    ],
+    "has_blocking_missing_fields": true,
+    "actionable_review_items": [
+      {
+        "item_id": "unr_ee6c214568ca484d2a3a",
+        "review_key": "review_ee6c214568ca484d2a3a",
+        "source_kind": "unresolved_span",
+        "event_id": null,
+        "turn_index": 4,
+        "quote": "hôm nay",
+        "reason": "model_unresolved",
+        "severity": "warning",
+        "criticality": "routine",
+        "related_field": null,
+        "allowed_actions": [
+          "edit",
+          "delete"
+        ],
+        "issue_types": [
+          "unresolved_clinical_quote"
+        ],
+        "message": "Đoạn lâm sàng có thật nhưng chưa được phân loại chắc chắn."
+      }
+    ],
+    "has_blocking_review_items": false,
+    "actionable_review_round": 0,
+    "max_actionable_review_rounds": 2,
+    "actionable_review_history": [],
+    "resolved_actionable_review_keys": [],
+    "ready_for_generation": false,
+    "clarification_questions": [
+      {
+        "field": "assessment",
+        "question": "Chẩn đoán xác định hoặc chẩn đoán làm việc hiện tại của bác sĩ là gì?",
+        "required_source": "doctor",
+        "missing_reason": "insufficient_semantics",
+        "related_issues": [],
+        "allowed_actions": [
+          "provide_diagnosis",
+          "confirm_undetermined"
+        ]
+      }
+    ],
+    "missing_field_diagnostics": [
+      {
+        "field": "assessment",
+        "reason": "insufficient_semantics",
+        "related_issues": []
+      }
+    ],
+    "clarification_round": 0,
+    "max_clarification_rounds": 2,
+    "clarification_history": [],
+    "workflow_status": "needs_clarification",
+    "errors": []
+  }
+}

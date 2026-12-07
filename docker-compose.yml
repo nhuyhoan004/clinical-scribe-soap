@@ -1,0 +1,151 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-clinical_notes}
+      POSTGRES_USER: ${POSTGRES_USER:-clinical}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-clinical}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    image: clinical-scribe-soap-backend
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      APP_HOST: 0.0.0.0
+      APP_PORT: "8000"
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-clinical}:${POSTGRES_PASSWORD:-clinical}@postgres:5432/${POSTGRES_DB:-clinical_notes}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      STT_MODEL: ${STT_MODEL:-gemini-3.5-transcribe}
+      STT_LANGUAGE: ${STT_LANGUAGE:-vi-VN}
+      STT_TIMEOUT_SECONDS: ${STT_TIMEOUT_SECONDS:-120}
+      STT_MAX_TRANSCRIPT_CHARS: ${STT_MAX_TRANSCRIPT_CHARS:-50000}
+      STT_REALTIME_ENABLED: ${STT_REALTIME_ENABLED:-true}
+      STT_REALTIME_MODEL: ${STT_REALTIME_MODEL:-gemini-3.5-transcribe-live}
+      STT_REALTIME_LANGUAGE: ${STT_REALTIME_LANGUAGE:-vi-VN}
+      STT_REALTIME_API_BASE: ${STT_REALTIME_API_BASE:-https://generativelanguage.googleapis.com/v1beta}
+      STT_REALTIME_WEBSOCKET_URL: ${STT_REALTIME_WEBSOCKET_URL:-wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained}
+      STT_REALTIME_TOKEN_TIMEOUT_SECONDS: ${STT_REALTIME_TOKEN_TIMEOUT_SECONDS:-10}
+      STT_REALTIME_TOKEN_LIFETIME_SECONDS: ${STT_REALTIME_TOKEN_LIFETIME_SECONDS:-720}
+      STT_REALTIME_NEW_SESSION_SECONDS: ${STT_REALTIME_NEW_SESSION_SECONDS:-120}
+      STT_REALTIME_ROTATE_SECONDS: ${STT_REALTIME_ROTATE_SECONDS:-510}
+      STT_REALTIME_VOCABULARY_PATH: ${STT_REALTIME_VOCABULARY_PATH:-config/stt_medical_vocabulary.json}
+      STT_REALTIME_MAX_VOCABULARY_TERMS: ${STT_REALTIME_MAX_VOCABULARY_TERMS:-100}
+      SPEAKER_CLASSIFIER_MODEL: ${SPEAKER_CLASSIFIER_MODEL:-}
+      SPEAKER_CLASSIFIER_TIMEOUT_SECONDS: ${SPEAKER_CLASSIFIER_TIMEOUT_SECONDS:-30}
+      SPEAKER_CLASSIFIER_MAX_TOKENS: ${SPEAKER_CLASSIFIER_MAX_TOKENS:-512}
+      SPEAKER_CLASSIFIER_MAX_SEGMENTS: ${SPEAKER_CLASSIFIER_MAX_SEGMENTS:-30}
+      SPEAKER_CLASSIFIER_MAX_INPUT_CHARS: ${SPEAKER_CLASSIFIER_MAX_INPUT_CHARS:-12000}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      SOAP_RETRIEVAL_MODEL: ${SOAP_RETRIEVAL_MODEL:-baai/bge-m3}
+      SOAP_RETRIEVAL_TIMEOUT_SECONDS: ${SOAP_RETRIEVAL_TIMEOUT_SECONDS:-8}
+      SOAP_RETRIEVAL_RETRIES: ${SOAP_RETRIEVAL_RETRIES:-0}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      # Keep the Hybrid RAG branch default in Compose as well as in config/llm.yaml.
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_BASE_URL: ${GEMINI_BASE_URL:-}
+      LLM_CONFIG_PATH: ${LLM_CONFIG_PATH:-config/llm.yaml}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-60}
+      LLM_WORKFLOW_TIMEOUT_SECONDS: ${LLM_WORKFLOW_TIMEOUT_SECONDS:-180}
+      LLM_RETRIES: ${LLM_RETRIES:-1}
+      LLM_FALLBACK_PROVIDER: ${LLM_FALLBACK_PROVIDER:-}
+      LLM_FALLBACK_MODEL: ${LLM_FALLBACK_MODEL:-}
+      LLM_INPUT_COST_PER_1K: ${LLM_INPUT_COST_PER_1K:-0}
+      LLM_OUTPUT_COST_PER_1K: ${LLM_OUTPUT_COST_PER_1K:-0}
+      LLM_USAGE_LOG_DIR: ${LLM_USAGE_LOG_DIR:-logs}
+      GUARDRAIL_MODE: ${GUARDRAIL_MODE:-enforce}
+      # Công tắc thử nghiệm. Không đặt = giữ nguyên luồng rà soát đang chạy.
+      REVIEW_PROFILE: ${REVIEW_PROFILE:-strict}
+      GUARDRAIL_TIMEOUT_SECONDS: ${GUARDRAIL_TIMEOUT_SECONDS:-10}
+      GUARDRAIL_MAX_TOKENS: ${GUARDRAIL_MAX_TOKENS:-256}
+      AUDIT_HMAC_SECRET: ${AUDIT_HMAC_SECRET:-}
+      ICD_RETRIEVAL_CONFIG_PATH: ${ICD_RETRIEVAL_CONFIG_PATH:-config/icd_retrieval.yaml}
+      ICD_FINAL_TOP_K: ${ICD_FINAL_TOP_K:-10}
+      ICD_EMBEDDING_PROVIDER: ${ICD_EMBEDDING_PROVIDER:-openrouter}
+      ICD_EMBEDDING_MODEL: ${ICD_EMBEDDING_MODEL:-baai/bge-m3}
+      ICD_EMBEDDING_DIMENSION: ${ICD_EMBEDDING_DIMENSION:-1024}
+      ICD_EMBEDDING_BATCH_SIZE: ${ICD_EMBEDDING_BATCH_SIZE:-32}
+      ICD_EMBEDDING_TIMEOUT_SECONDS: ${ICD_EMBEDDING_TIMEOUT_SECONDS:-30}
+      ICD_DENSE_STATEMENT_TIMEOUT_MS: ${ICD_DENSE_STATEMENT_TIMEOUT_MS:-1000}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      TRANSCRIPT_NORMALIZATION_CONFIG_PATH: /app/config/transcript_normalization.yaml
+      TRANSCRIPT_UPLOAD_DIR: /var/lib/cna/transcript-uploads
+      # BL-004. Mặc định chỉ dùng được khi APP_ENV=development; production mà
+      # không đặt JWT_SECRET_KEY riêng thì backend từ chối khởi động.
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-insecure-secret-change-me-min-32-bytes}
+      ACCESS_TOKEN_TTL_MINUTES: ${ACCESS_TOKEN_TTL_MINUTES:-15}
+      REFRESH_TOKEN_TTL_DAYS: ${REFRESH_TOKEN_TTL_DAYS:-7}
+      LOGIN_MAX_FAILED_ATTEMPTS: ${LOGIN_MAX_FAILED_ATTEMPTS:-5}
+      LOGIN_LOCKOUT_MINUTES: ${LOGIN_LOCKOUT_MINUTES:-5}
+    volumes:
+      - ./config/transcript_normalization.yaml:/app/config/transcript_normalization.yaml:ro
+      - ./config/icd_retrieval.yaml:/app/config/icd_retrieval.yaml:ro
+      - transcript_uploads:/var/lib/cna/transcript-uploads
+      - model_cache:/home/appuser/.cache
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  icd10-indexer:
+    profiles: ["icd10-indexing"]
+    image: clinical-scribe-soap-backend
+    command: ["python", "-m", "src.icd.prebuild"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-clinical}:${POSTGRES_PASSWORD:-clinical}@postgres:5432/${POSTGRES_DB:-clinical_notes}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      ICD_RETRIEVAL_CONFIG_PATH: ${ICD_RETRIEVAL_CONFIG_PATH:-config/icd_retrieval.yaml}
+      ICD_EMBEDDING_PROVIDER: ${ICD_EMBEDDING_PROVIDER:-openrouter}
+      ICD_EMBEDDING_MODEL: ${ICD_EMBEDDING_MODEL:-baai/bge-m3}
+      ICD_EMBEDDING_DIMENSION: ${ICD_EMBEDDING_DIMENSION:-1024}
+      ICD_EMBEDDING_BATCH_SIZE: ${ICD_EMBEDDING_BATCH_SIZE:-32}
+      ICD_EMBEDDING_TIMEOUT_SECONDS: ${ICD_EMBEDDING_TIMEOUT_SECONDS:-30}
+      ICD_DENSE_STATEMENT_TIMEOUT_MS: ${ICD_DENSE_STATEMENT_TIMEOUT_MS:-1000}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    volumes:
+      - ./config/icd_retrieval.yaml:/app/config/icd_retrieval.yaml:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    restart: "no"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  transcript_uploads:
+  model_cache:

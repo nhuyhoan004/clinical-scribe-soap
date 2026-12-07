@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.0",
+  "template_id": "pediatrics",
+  "display_name": "Nhi khoa",
+  "version": "2.0.0",
+  "language": "vi-VN",
+  "use_when": "Bệnh nhân dưới 18 tuổi; luôn chỉ rõ ai cung cấp thông tin và dùng trị số theo tuổi.",
+  "sections": {
+    "subjective": {
+      "title": "S - Subjective",
+      "category_order": [
+        "chief_complaint",
+        "symptom",
+        "duration",
+        "past_medical_history",
+        "medication",
+        "allergy",
+        "social_history",
+        "other"
+      ],
+      "required_fields": [
+        "Tuổi chính xác và người cung cấp thông tin",
+        "Lý do khám và bệnh sử",
+        "Ăn uống, tiểu và hoạt động",
+        "Triệu chứng kèm",
+        "Tiền sử thai-sinh hoặc sơ sinh phù hợp tuổi",
+        "Tăng trưởng và phát triển",
+        "Tiêm chủng",
+        "Bệnh, nhập viện và thuốc theo cân nặng nếu nguồn có",
+        "Dị ứng",
+        "Tiếp xúc dịch tễ và bối cảnh gia đình hoặc an toàn liên quan"
+      ],
+      "instructions": [
+        "Nêu người cung cấp tin và mức độ tin cậy khi nguồn có.",
+        "Không biến nhận xét của người chăm sóc thành quan sát khách quan."
+      ]
+    },
+    "objective": {
+      "title": "O - Objective",
+      "category_order": [
+        "vital_sign",
+        "physical_exam",
+        "lab_result"
+      ],
+      "required_fields": [
+        "Dấu hiệu sinh tồn theo tuổi",
+        "Cân nặng và chiều cao hoặc chiều dài",
+        "Toàn trạng, tỉnh táo và tình trạng nước",
+        "Khám theo cơ quan",
+        "Biểu đồ tăng trưởng hoặc mốc phát triển nếu có",
+        "Xét nghiệm và hình ảnh"
+      ],
+      "instructions": [
+        "Chỉ ghi trị số và trạng thái chưa đo khi có fact nguồn.",
+        "Không tự suy ra bách phân vị tăng trưởng nếu thiếu chuẩn tham chiếu."
+      ]
+    },
+    "assessment": {
+      "title": "A - Assessment",
+      "category_order": [
+        "assessment"
+      ],
+      "required_fields": [
+        "Vấn đề theo ưu tiên và mức độ nặng",
+        "Dữ kiện từ người chăm sóc so với quan sát",
+        "Chẩn đoán phân biệt",
+        "Nguy cơ mất nước, suy hô hấp, nhiễm trùng nặng hoặc vấn đề an toàn khi liên quan"
+      ],
+      "instructions": [
+        "Chỉ ghi đánh giá, mức độ nặng hoặc chẩn đoán bác sĩ đã nêu hay xác nhận trong fact nguồn.",
+        "Không tự suy luận từ tuổi, tiêm chủng, phát triển hoặc lời người chăm sóc."
+      ]
+    },
+    "plan": {
+      "title": "P - Plan",
+      "category_order": [
+        "investigation",
+        "plan"
+      ],
+      "required_fields": [
+        "Thăm dò",
+        "Điều trị có liều và căn cứ cân nặng chỉ khi nguồn cung cấp",
+        "Bù dịch hoặc dinh dưỡng",
+        "Hướng dẫn người chăm sóc",
+        "Dấu hiệu báo động cụ thể",
+        "Tái khám",
+        "Tiêm chủng hoặc phát triển khi liên quan"
+      ],
+      "instructions": [
+        "Không tự tính liều thuốc nhi khoa từ cân nặng.",
+        "Chỉ ghi thăm dò, điều trị, hướng dẫn, dấu hiệu cảnh báo và tái khám bác sĩ đã nêu trong fact nguồn."
+      ]
+    }
+  },
+  "missing_data_policy": [
+    "Bỏ qua tuổi, cân nặng, người cung cấp tin, dị ứng, dấu hiệu sinh tồn hoặc trường khác nếu không có fact nguồn.",
+    "Chỉ ghi trạng thái chưa đo hoặc chưa xác minh khi nguồn nêu rõ; không nâng lời kể thành quan sát.",
+    "Không tự tính liều thuốc, bách phân vị, chẩn đoán, tư vấn hoặc kế hoạch."
+  ],
+  "few_shot_examples": [
+    {
+      "example_id": "pediatrics_001",
+      "input": "Bác sĩ: Bé bao nhiêu tuổi và ai theo dõi bệnh của bé?\nNgười chăm sóc: Bé trai 3 tuổi 4 tháng, tôi là mẹ và theo dõi bé từ lúc bắt đầu bệnh.\nBác sĩ: Bé có triệu chứng gì?\nNgười chăm sóc: Bé sốt và sổ mũi hai ngày, nhiệt độ cao nhất 38,5 °C, dịch mũi trong và ho thưa. Bé uống được, tiểu năm lần trong 24 giờ, vẫn chơi nhưng ít hơn. Bé không khó thở, co giật, nôn hay phát ban.\nBác sĩ: Tiền sử, tiêm chủng, thuốc và dị ứng của bé thế nào?\nNgười chăm sóc: Bé sinh đủ tháng, phát triển theo tôi thấy là bình thường. Bé tiêm theo lịch nhưng hôm nay tôi không mang sổ. Bé không có bệnh mạn. Tôi cho bé uống paracetamol siro nhưng không nhớ hàm lượng và thể tích. Bé chưa ghi nhận dị ứng. Chị của bé đang sổ mũi và bé đi nhà trẻ.\nBác sĩ: Mạch 108 lần/phút, nhiệt độ 37,8 °C, nhịp thở 24 lần/phút, SpO2 99% khí phòng; chưa đo huyết áp. Bé nặng 14,2 kg, chưa đo chiều cao. Bé tỉnh, tương tác, niêm mạc ẩm, không co kéo; mũi có dịch trong, họng đỏ nhẹ không mủ, phổi thông khí rõ và không phát ban. Chưa có xét nghiệm hay hình ảnh.\nBác sĩ: Đánh giá của tôi là nhiễm siêu vi đường hô hấp trên. Kế hoạch là theo dõi nhiệt độ, lượng uống và lượng tiểu; tái khám trong 48 giờ nếu còn sốt.",
+      "output": {
+        "subjective": "Trẻ nam 3 tuổi 4 tháng; mẹ là người theo dõi từ khi bắt đầu bệnh. Sốt và sổ mũi hai ngày, nhiệt độ cao nhất 38,5 °C, dịch mũi trong và ho thưa. Trẻ uống được, tiểu năm lần/24 giờ, vẫn chơi nhưng ít hơn; không khó thở, co giật, nôn hoặc phát ban. Sinh đủ tháng; mẹ thấy phát triển bình thường và cho biết trẻ tiêm theo lịch nhưng không mang sổ. Không có bệnh mạn. Đã uống paracetamol siro nhưng mẹ không nhớ hàm lượng và thể tích; chưa ghi nhận dị ứng. Chị của trẻ đang sổ mũi; trẻ đi nhà trẻ.",
+        "objective": "Mạch 108 lần/phút, nhiệt độ 37,8 °C, nhịp thở 24 lần/phút, SpO2 99% khí phòng; chưa đo huyết áp. Cân nặng 14,2 kg, chưa đo chiều cao. Trẻ tỉnh, tương tác, niêm mạc ẩm, không co kéo; mũi có dịch trong, họng đỏ nhẹ không mủ, phổi thông khí rõ và không phát ban. Chưa có xét nghiệm hay hình ảnh.",
+        "assessment": "Nhiễm siêu vi đường hô hấp trên.",
+        "plan": "Theo dõi nhiệt độ, lượng uống và lượng tiểu; tái khám trong 48 giờ nếu còn sốt."
+      }
+    }
+  ],
+  "source_references": [
+    "https://www.ncbi.nlm.nih.gov/books/NBK482263/",
+    "https://www.ncbi.nlm.nih.gov/books/NBK493211/"
+  ]
+}

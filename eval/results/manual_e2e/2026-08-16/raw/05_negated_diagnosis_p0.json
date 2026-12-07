@@ -1,0 +1,931 @@
+{
+  "workflow_run_id": "manual-eval-05_negated_diagnosis_p0",
+  "input_file": "samples\\live_e2e\\05_negated_diagnosis_p0.txt",
+  "state": {
+    "workflow_run_id": "manual-eval-05_negated_diagnosis_p0",
+    "transcript": "BN: Tôi ho khan hai ngày nhưng không sốt và không khó thở.\nBN: Tôi không dị ứng thuốc và hiện không dùng thuốc.\nBS: Nhiệt độ 36,8 độ C, phổi thông khí đều, không có ran.\nBS: Không có bằng chứng viêm phổi và hiện không chẩn đoán viêm phổi.\nBS: Kế hoạch là theo dõi tại nhà, uống đủ nước và quay lại nếu xuất hiện sốt hoặc khó thở.\n",
+    "safety_identifier": null,
+    "guardrail_decision": null,
+    "normalized_text": "Bệnh nhân: Tôi ho khan hai ngày nhưng không sốt và không khó thở.\nBệnh nhân: Tôi không dị ứng thuốc và hiện không dùng thuốc.\nBác sĩ: Nhiệt độ 36,8 °C, phổi thông khí đều, không có ran.\nBác sĩ: Không có bằng chứng viêm phổi và hiện không chẩn đoán viêm phổi.\nBác sĩ: Kế hoạch là theo dõi tại nhà, uống đủ nước và quay lại nếu xuất hiện sốt hoặc khó thở.",
+    "normalization": {
+      "original_text": "BN: Tôi ho khan hai ngày nhưng không sốt và không khó thở.\nBN: Tôi không dị ứng thuốc và hiện không dùng thuốc.\nBS: Nhiệt độ 36,8 độ C, phổi thông khí đều, không có ran.\nBS: Không có bằng chứng viêm phổi và hiện không chẩn đoán viêm phổi.\nBS: Kế hoạch là theo dõi tại nhà, uống đủ nước và quay lại nếu xuất hiện sốt hoặc khó thở.\n",
+      "normalized_text": "Bệnh nhân: Tôi ho khan hai ngày nhưng không sốt và không khó thở.\nBệnh nhân: Tôi không dị ứng thuốc và hiện không dùng thuốc.\nBác sĩ: Nhiệt độ 36,8 °C, phổi thông khí đều, không có ran.\nBác sĩ: Không có bằng chứng viêm phổi và hiện không chẩn đoán viêm phổi.\nBác sĩ: Kế hoạch là theo dõi tại nhà, uống đủ nước và quay lại nếu xuất hiện sốt hoặc khó thở.",
+      "turns": [
+        {
+          "speaker": "patient",
+          "text": "Tôi ho khan hai ngày nhưng không sốt và không khó thở.",
+          "normalized_start": 11,
+          "normalized_end": 65,
+          "original_start": 4,
+          "original_end": 58
+        },
+        {
+          "speaker": "patient",
+          "text": "Tôi không dị ứng thuốc và hiện không dùng thuốc.",
+          "normalized_start": 77,
+          "normalized_end": 125,
+          "original_start": 63,
+          "original_end": 111
+        },
+        {
+          "speaker": "doctor",
+          "text": "Nhiệt độ 36,8 °C, phổi thông khí đều, không có ran.",
+          "normalized_start": 134,
+          "normalized_end": 185,
+          "original_start": 116,
+          "original_end": 169
+        },
+        {
+          "speaker": "doctor",
+          "text": "Không có bằng chứng viêm phổi và hiện không chẩn đoán viêm phổi.",
+          "normalized_start": 194,
+          "normalized_end": 258,
+          "original_start": 174,
+          "original_end": 238
+        },
+        {
+          "speaker": "doctor",
+          "text": "Kế hoạch là theo dõi tại nhà, uống đủ nước và quay lại nếu xuất hiện sốt hoặc khó thở.",
+          "normalized_start": 267,
+          "normalized_end": 353,
+          "original_start": 243,
+          "original_end": 329
+        }
+      ],
+      "offset_map": [
+        {
+          "normalized_start": 0,
+          "normalized_end": 11,
+          "original_start": 0,
+          "original_end": 4,
+          "exact": false
+        },
+        {
+          "normalized_start": 11,
+          "normalized_end": 66,
+          "original_start": 4,
+          "original_end": 59,
+          "exact": true
+        },
+        {
+          "normalized_start": 66,
+          "normalized_end": 77,
+          "original_start": 59,
+          "original_end": 63,
+          "exact": false
+        },
+        {
+          "normalized_start": 77,
+          "normalized_end": 126,
+          "original_start": 63,
+          "original_end": 112,
+          "exact": true
+        },
+        {
+          "normalized_start": 126,
+          "normalized_end": 134,
+          "original_start": 112,
+          "original_end": 116,
+          "exact": false
+        },
+        {
+          "normalized_start": 134,
+          "normalized_end": 143,
+          "original_start": 116,
+          "original_end": 125,
+          "exact": true
+        },
+        {
+          "normalized_start": 143,
+          "normalized_end": 150,
+          "original_start": 125,
+          "original_end": 134,
+          "exact": false
+        },
+        {
+          "normalized_start": 150,
+          "normalized_end": 186,
+          "original_start": 134,
+          "original_end": 170,
+          "exact": true
+        },
+        {
+          "normalized_start": 186,
+          "normalized_end": 194,
+          "original_start": 170,
+          "original_end": 174,
+          "exact": false
+        },
+        {
+          "normalized_start": 194,
+          "normalized_end": 259,
+          "original_start": 174,
+          "original_end": 239,
+          "exact": true
+        },
+        {
+          "normalized_start": 259,
+          "normalized_end": 267,
+          "original_start": 239,
+          "original_end": 243,
+          "exact": false
+        },
+        {
+          "normalized_start": 267,
+          "normalized_end": 353,
+          "original_start": 243,
+          "original_end": 329,
+          "exact": true
+        }
+      ],
+      "speaker_labels_inferred": false
+    },
+    "language_validation": {
+      "language": "vi",
+      "supported": true,
+      "vietnamese_score": 30,
+      "english_score": 0,
+      "reason": "Đã phát hiện các dấu hiệu ngôn ngữ lâm sàng tiếng Việt."
+    },
+    "clinical_facts": {
+      "facts": [
+        {
+          "fact_id": "evt_8e1b5849d05f2940",
+          "category": "symptom",
+          "concept": "ho khan",
+          "text": "ho khan hai ngày",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 0,
+              "quote": "ho khan",
+              "source_span": {
+                "start": 8,
+                "end": 15
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_207e3288f04d4a6e",
+          "category": "symptom",
+          "concept": "không sốt",
+          "text": "không sốt",
+          "assertion": "negated",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 0,
+              "quote": "không sốt",
+              "source_span": {
+                "start": 31,
+                "end": 40
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_d3ed40eb89444414",
+          "category": "symptom",
+          "concept": "không khó thở",
+          "text": "không khó thở",
+          "assertion": "negated",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 0,
+              "quote": "không khó thở",
+              "source_span": {
+                "start": 44,
+                "end": 57
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_aeb568c58dcf62bd",
+          "category": "allergy",
+          "concept": "không dị ứng thuốc",
+          "text": "không dị ứng thuốc",
+          "assertion": "negated",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 1,
+              "quote": "không dị ứng thuốc",
+              "source_span": {
+                "start": 67,
+                "end": 85
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_03f4338b75746147",
+          "category": "medication",
+          "concept": "hiện không dùng thuốc",
+          "text": "hiện không dùng thuốc",
+          "assertion": "negated",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 1,
+              "quote": "hiện không dùng thuốc",
+              "source_span": {
+                "start": 89,
+                "end": 110
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_f1ba93b1899be4c2",
+          "category": "physical_exam",
+          "concept": "Nhiệt độ 36,8 độ C",
+          "text": "Nhiệt độ 36,8 độ C",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 2,
+              "quote": "Nhiệt độ 36,8 độ C",
+              "source_span": {
+                "start": 116,
+                "end": 134
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_8d4fbbd2a243494f",
+          "category": "physical_exam",
+          "concept": "phổi thông khí đều",
+          "text": "phổi thông khí đều",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 2,
+              "quote": "phổi thông khí đều",
+              "source_span": {
+                "start": 136,
+                "end": 154
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_a7c204c27d998d03",
+          "category": "physical_exam",
+          "concept": "không có ran",
+          "text": "không có ran",
+          "assertion": "negated",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 2,
+              "quote": "không có ran",
+              "source_span": {
+                "start": 156,
+                "end": 168
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_eeb5ea21270994d5",
+          "category": "assessment",
+          "concept": "Không có bằng chứng viêm phổi",
+          "text": "Không có bằng chứng viêm phổi",
+          "assertion": "negated",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 3,
+              "quote": "Không có bằng chứng viêm phổi",
+              "source_span": {
+                "start": 174,
+                "end": 203
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_c13ca31a20e462a4",
+          "category": "assessment",
+          "concept": "hiện không chẩn đoán viêm phổi",
+          "text": "hiện không chẩn đoán viêm phổi",
+          "assertion": "negated",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 3,
+              "quote": "hiện không chẩn đoán viêm phổi",
+              "source_span": {
+                "start": 207,
+                "end": 237
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_ebbb09d9bbefc902",
+          "category": "plan",
+          "concept": "theo dõi tại nhà",
+          "text": "theo dõi tại nhà",
+          "assertion": "present",
+          "temporality": "planned",
+          "evidence": [
+            {
+              "turn_index": 4,
+              "quote": "theo dõi tại nhà",
+              "source_span": {
+                "start": 255,
+                "end": 271
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_ef62bae7267cf9a7",
+          "category": "plan",
+          "concept": "uống đủ nước",
+          "text": "uống đủ nước",
+          "assertion": "present",
+          "temporality": "planned",
+          "evidence": [
+            {
+              "turn_index": 4,
+              "quote": "uống đủ nước",
+              "source_span": {
+                "start": 273,
+                "end": 285
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_23c69ab0cb2677f8",
+          "category": "plan",
+          "concept": "quay lại nếu xuất hiện sốt hoặc khó thở",
+          "text": "quay lại nếu xuất hiện sốt hoặc khó thở",
+          "assertion": "present",
+          "temporality": "planned",
+          "evidence": [
+            {
+              "turn_index": 4,
+              "quote": "quay lại nếu xuất hiện sốt hoặc khó thở",
+              "source_span": {
+                "start": 289,
+                "end": 328
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        }
+      ],
+      "status": "success"
+    },
+    "clinical_events": {
+      "events": [
+        {
+          "event_id": "evt_8e1b5849d05f2940",
+          "event_type": "symptom",
+          "documentation_context": "patient_report",
+          "concept": "ho khan",
+          "display_text": "ho khan hai ngày",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [
+            {
+              "qualifier_id": "qlf_9a0c71b609784796",
+              "type": "duration",
+              "raw_value": "hai ngày",
+              "normalized": {
+                "value": 2,
+                "unit": "day"
+              },
+              "source_span": {
+                "start": 16,
+                "end": 24
+              },
+              "source_type": "transcript_span",
+              "normalization_status": "success"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_08f195d23e5323ad",
+              "turn_index": 0,
+              "mention_quote": "ho khan",
+              "context_quote": "ho khan hai ngày",
+              "mention_span": {
+                "start": 8,
+                "end": 15
+              },
+              "context_span": {
+                "start": 8,
+                "end": 24
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_207e3288f04d4a6e",
+          "event_type": "symptom",
+          "documentation_context": "patient_report",
+          "concept": "không sốt",
+          "display_text": "không sốt",
+          "polarity": "negated",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_08f195d23e5323ad",
+              "turn_index": 0,
+              "mention_quote": "không sốt",
+              "context_quote": "không sốt",
+              "mention_span": {
+                "start": 31,
+                "end": 40
+              },
+              "context_span": {
+                "start": 31,
+                "end": 40
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_d3ed40eb89444414",
+          "event_type": "symptom",
+          "documentation_context": "patient_report",
+          "concept": "không khó thở",
+          "display_text": "không khó thở",
+          "polarity": "negated",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_08f195d23e5323ad",
+              "turn_index": 0,
+              "mention_quote": "không khó thở",
+              "context_quote": "không khó thở",
+              "mention_span": {
+                "start": 44,
+                "end": 57
+              },
+              "context_span": {
+                "start": 44,
+                "end": 57
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_aeb568c58dcf62bd",
+          "event_type": "allergy",
+          "documentation_context": "patient_report",
+          "concept": "không dị ứng thuốc",
+          "display_text": "không dị ứng thuốc",
+          "polarity": "negated",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_08f195d23e5323ad",
+              "turn_index": 1,
+              "mention_quote": "không dị ứng thuốc",
+              "context_quote": "không dị ứng thuốc",
+              "mention_span": {
+                "start": 67,
+                "end": 85
+              },
+              "context_span": {
+                "start": 67,
+                "end": 85
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_03f4338b75746147",
+          "event_type": "medication",
+          "documentation_context": "patient_report",
+          "concept": "hiện không dùng thuốc",
+          "display_text": "hiện không dùng thuốc",
+          "polarity": "negated",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_08f195d23e5323ad",
+              "turn_index": 1,
+              "mention_quote": "hiện không dùng thuốc",
+              "context_quote": "hiện không dùng thuốc",
+              "mention_span": {
+                "start": 89,
+                "end": 110
+              },
+              "context_span": {
+                "start": 89,
+                "end": 110
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_f1ba93b1899be4c2",
+          "event_type": "observation",
+          "documentation_context": "clinician_observation",
+          "concept": "Nhiệt độ 36,8 độ C",
+          "display_text": "Nhiệt độ 36,8 độ C",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_08f195d23e5323ad",
+              "turn_index": 2,
+              "mention_quote": "Nhiệt độ 36,8 độ C",
+              "context_quote": "Nhiệt độ 36,8 độ C",
+              "mention_span": {
+                "start": 116,
+                "end": 134
+              },
+              "context_span": {
+                "start": 116,
+                "end": 134
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_8d4fbbd2a243494f",
+          "event_type": "observation",
+          "documentation_context": "clinician_observation",
+          "concept": "phổi thông khí đều",
+          "display_text": "phổi thông khí đều",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_08f195d23e5323ad",
+              "turn_index": 2,
+              "mention_quote": "phổi thông khí đều",
+              "context_quote": "phổi thông khí đều",
+              "mention_span": {
+                "start": 136,
+                "end": 154
+              },
+              "context_span": {
+                "start": 136,
+                "end": 154
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_a7c204c27d998d03",
+          "event_type": "observation",
+          "documentation_context": "clinician_observation",
+          "concept": "không có ran",
+          "display_text": "không có ran",
+          "polarity": "negated",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_08f195d23e5323ad",
+              "turn_index": 2,
+              "mention_quote": "không có ran",
+              "context_quote": "không có ran",
+              "mention_span": {
+                "start": 156,
+                "end": 168
+              },
+              "context_span": {
+                "start": 156,
+                "end": 168
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_eeb5ea21270994d5",
+          "event_type": "condition",
+          "documentation_context": "clinician_assessment",
+          "concept": "Không có bằng chứng viêm phổi",
+          "display_text": "Không có bằng chứng viêm phổi",
+          "polarity": "negated",
+          "temporal_status": "active",
+          "verification_status": "refuted",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_08f195d23e5323ad",
+              "turn_index": 3,
+              "mention_quote": "Không có bằng chứng viêm phổi",
+              "context_quote": "Không có bằng chứng viêm phổi",
+              "mention_span": {
+                "start": 174,
+                "end": 203
+              },
+              "context_span": {
+                "start": 174,
+                "end": 203
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_c13ca31a20e462a4",
+          "event_type": "condition",
+          "documentation_context": "clinician_assessment",
+          "concept": "hiện không chẩn đoán viêm phổi",
+          "display_text": "hiện không chẩn đoán viêm phổi",
+          "polarity": "negated",
+          "temporal_status": "active",
+          "verification_status": "refuted",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_08f195d23e5323ad",
+              "turn_index": 3,
+              "mention_quote": "hiện không chẩn đoán viêm phổi",
+              "context_quote": "hiện không chẩn đoán viêm phổi",
+              "mention_span": {
+                "start": 207,
+                "end": 237
+              },
+              "context_span": {
+                "start": 207,
+                "end": 237
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_ebbb09d9bbefc902",
+          "event_type": "care_action",
+          "documentation_context": "clinician_plan",
+          "concept": "theo dõi tại nhà",
+          "display_text": "theo dõi tại nhà",
+          "polarity": "affirmed",
+          "temporal_status": "planned",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_08f195d23e5323ad",
+              "turn_index": 4,
+              "mention_quote": "theo dõi tại nhà",
+              "context_quote": "theo dõi tại nhà",
+              "mention_span": {
+                "start": 255,
+                "end": 271
+              },
+              "context_span": {
+                "start": 255,
+                "end": 271
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_ef62bae7267cf9a7",
+          "event_type": "care_action",
+          "documentation_context": "clinician_plan",
+          "concept": "uống đủ nước",
+          "display_text": "uống đủ nước",
+          "polarity": "affirmed",
+          "temporal_status": "planned",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_08f195d23e5323ad",
+              "turn_index": 4,
+              "mention_quote": "uống đủ nước",
+              "context_quote": "uống đủ nước",
+              "mention_span": {
+                "start": 273,
+                "end": 285
+              },
+              "context_span": {
+                "start": 273,
+                "end": 285
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_23c69ab0cb2677f8",
+          "event_type": "care_action",
+          "documentation_context": "clinician_plan",
+          "concept": "quay lại nếu xuất hiện sốt hoặc khó thở",
+          "display_text": "quay lại nếu xuất hiện sốt hoặc khó thở",
+          "polarity": "affirmed",
+          "temporal_status": "planned",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_08f195d23e5323ad",
+              "turn_index": 4,
+              "mention_quote": "quay lại nếu xuất hiện sốt hoặc khó thở",
+              "context_quote": "quay lại nếu xuất hiện sốt hoặc khó thở",
+              "mention_span": {
+                "start": 289,
+                "end": 328
+              },
+              "context_span": {
+                "start": 289,
+                "end": 328
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        }
+      ],
+      "review_candidates": [],
+      "unresolved_spans": [],
+      "status": "success",
+      "issues": [],
+      "schema_version": "2.1"
+    },
+    "event_extraction_issues": [],
+    "extraction_schema_version": "2.1",
+    "extraction_status": "success",
+    "soap_output": null,
+    "icd_eligibility": null,
+    "icd_suggestions": [],
+    "icd_retrieval_status": "not_run",
+    "icd_retrieval_metadata": null,
+    "review_package": null,
+    "completeness_output": {
+      "missing_fields": [
+        {
+          "field": "assessment",
+          "severity": "blocking",
+          "required_source": "doctor",
+          "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'assessment'.",
+          "question_hint": "Chẩn đoán xác định hoặc chẩn đoán làm việc hiện tại của bác sĩ là gì?"
+        }
+      ],
+      "actionable_review_items": [],
+      "missing_field_diagnostics": [
+        {
+          "field": "assessment",
+          "reason": "insufficient_semantics",
+          "related_issues": []
+        }
+      ],
+      "has_blocking_missing_fields": true,
+      "has_blocking_review_items": false,
+      "ready_for_generation": false,
+      "schema_version": "2.0"
+    },
+    "missing_fields": [
+      {
+        "field": "assessment",
+        "severity": "blocking",
+        "required_source": "doctor",
+        "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'assessment'.",
+        "question_hint": "Chẩn đoán xác định hoặc chẩn đoán làm việc hiện tại của bác sĩ là gì?"
+      }
+    ],
+    "has_blocking_missing_fields": true,
+    "actionable_review_items": [],
+    "has_blocking_review_items": false,
+    "actionable_review_round": 0,
+    "max_actionable_review_rounds": 2,
+    "actionable_review_history": [],
+    "resolved_actionable_review_keys": [],
+    "ready_for_generation": false,
+    "clarification_questions": [
+      {
+        "field": "assessment",
+        "question": "Chẩn đoán xác định hoặc chẩn đoán làm việc hiện tại của bác sĩ là gì?",
+        "required_source": "doctor",
+        "missing_reason": "insufficient_semantics",
+        "related_issues": [],
+        "allowed_actions": [
+          "provide_diagnosis",
+          "confirm_undetermined"
+        ]
+      }
+    ],
+    "missing_field_diagnostics": [
+      {
+        "field": "assessment",
+        "reason": "insufficient_semantics",
+        "related_issues": []
+      }
+    ],
+    "clarification_round": 0,
+    "max_clarification_rounds": 2,
+    "clarification_history": [],
+    "workflow_status": "needs_clarification",
+    "errors": []
+  }
+}

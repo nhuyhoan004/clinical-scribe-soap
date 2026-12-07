@@ -1,0 +1,81 @@
+provider: openai
+model: gpt-4o-mini
+# `null` cho một model nghĩa là KHÔNG gửi trường này. Reasoning model (gpt-5-nano,
+# gpt-5.6-luna) từ chối mọi temperature tường minh, kể cả 0:
+#
+#   400 Unsupported value: 'temperature' does not support 0.0 with this model.
+#       Only the default (1) value is supported.
+#
+# Cả request chết, và lỗi hiện ra dưới dạng provider error chung chung nên rất dễ
+# bị đọc nhầm thành sai API key. Đo trực tiếp trên API ngày 2026-08-28.
+temperature:
+  gpt-5-nano: null
+  gpt-5.6-luna: null
+  default: 0
+# Only reasoning models receive this option. GPT-4o mini uses the empty default.
+#
+# CẨN THẬN: hai họ model dùng hai bộ giá trị KHÁC NHAU và loại trừ nhau.
+#   gpt-5-nano   chấp nhận: minimal, low, medium, high      (KHÔNG có 'none')
+#   gpt-5.6-luna chấp nhận: none, low, medium, high, xhigh  (KHÔNG có 'minimal')
+# Đặt nhầm giá trị của họ này cho họ kia là lỗi 400. Không đặt gì thì luna chạy ở
+# effort mặc định `medium`, và reasoning token ăn hết `max_completion_tokens` khiến
+# content trả về RỖNG — quan sát được trên prompt thật với budget 64 token.
+reasoning_effort:
+  gpt-5-nano: minimal
+  gpt-5.6-luna: low
+  default: ""
+max_completion_tokens:
+  # Schema 2.3 carries exact concept/evidence/claim quotes for every atomic event.
+  # Extraction requests override this dynamically from 1024 to 4096.
+  CandidateEventsLLMOutput: 4096
+  SOAPRenderOutput: 2048
+  PurposeClassifierOutput: 256
+  GroundedChatOutput: 1024
+  MissingDataOutput: 256
+  default: 2048
+timeout_seconds:
+  CandidateEventsLLMOutput: 60
+  SOAPRenderOutput: 60
+  PurposeClassifierOutput: 10
+  GroundedChatOutput: 30
+  MissingDataOutput: 30
+  default: 60
+# Số token model được dùng để "suy nghĩ" trước khi trả lời (chỉ Gemini đọc trường
+# này; OpenAI dùng `reasoning_effort` ở trên). Không đặt `default` nên các bước khác
+# giữ đúng hành vi mặc định của model.
+#
+# Riêng bước xếp lại mã ICD thì TẮT. Đo trên prompt thật (30 ứng viên, ca viêm phổi
+# mắc phải cộng đồng), gemini-2.5-flash:
+#
+#   thinking ON  : 17,7s và 19,6s — 2475 và 3135 token suy nghĩ
+#   thinking OFF :  7,3s và  3,7s
+#   thứ tự trả về: J18.1 đứng đầu ở CẢ BỐN lượt
+#
+# Tức là ~13 giây mỗi lượt để đổi lấy đúng cùng một câu trả lời. Bước này chỉ phải
+# xếp lại một danh sách đã cho sẵn, không phải suy luận lâm sàng mở.
+#
+# KHÔNG suy ra điều tương tự cho `CandidateEventsLLMOutput` (trích xuất sự kiện): đó
+# là bước quyết định nội dung bệnh án, tắt thinking ở đó phải có bằng chứng riêng.
+thinking_budget:
+  ICDRerankLLMOutput: 0
+workflow_timeout_seconds: 180
+retries: 1
+# Extraction is pinned to the sparse v5 provider contract.
+extraction_max_concurrency: 8
+# v5 hard-caps each request at 8 target turns, 800 target characters and 12
+# estimated clauses so gpt-4o-mini sees one small classification problem.
+extraction_batch_turn_limit: 12
+# The high-risk assessment audit shares the initial concurrency wave. Set to
+# `disabled` for A4 or `blocking` for the legacy A0/A1 recovery behavior.
+extraction_recovery_mode: high_risk
+# Sparse v5 launches one compact recovery request with twelve seconds left while
+# allowing in-flight initial requests to continue until the shared hard deadline.
+extraction_latency_budget_seconds: 22.0
+# Test mode: compose the four SOAP sections directly from grounded facts without
+# calling the SOAP renderer LLM. Set back to `hybrid` to re-enable LLM rendering.
+soap_composer_mode: deterministic
+fallback_provider: ""
+fallback_model: ""
+usage_log_dir: logs
+input_cost_per_1k: 0.00005
+output_cost_per_1k: 0.0004

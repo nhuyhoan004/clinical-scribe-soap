@@ -1,0 +1,218 @@
+# Stack production cho app.example.com — chạy trên MỘT máy chủ (AWS EC2 t4g.small).
+#
+# Chạy bằng:  docker compose -f docker-compose.prod.yml --env-file .env.prod up -d
+#
+# Vì sao KHÔNG dùng docker-compose.yml: file đó mở cổng 5432/8000/3000 ra ngoài
+# cho tiện debug lúc dev. Trên máy có IP công khai thì đó là Postgres và một API
+# chưa qua TLS phơi thẳng ra Internet. Ở đây chỉ Caddy có `ports`; ba service còn
+# lại nói chuyện với nhau qua mạng nội bộ của Compose và KHÔNG hề reachable từ
+# bên ngoài — kể cả khi ai đó mở sai firewall.
+#
+# Đường đi của một request — Caddy tách theo đường dẫn (xem deploy/Caddyfile):
+#
+#   trình duyệt --https--> Caddy :443 ─┬─ /api/v1/*  ──> backend :8000 ──> postgres
+#                                      └─ còn lại    ──> frontend :3000
+#
+# MỘT origin duy nhất cho cả trang và API. Nhờ vậy trình duyệt không bao giờ gọi
+# cross-origin, nên CORS không nằm trên đường tới lỗi, và link chia sẻ chỉ còn
+# `https://app.example.com` — không kèm `?apiBase`.
+#
+# Rewrite `/api/v1/*` trong next.config.ts VẪN CÒN và vẫn cần: nó là đường dùng khi
+# chạy không có Caddy — `docker-compose.prod.localtest.yml` và `npm run dev`.
+#
+# Đã kiểm trên production: `/api/v1/auth/login` trả 401 kèm JSON của backend, và
+# `/api/demo-login` (route của Next, KHÔNG nằm dưới /api/v1) trả 200 — tức cả hai
+# nhánh `handle` đều định tuyến đúng.
+
+services:
+  postgres:
+    # pgvector chứ không phải postgres thường: alembic/versions/20260820_15_icd10_pgvector.py
+    # chạy `CREATE EXTENSION vector` và cột `VECTOR(1024)`. Image postgres gốc
+    # không có extension đó và migration sẽ fail.
+    #
+    # Đã kiểm có bản linux/arm64 (`docker manifest inspect`) — cần thiết vì máy
+    # chủ EC2 t4g (Graviton) là aarch64.
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: "${POSTGRES_DB:?chua dat trong .env.prod}"
+      POSTGRES_USER: "${POSTGRES_USER:?chua dat trong .env.prod}"
+      # `:?` chứ không phải `:-`: mật khẩu Postgres có giá trị mặc định trên máy
+      # có IP công khai là cách mất cả CSDL. Thiếu biến thì Compose từ chối chạy.
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?chua dat trong .env.prod}"
+    # KHÔNG có `ports`. Postgres chỉ cần reachable từ backend trong mạng Compose.
+    # Cần psql để soi thì `docker compose exec postgres psql`, hoặc tunnel qua SSH
+    # — đừng mở 5432 ra Internet.
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    image: clinical-scribe-soap-backend:prod
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env.prod
+    environment:
+      # APP_ENV=production làm src/config.py TỪ CHỐI khởi động nếu JWT_SECRET_KEY
+      # vẫn là giá trị dev. Đó là hàng rào, không phải cảnh báo — đừng hạ xuống
+      # `development` để "cho nó chạy tạm".
+      APP_ENV: production
+      APP_HOST: 0.0.0.0
+      APP_PORT: "8000"
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      # Ba biến này ĐÃ có trong .env.prod qua `env_file`. Khai lại ở đây với `:?`
+      # là cố ý — không phải trùng lặp: biến đi qua `env_file` thì Compose không
+      # kiểm tra gì cả, nên thiếu nó là container khởi động rồi mới chết, lặp vô
+      # hạn. Với `:?` thì `docker compose up` từ chối chạy ngay và in đúng tên
+      # biến còn thiếu.
+      #
+      # JWT_SECRET_KEY: src/config.py:114 raise nếu APP_ENV=production mà biến
+      # này vẫn là giá trị dev.
+      JWT_SECRET_KEY: "${JWT_SECRET_KEY:?chua dat trong .env.prod — sinh bang `openssl rand -hex 32`}"
+      # OPENROUTER_API_KEY: config/icd_retrieval.yaml dùng `dense.backend: openrouter`
+      # nên MỖI lần tra mã ICD đều gọi API để embed câu truy vấn. Đây là phụ thuộc
+      # lúc chạy, không chỉ lúc dựng index — thiếu nó thì mọi thứ khác xanh nhưng
+      # tra ICD chết.
+      OPENROUTER_API_KEY: "${OPENROUTER_API_KEY:?chua dat trong .env.prod — tra ICD goi API nay moi lan truy van}"
+      # GEMINI_API_KEY: một khoá dùng chung cho Live realtime và final
+      # transcription/diarization. Thiếu khoá này backend vẫn lên nhưng mọi
+      # đường audio đều lỗi, nên chặn ngay tại biên Compose.
+      GEMINI_API_KEY: "${GEMINI_API_KEY:?chua dat trong .env.prod — realtime va final STT deu can khoa nay}"
+      # Trình duyệt gọi cùng origin (Caddy định tuyến), nên thực tế không có
+      # request cross-origin nào. Vẫn khai báo đúng origin thay vì `*`: nếu sau
+      # này có ai gọi API trực tiếp từ một trang khác thì bị chặn, và biến này
+      # trở thành nơi ghi lại quyết định đó.
+      CORS_ORIGINS: https://${APP_DOMAIN}
+      # Backend nằm sau proxy (Caddy). Không có --proxy-headers thì
+      # `audit_logs.ip_address` ghi cùng một IP nội bộ cho mọi dòng và mất hết
+      # giá trị điều tra. `*` ở đây an toàn vì backend KHÔNG có cổng công khai ra
+      # ngoài: chỉ Caddy và frontend trong mạng Compose gọi được nó.
+      FORWARDED_ALLOW_IPS: "*"
+      TRANSCRIPT_UPLOAD_DIR: /var/lib/cna/transcript-uploads
+      LLM_CONFIG_PATH: config/llm.yaml
+      ICD_RETRIEVAL_CONFIG_PATH: config/icd_retrieval.yaml
+      TRANSCRIPT_NORMALIZATION_CONFIG_PATH: /app/config/transcript_normalization.yaml
+    volumes:
+      # Transcript gốc là PHI. Để trong lớp ghi của container là mất sạch bằng
+      # chứng đối chiếu sau mỗi lần `docker compose up --build`.
+      - transcript_uploads:/var/lib/cna/transcript-uploads
+      # Cache SQLite FTS của danh mục ICD: dựng lại được, nhưng dựng mất thời gian,
+      # nên giữ qua các lần deploy.
+      - icd_index:/app/data/icd10/index
+    # Prometheus scrape /metrics qua port 8000. Kênh nội bộ VPC — Security Group
+    # chỉ cho phép cổng này từ SG của máy DevOps (xem deploy/terraform/main.tf).
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  frontend:
+    image: clinical-scribe-soap-frontend:prod
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    environment:
+      # Đích của rewrite trong next.config.ts. Đây là lời gọi máy-chủ-tới-máy-chủ
+      # trong mạng Compose nên `http` và hostname nội bộ là ĐÚNG: không có mixed
+      # content (trình duyệt không thấy request này) và không ra Internet.
+      BACKEND_ORIGIN: http://backend:8000
+      # Bật hai nút "Vào demo ngay" trên trang đăng nhập (app/api/demo-login).
+      #
+      # Dùng lại SEED_PASSWORD để hai nút luôn khớp với mật khẩu mà
+      # scripts/seed_users.py vừa đặt — trước đây trang đăng nhập ghi cứng mật khẩu
+      # mặc định của máy dev nên trên production bấm vào là báo sai mật khẩu.
+      #
+      # `:-` chứ không phải `:?`: đây là tiện ích cho demo, không phải thứ bắt
+      # buộc. Bỏ trống thì endpoint báo tắt và hai nút không được vẽ — đó là hành vi
+      # ĐÚNG cho bản triển khai có bệnh án thật.
+      DEMO_PASSWORD: "${SEED_PASSWORD:-}"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  caddy:
+    # Service DUY NHẤT có cổng ra ngoài. Chọn Caddy thay vì nginx vì nó tự xin và
+    # tự gia hạn chứng chỉ Let's Encrypt — không có cron renew để quên, và không
+    # có buổi demo nào chết vì chứng chỉ hết hạn.
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+      # HTTP/3. Bỏ dòng này thì trang vẫn chạy bình thường trên HTTP/2.
+      - "443:443/udp"
+    environment:
+      # Caddy đọc `{$...}` trong Caddyfile từ môi trường. Để domain và email ở
+      # biến thay vì ghi cứng: Caddyfile đi vào repo, còn email là thông tin cá nhân.
+      APP_DOMAIN: "${APP_DOMAIN:?chua dat trong .env.prod}"
+      ACME_EMAIL: "${ACME_EMAIL:?chua dat trong .env.prod — Let's Encrypt dung de canh bao chung chi sap het han}"
+      # Mặc định ĐẦY ĐỦ phải đặt ở đây, không phải để Caddyfile tự lo.
+      #
+      # `${ACME_CA:-}` (rỗng) KHÔNG dùng được: Compose vẫn đặt biến, chỉ là đặt
+      # thành chuỗi rỗng, nên `{$ACME_CA:mặc-định}` trong Caddyfile không kích hoạt
+      # phần mặc định — nó nội suy ra rỗng và Caddy chết ngay lúc đọc cấu hình:
+      #   "parsing caddyfile tokens for 'acme_ca': wrong argument count".
+      # Đã thử và đúng là vỡ như vậy.
+      #
+      # Đặt sang staging khi chạy thử, để không đốt quota 5 lần cấp trùng mỗi tuần
+      # của domain thật:
+      #   ACME_CA=https://acme-staging-v02.api.letsencrypt.org/directory
+      ACME_CA: "${ACME_CA:-https://acme-v02.api.letsencrypt.org/directory}"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      # BẮT BUỘC phải là volume bền. Mất thư mục này là mất chứng chỉ đã cấp, và
+      # lần khởi động sau phải xin lại — Let's Encrypt giới hạn 5 lần cấp trùng
+      # /tuần cho cùng bộ domain, nên vài lần `docker compose down -v` là bị chặn
+      # cấp chứng chỉ đúng vào lúc cần nhất.
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+    restart: unless-stopped
+
+  # Dựng index pgvector cho danh mục ICD. MỘT LẦN, thủ công — không nằm trong
+  # đường khởi động vì nó gọi OpenRouter 35.871 lần (một lần cho mỗi dense view)
+  # nên vừa tốn tiền vừa lâu, và chạy lại mỗi lần restart là vô nghĩa.
+  #
+  #   docker compose -f docker-compose.prod.yml --env-file .env.prod \
+  #     --profile icd10-indexing run --rm icd10-indexer
+  #
+  # An toàn khi chạy lại: `Icd10PgVectorIndexer.run()` resume theo fingerprint và
+  # có lock, nên lần chạy thứ hai không embed lại phần đã xong.
+  icd10-indexer:
+    profiles: ["icd10-indexing"]
+    image: clinical-scribe-soap-backend:prod
+    command: ["python", "-m", "src.icd.prebuild"]
+    env_file:
+      - .env.prod
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      ICD_RETRIEVAL_CONFIG_PATH: config/icd_retrieval.yaml
+    volumes:
+      - icd_index:/app/data/icd10/index
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+volumes:
+  postgres_data:
+  transcript_uploads:
+  icd_index:
+  caddy_data:
+  caddy_config:

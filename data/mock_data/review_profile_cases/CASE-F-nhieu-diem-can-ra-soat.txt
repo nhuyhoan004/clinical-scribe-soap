@@ -1,0 +1,20 @@
+Bác sĩ: Chào bác. Tôi xin xác nhận bác là Hoàng Thị Nga, 58 tuổi, đúng không ạ?
+Bệnh nhân: Vâng đúng rồi bác sĩ.
+Bác sĩ: Hôm nay bác thấy trong người thế nào?
+Bệnh nhân: Tôi ho khoảng hai tuần nay, không hẳn là nhiều nhưng cũng không phải là hết.
+Bệnh nhân: Chắc tôi bị viêm phế quản như đợt năm ngoái thôi bác sĩ.
+Bác sĩ: Bác có sốt không?
+Bệnh nhân: Hồi tuần trước có sốt, giờ thì hết sốt rồi.
+Bác sĩ: Bác có khó thở không?
+Bệnh nhân: Cũng không hẳn là khó thở, chỉ thấy hơi nặng ngực thôi.
+Bệnh nhân: Bác sĩ cho tôi chụp phổi một cái nhé, cho yên tâm.
+Bác sĩ: Bác có bệnh nền gì không?
+Bệnh nhân: Tôi bị hen từ hồi nhỏ, nhưng nhiều năm nay không lên cơn nữa.
+Bác sĩ: Bác có dị ứng gì không?
+Bệnh nhân: Tôi dị ứng hải sản, ăn vào ngứa nổi mề đay.
+Bác sĩ: Tôi đo sinh hiệu nhé. Huyết áp 135/80 mmHg, mạch 84 lần một phút, nhiệt độ 36,9 độ C, độ bão hòa oxy 97 phần trăm.
+Bác sĩ: Tôi nghe phổi thấy rì rào phế nang đều hai bên, không ran.
+Bác sĩ: Chẩn đoán là viêm phế quản cấp đang hồi phục.
+Bác sĩ: Kế hoạch là chụp X-quang ngực thẳng và theo dõi thêm.
+Bác sĩ: Tôi kê thuốc long đờm acetylcystein 200 mg uống ngày ba lần trong năm ngày.
+Bác sĩ: Hẹn bác tái khám sau một tuần.

@@ -1,0 +1,16 @@
+# Phụ thuộc CHỈ cần cho bộ tra ICD chạy model trên máy, không cần để chạy hệ thống.
+#
+# Cài file này khi:
+#   • đặt `dense.backend: local` trong config/icd_retrieval.yaml, hoặc
+#   • chạy `python -m src.icd.benchmark` (src/icd/benchmark.py import torch).
+#
+# KHÔNG cài trong image production: backend mặc định dùng embedding API. File
+# này cài sentence-transformers và Torch CPU transitively cho ICD dense local.
+# Cài bằng:
+#
+#   pip install --index-url https://download.pytorch.org/whl/cpu \
+#               --extra-index-url https://pypi.org/simple \
+#               -r requirements-dense-local.txt
+#
+-r requirements.txt
+sentence-transformers>=3.0.0,<6.0.0

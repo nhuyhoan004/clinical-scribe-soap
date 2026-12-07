@@ -1,0 +1,32 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'jenkins'
+    # Yêu cầu cài plugin "Prometheus metrics" trên Jenkins trước.
+    # Plugin mở endpoint /prometheus trên cổng 8080.
+    metrics_path: '/prometheus'
+    static_configs:
+      - targets: ['jenkins:8080']
+
+  - job_name: 'fastapi_backend'
+    # Lấy metrics từ backend FastAPI của máy ứng dụng chính.
+    # Cổng 8000 chỉ được mở từ Security Group của máy DevOps (xem main.tf).
+    # Sau khi chạy `terraform apply`, thay <APP_EC2_IP> bằng giá trị của output `public_ip`.
+    # Yêu cầu cài thư viện `prometheus-fastapi-instrumentator` trong backend.
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['<APP_PRIVATE_IP>:8000']
+
+  - job_name: 'node_exporter_app'
+    # Thu metrics OS của App Server (CPU, RAM, disk, network).
+    # node_exporter chạy bằng: docker run -d --net=host prom/node-exporter:latest
+    # Cổng 9100 cần mở trong Security Group App Server từ Security Group DevOps.
+    # Xem hướng dẫn: deploy/terraform/main.tf (thêm ingress 9100 giống ingress 8000)
+    static_configs:
+      - targets: ['<APP_PRIVATE_IP>:9100']

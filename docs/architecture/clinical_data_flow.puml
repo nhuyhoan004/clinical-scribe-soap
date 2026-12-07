@@ -1,0 +1,74 @@
+@startuml
+title Clinical Scribe SOAP — Clinical data flow and human-in-the-loop review
+autonumber
+hide footbox
+skinparam shadowing false
+
+actor "Admin" as Admin
+actor "Bác sĩ\n(clinician)" as Clinician
+participant "Next.js / React" as Web
+participant "FastAPI\nJWT + RBAC" as API
+participant "Clinical-note\nLangGraph workflow" as Workflow
+participant "LLM provider" as LLM
+participant "Speech-to-text\n(OpenAI)" as STT
+database "PostgreSQL + pgvector" as DB
+collections "Persistent upload volume" as Storage
+
+== Admin operational flow — separate from clinical data ==
+Admin -> Web : Log in and open operations views
+Web -> API : Authenticated request
+API -> DB : Verify user / role
+API --> Web : Account management, audit logs,\nallowed encounter/recording metadata
+note right of API
+  Admin cannot call transcript or note-content endpoints.
+  It cannot approve or sign a clinical note.
+  No PHI is returned on this path.
+end note
+
+== Clinician clinical flow ==
+Clinician -> Web : Log in; create/select patient and encounter
+Web -> API : REST requests
+API -> DB : Persist patient and encounter
+
+alt Audio recording
+  Clinician -> Web : Upload audio
+  Web -> API : POST /encounters/{id}/recordings
+  API -> STT : Transcribe Vietnamese audio
+  STT --> API : Transcript text
+  API -> Storage : Store original audio
+  API -> DB : Persist recording metadata and transcript
+else Pasted or uploaded text
+  Clinician -> Web : Paste transcript or upload text file
+  Web -> API : POST transcript endpoint
+  API -> Storage : Store original file (when uploaded)
+  API -> DB : Persist transcript and upload metadata
+end
+
+Clinician -> Web : Review transcript; request SOAP draft
+Web -> API : POST /encounters/{id}/notes
+API -> Workflow : Raw transcript + stable workflow ID
+Workflow -> LLM : Purpose policy, extraction and SOAP generation
+
+alt Policy review required
+  Workflow --> API : policy_review_required
+  API --> Web : Show safe failure state; no draft created
+else Normal workflow
+  Workflow -> Workflow : Normalize Vietnamese transcript;\nground evidence; check completeness
+  loop Clarification or blocking item remains
+    Workflow --> API : HITL question / actionable review item
+    API --> Web : Request clinician response
+    Clinician -> Web : Clarify or approve/edit/delete fact
+    Web -> API : Resume workflow with clinician decision
+    API -> Workflow : Clinician evidence / answer
+  end
+  Workflow -> Workflow : Assess ICD eligibility;\nretrieve + rerank safe ICD candidates
+  Workflow --> API : Review package (pending_review)
+  API -> DB : Persist draft note, ICD suggestions,\nmissing fields and audit event
+  API --> Web : Draft SOAP + warnings + ICD candidates
+
+  Clinician -> Web : Edit SOAP; accept/reject ICD; sign own note
+  Web -> API : Note review and sign-off requests
+  API -> DB : Validate ownership; persist approved note,\nimmutable version and PHI-free audit log
+  API --> Web : Approved/signed note
+end
+@enduml

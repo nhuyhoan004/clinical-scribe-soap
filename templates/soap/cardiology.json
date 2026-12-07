@@ -1,0 +1,111 @@
+{
+  "schema_version": "2.0",
+  "template_id": "cardiology",
+  "display_name": "Tim mạch",
+  "version": "2.0.0",
+  "language": "vi-VN",
+  "use_when": "Đau ngực, hồi hộp, khó thở nghi tim, ngất, tăng huyết áp, phù hoặc theo dõi bệnh tim mạch.",
+  "sections": {
+    "subjective": {
+      "title": "S - Subjective",
+      "category_order": [
+        "chief_complaint",
+        "symptom",
+        "duration",
+        "past_medical_history",
+        "medication",
+        "allergy",
+        "social_history",
+        "other"
+      ],
+      "required_fields": [
+        "Lý do khám",
+        "Đặc điểm triệu chứng tim mạch: khởi phát, gắng sức, thời lượng, vị trí hoặc lan, mức độ",
+        "Hồi hộp, ngất, khó thở khi nằm hoặc kịch phát về đêm, phù",
+        "Yếu tố nguy cơ và tiền sử tim mạch",
+        "Thuốc và mức tuân thủ",
+        "Dị ứng",
+        "Tiền sử gia đình đột tử hoặc bệnh tim sớm"
+      ],
+      "instructions": [
+        "Chỉ ghi triệu chứng, yếu tố khởi phát và tiền sử tim mạch có fact nguồn.",
+        "Giữ nguyên phủ định đã được hỏi; không dùng phủ định để tự loại trừ bệnh."
+      ]
+    },
+    "objective": {
+      "title": "O - Objective",
+      "category_order": [
+        "vital_sign",
+        "physical_exam",
+        "lab_result"
+      ],
+      "required_fields": [
+        "Dấu hiệu sinh tồn, gồm huyết áp và bên hoặc tư thế nếu có",
+        "Nhịp tim và tưới máu ngoại vi",
+        "Khám tim, phổi, tĩnh mạch cổ và phù",
+        "ECG",
+        "Xét nghiệm và hình ảnh tim mạch đã có"
+      ],
+      "instructions": [
+        "Ghi rõ nhịp đều hoặc không đều chỉ khi đã quan sát.",
+        "Không tự tạo diễn giải ECG hoặc kết quả cận lâm sàng."
+      ]
+    },
+    "assessment": {
+      "title": "A - Assessment",
+      "category_order": [
+        "assessment"
+      ],
+      "required_fields": [
+        "Vấn đề tim mạch theo ưu tiên",
+        "Tình trạng ổn định hoặc không ổn định",
+        "Bằng chứng ủng hộ và chống",
+        "Nguyên nhân nguy hiểm cần loại trừ đối với đau ngực, khó thở hoặc ngất"
+      ],
+      "instructions": [
+        "Chỉ ghi chẩn đoán xác định, nghi ngờ hoặc cần loại trừ khi bác sĩ đã nêu trong fact nguồn.",
+        "Không tự kết luận mức nguy cơ hoặc diễn giải ECG từ dữ liệu hiện có."
+      ]
+    },
+    "plan": {
+      "title": "P - Plan",
+      "category_order": [
+        "investigation",
+        "plan"
+      ],
+      "required_fields": [
+        "Mức độ khẩn cấp",
+        "ECG, xét nghiệm hoặc hình ảnh",
+        "Thuốc chỉ khi có trong nguồn",
+        "Quản lý yếu tố nguy cơ",
+        "Dấu hiệu báo động",
+        "Theo dõi hoặc chuyển Tim mạch"
+      ],
+      "instructions": [
+        "Chỉ ghi hành động, thăm dò, thuốc, tư vấn và theo dõi bác sĩ đã nêu trong fact nguồn.",
+        "Không đề xuất thay đổi thuốc, đánh giá khẩn hoặc chuyển chuyên khoa ngoài nguồn."
+      ]
+    }
+  },
+  "missing_data_policy": [
+    "Bỏ qua huyết áp, ECG, dấu hiệu sinh tồn hoặc trường khác nếu không có fact nguồn.",
+    "Chỉ ghi trạng thái chưa đo, chưa có kết quả hoặc phủ định triệu chứng khi nguồn nêu rõ.",
+    "Không suy diễn chẩn đoán, thuốc, lời khuyên hoặc kế hoạch tim mạch."
+  ],
+  "few_shot_examples": [
+    {
+      "example_id": "cardiology_001",
+      "input": "Bác sĩ: Anh thấy hồi hộp như thế nào?\nBệnh nhân: Một tuần nay tim đập nhanh từng cơn, mỗi cơn 5–10 phút, ngày một hai lần, thường sau uống cà phê và tự hết khi nghỉ.\nBác sĩ: Có đau ngực, ngất, khó thở khi nằm hay phù chân không?\nBệnh nhân: Không có.\nBác sĩ: Anh có bệnh nền, dùng thuốc và dị ứng gì?\nBệnh nhân: Tôi tăng huyết áp ba năm, uống amlodipine 5 mg mỗi sáng nhưng quên khoảng một liều mỗi tuần. Tôi chưa ghi nhận dị ứng thuốc và không hút thuốc.\nBác sĩ: Gia đình có bệnh tim sớm hay đột tử không?\nBệnh nhân: Cha tôi nhồi máu cơ tim lúc 68 tuổi, không có ai đột tử sớm.\nBác sĩ: Mạch 88 lần/phút đều, huyết áp tay phải khi ngồi 138/84 mmHg, nhiệt độ 36,6 °C, nhịp thở 17 lần/phút, SpO2 98% khí phòng. Tim đều, chưa ghi nhận âm thổi, không phù hay nổi tĩnh mạch cổ; phổi không ran. ECG tại khám là nhịp xoang 86 lần/phút. Chưa có xét nghiệm khác.\nBác sĩ: Đánh giá của tôi là hồi hộp từng cơn, chưa xác định rối loạn nhịp; tăng huyết áp đang điều trị và có quên thuốc. Kế hoạch là ghi nhật ký cơn hồi hộp và tiếp tục amlodipine 5 mg mỗi sáng theo đơn hiện hành.",
+      "output": {
+        "subjective": "Hồi hộp từng cơn một tuần: tim đập nhanh 5–10 phút/cơn, 1–2 cơn/ngày, thường sau cà phê và tự hết khi nghỉ; không đau ngực, ngất, khó thở khi nằm hoặc phù chân. Tăng huyết áp ba năm; dùng amlodipine 5 mg mỗi sáng nhưng quên khoảng một liều/tuần. Chưa ghi nhận dị ứng thuốc, không hút thuốc. Cha bị nhồi máu cơ tim lúc 68 tuổi; không có ai trong gia đình đột tử sớm.",
+        "objective": "Mạch 88 lần/phút đều, huyết áp tay phải khi ngồi 138/84 mmHg, nhiệt độ 36,6 °C, nhịp thở 17 lần/phút, SpO2 98% khí phòng. Tim đều, chưa ghi nhận âm thổi, không phù hay nổi tĩnh mạch cổ; phổi không ran. ECG tại khám là nhịp xoang 86 lần/phút. Chưa có xét nghiệm khác.",
+        "assessment": "Hồi hộp từng cơn, chưa xác định rối loạn nhịp; tăng huyết áp đang điều trị và có quên thuốc.",
+        "plan": "Ghi nhật ký cơn hồi hộp và tiếp tục amlodipine 5 mg mỗi sáng theo đơn hiện hành."
+      }
+    }
+  ],
+  "source_references": [
+    "https://www.ncbi.nlm.nih.gov/books/NBK482263/",
+    "https://www.cms.gov/sites/default/files/2019-11/docmatters-casestudy-guide.pdf"
+  ]
+}

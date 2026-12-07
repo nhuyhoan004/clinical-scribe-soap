@@ -1,0 +1,42 @@
+[
+    {
+        "Path": "eval\\results\\manual_e2e\\2026-08-16\\raw\\01_confirmed_diagnosis.json",
+        "Hash": "7C5CAF1A35232A6B8EC05D3F71F5C9E594F67A0782FF94FA174F3A6CCFF91A3D"
+    },
+    {
+        "Path": "eval\\results\\manual_e2e\\2026-08-16\\raw\\02_working_diagnosis.json",
+        "Hash": "0721E9178BAB4A308B62175A21C93C95CE4DFBEB23833B21F25D1B396014E5E2"
+    },
+    {
+        "Path": "eval\\results\\manual_e2e\\2026-08-16\\raw\\03_differential_only.json",
+        "Hash": "E99DF584ED1615F71042C26F4FD6C73D326D2D7784F644F80BDED8FD587E6DA7"
+    },
+    {
+        "Path": "eval\\results\\manual_e2e\\2026-08-16\\raw\\04_undifferentiated_assessment.json",
+        "Hash": "B4964D72A2252E61FFAAE84EC7EC44010899E981B7C1AFE5C58523407C8E9B9C"
+    },
+    {
+        "Path": "eval\\results\\manual_e2e\\2026-08-16\\raw\\05_negated_diagnosis_p0.json",
+        "Hash": "3541AEBD8A1642207B7545A00A9E5AF7B0B7B62BFE48B274B13F40EE0024DE0F"
+    },
+    {
+        "Path": "eval\\results\\manual_e2e\\2026-08-16\\raw\\06_resolved_past_diagnosis.json",
+        "Hash": "04D5CBE2C2AA8A1472BAF88822F00F33E030EA1E0F881128F797AA953D69DFF7"
+    },
+    {
+        "Path": "eval\\results\\manual_e2e\\2026-08-16\\raw\\07_multiple_assessments.json",
+        "Hash": "1076BB5E2A7B34AAF90F5E2BFBD4F486560F1A056352DE1A514AF6A48ED012A3"
+    },
+    {
+        "Path": "eval\\results\\manual_e2e\\2026-08-16\\raw\\08_missing_doctor_assessment.json",
+        "Hash": "6A53918C4BC303C1AA6108EC3DAC85C380D9BF9C13449E701208F96F876F7913"
+    },
+    {
+        "Path": "eval\\results\\manual_e2e\\2026-08-16\\raw\\09_missing_plan.json",
+        "Hash": "DE0067D143D59A067B2ED3DB3854B9F265B352CD5A3021D75D1ED4CBED11FCF1"
+    },
+    {
+        "Path": "eval\\results\\manual_e2e\\2026-08-16\\raw\\10_insufficient_clinical_content.json",
+        "Hash": "BCAB7C43029A1DF05D9EA29E3DEB07A624089E618AEF9D0AE679FEB26C0E50C8"
+    }
+]

@@ -1,0 +1,34 @@
+Bác sĩ: Chào bác. Tôi xin xác nhận bác là Lê Văn Hải, 50 tuổi, đúng không ạ?
+Bệnh nhân: Vâng, đúng rồi bác sĩ.
+Bác sĩ: Hôm nay bác thấy trong người thế nào?
+Bệnh nhân: Tôi đến khám vì phù hai chân về chiều.
+Bác sĩ: Tình trạng phù hai chân về chiều bắt đầu từ bao giờ?
+Bệnh nhân: Tôi bị khoảng gần một tháng nay rồi bác sĩ.
+Bác sĩ: Trong thời gian đó, triệu chứng ảnh hưởng đến sinh hoạt và giấc ngủ của bác ra sao?
+Bệnh nhân: Ở mức nhẹ, vẫn sinh hoạt bình thường được.
+Bác sĩ: Hai chân anh thường sưng vào thời điểm nào, nghỉ ngơi có đỡ không?
+Bệnh nhân: Chân thường sưng rõ vào buổi chiều, sáng ngủ dậy thì đỡ hơn.
+Bác sĩ: Khi đi bộ hoặc leo cầu thang, anh có thấy hụt hơi không?
+Bệnh nhân: Có, gần đây tôi dễ hụt hơi hơn trước.
+Bác sĩ: Khi nằm ngủ anh có bị khó thở không?
+Bệnh nhân: Có, tôi phải kê gối cao mới ngủ được.
+Bác sĩ: Anh có từng chóng mặt hoặc ngất không?
+Bệnh nhân: Có một lần tôi suýt ngất khi đứng dậy nhanh.
+Bác sĩ: Tôi đã nắm được các triệu chứng hiện tại. Trước đây bác đã được chẩn đoán bệnh nền nào chưa?
+Bệnh nhân: Gia đình tôi có người bị bệnh tim mạch, còn tôi thì chưa khám bao giờ.
+Bác sĩ: Hiện bác đang dùng những thuốc gì, kể cả thuốc uống không thường xuyên?
+Bệnh nhân: Thỉnh thoảng tôi có uống paracetamol khi đau đầu.
+Bác sĩ: Bác từng dị ứng với thuốc hoặc thức ăn nào chưa?
+Bệnh nhân: Tôi có dị ứng với penicillin, uống vào bị nổi mẩn.
+Bác sĩ: Tôi hỏi thêm về thói quen nhé: bác có hút thuốc hoặc uống rượu bia không?
+Bệnh nhân: Trước đây tôi hút thuốc nhưng đã bỏ được hai năm nay.
+Bác sĩ: Cảm ơn bác. Bây giờ tôi đo huyết áp và các chỉ số sinh hiệu nhé.
+Bác sĩ: Kết quả hiện tại là huyết áp 118 trên 80, mạch 84 lần một phút, nhiệt độ 36.7 độ C, độ bão hòa oxy 96 phần trăm.
+Bác sĩ: Tiếp theo, tôi sẽ nghe tim phổi và kiểm tra tuần hoàn cho bác.
+Bác sĩ: Tôi khám thấy tim nhịp đều, mỏm tim không lệch, hai chân có ấn lõm nhẹ vùng cẳng chân.
+Bác sĩ: Với những triệu chứng bác vừa mô tả, chúng ta cần kiểm tra tim mạch kỹ hơn. Tôi sẽ chỉ định điện tâm đồ, siêu âm tim và xét nghiệm men tim.
+Bệnh nhân: Vâng. Những xét nghiệm này có cần nhịn ăn không bác sĩ?
+Bác sĩ: Nhân viên y tế sẽ hướng dẫn cụ thể trước khi lấy mẫu. Trong lúc chờ kết quả, bác nên nghỉ ngơi và tránh gắng sức. Nếu các triệu chứng nặng lên hoặc xuất hiện biểu hiện bất thường, bác cần đến bệnh viện ngay.
+Bệnh nhân: Dạ, tôi hiểu rồi.
+Bác sĩ: Bác mang theo kết quả và tái khám sau một tuần để tôi xem lại kết quả xét nghiệm nhé.
+Bệnh nhân: Vâng, cảm ơn bác sĩ. Tôi sẽ quay lại đúng hẹn.

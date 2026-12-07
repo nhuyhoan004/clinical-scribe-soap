@@ -1,0 +1,36 @@
+{
+  "version": "icd10-vi-aliases-v1",
+  "entries": [
+    {
+      "code": "I10",
+      "canonical": "tăng huyết áp",
+      "aliases": ["cao huyết áp", "tăng áp huyết"]
+    },
+    {
+      "code": "E11",
+      "canonical": "đái tháo đường típ 2",
+      "aliases": [
+        "đái tháo đường loại 2",
+        "đái tháo đường type 2",
+        "tiểu đường típ 2",
+        "tiểu đường loại 2",
+        "tiểu đường type 2"
+      ]
+    },
+    {
+      "code": "J45",
+      "canonical": "hen phế quản",
+      "aliases": ["hen suyễn"]
+    },
+    {
+      "code": "N39.0",
+      "canonical": "nhiễm trùng đường tiết niệu",
+      "aliases": ["nhiễm khuẩn đường tiết niệu", "nhiễm trùng tiểu"]
+    },
+    {
+      "code": "E78.5",
+      "canonical": "rối loạn lipid máu",
+      "aliases": ["rối loạn mỡ máu", "mỡ máu cao"]
+    }
+  ]
+}

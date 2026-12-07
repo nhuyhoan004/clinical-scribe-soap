@@ -1,0 +1,43 @@
+#cloud-config
+# Chạy MỘT LẦN lúc instance khởi động lần đầu.
+#
+# Cố ý chỉ chuẩn bị máy, KHÔNG deploy ứng dụng: deploy cần .env.prod chứa
+# JWT_SECRET_KEY và khoá API thật, mà user_data thì đọc được từ metadata service
+# của instance và nằm luôn trong tệp state của Terraform. Bí mật không đi qua đây.
+#
+# Xem tiến trình:  ssh ubuntu@<IP> 'cloud-init status --wait'
+# Xem log:         ssh ubuntu@<IP> 'sudo tail -50 /var/log/cloud-init-output.log'
+
+package_update: true
+
+# Swap 2 GB.
+#
+# Không phải để chạy — stack chỉ cần ~950 MB trên máy 2 GB. Nó dành cho lúc BUILD:
+# `next build` ngốn bộ nhớ theo đợt và bị OOM killer giết trên máy 2 GB. Triệu
+# chứng rất khó đoán: `docker compose build` chết giữa chừng, thường không có
+# thông báo nào ngoài "Killed", và chạy lại thì có lần được có lần không.
+swap:
+  filename: /swapfile
+  size: 2G
+  maxsize: 2G
+
+runcmd:
+  # Kịch bản cài chính thức của Docker. Dùng nó thay vì `apt install docker.io`
+  # vì bản trong kho Ubuntu thường cũ và thiếu plugin `docker compose` v2 — mà
+  # toàn bộ tài liệu deploy của dự án viết theo cú pháp v2 (`docker compose`,
+  # không phải `docker-compose`).
+  - curl -fsSL https://get.docker.com -o /tmp/get-docker.sh
+  - sh /tmp/get-docker.sh
+  - rm -f /tmp/get-docker.sh
+
+  # Cho `ubuntu` chạy docker mà không cần sudo. Phải đăng nhập LẠI thì nhóm mới
+  # có hiệu lực — phiên SSH đang mở vẫn báo "permission denied".
+  - usermod -aG docker ubuntu
+
+  # Bật lại lúc máy khởi động lại.
+  - systemctl enable --now docker
+
+  # Dấu hiệu để biết cloud-init đã xong, thay vì đoán.
+  - touch /var/lib/cloud/clinical-scribe-ready
+
+final_message: "clinical-scribe-soap: may chu san sang sau $UPTIME giay. Kiem tra: docker run --rm hello-world"

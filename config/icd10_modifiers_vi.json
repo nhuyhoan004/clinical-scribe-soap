@@ -1,0 +1,16 @@
+{
+  "version": "icd10-modifiers-vi-v1",
+  "entries": [
+    {"category": "type", "patterns": ["(?:típ|type|loại)\\s*[12]"]},
+    {"category": "acuity", "patterns": ["cấp tính", "mạn tính", "đợt cấp", "cấp", "mạn"]},
+    {"category": "severity", "patterns": ["nhẹ", "trung bình", "vừa", "nặng"]},
+    {"category": "absence_of_complication", "patterns": ["không kèm biến chứng", "không có biến chứng", "chưa có biến chứng", "không biến chứng"]},
+    {"category": "complication", "patterns": ["có biến chứng", "tăng đường huyết", "nhiễm toan ceton", "hôn mê", "suy thận", "áp xe", "có mủ", "không có mủ"]},
+    {"category": "laterality", "patterns": ["bên trái", "bên phải", "hai bên"]},
+    {"category": "anatomical_site", "patterns": ["đầu gối", "khớp gối"]},
+    {"category": "organism", "patterns": ["(?:do|nhiễm)\\s+(?:vi khuẩn|virus|vi rút|nấm)\\s+[A-Za-zÀ-ỹ0-9._-]+"]},
+    {"category": "cause", "patterns": ["do\\s+[A-Za-zÀ-ỹ0-9._-]+(?:\\s+[A-Za-zÀ-ỹ0-9._-]+){0,3}"]},
+    {"category": "pregnancy", "patterns": ["trong thai kỳ", "thai kỳ", "mang thai", "sau sinh"]},
+    {"category": "neonatal", "patterns": ["trẻ sơ sinh", "sơ sinh"]}
+  ]
+}

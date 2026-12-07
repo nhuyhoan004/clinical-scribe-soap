@@ -1,0 +1,121 @@
+{
+  "common": [
+    "SpO2",
+    "HbA1c",
+    "CRP",
+    "ECG",
+    "X-quang",
+    "siêu âm",
+    "công thức máu",
+    "huyết áp",
+    "nhịp tim",
+    "nhịp thở",
+    "nhiệt độ",
+    "dị ứng thuốc",
+    "tiền sử bệnh",
+    "bệnh sử",
+    "chẩn đoán phân biệt",
+    "tái khám",
+    "paracetamol",
+    "ibuprofen",
+    "amoxicillin",
+    "azithromycin",
+    "cefuroxime",
+    "metformin",
+    "insulin",
+    "omeprazole",
+    "pantoprazole",
+    "salbutamol",
+    "budesonide",
+    "loratadine",
+    "cetirizine",
+    "prednisolone",
+    "natri clorid",
+    "creatinin",
+    "ure",
+    "glucose",
+    "cholesterol",
+    "triglyceride",
+    "men gan",
+    "chức năng thận",
+    "kháng sinh đồ",
+    "cấy máu"
+  ],
+  "categories": {
+    "tim_mach": {
+      "triggers": ["tim mạch", "tim", "huyết áp", "cardio"],
+      "terms": [
+        "tăng huyết áp", "hạ huyết áp", "đau thắt ngực", "rung nhĩ",
+        "suy tim", "nhồi máu cơ tim", "mạch vành", "troponin", "D-dimer",
+        "amlodipine", "losartan", "bisoprolol", "atorvastatin", "clopidogrel"
+      ]
+    },
+    "ho_hap": {
+      "triggers": ["hô hấp", "phổi", "hen", "ho", "respiratory"],
+      "terms": [
+        "khó thở", "khò khè", "hen phế quản", "viêm phổi", "viêm phế quản",
+        "bệnh phổi tắc nghẽn mạn tính", "COPD", "lao phổi", "khí dung",
+        "formoterol", "fluticasone", "acetylcysteine"
+      ]
+    },
+    "tieu_hoa": {
+      "triggers": ["tiêu hóa", "dạ dày", "đại tràng", "gan mật", "bụng"],
+      "terms": [
+        "đau thượng vị", "trào ngược dạ dày thực quản", "viêm dạ dày",
+        "Helicobacter pylori", "H. pylori", "tiêu chảy", "táo bón", "xuất huyết tiêu hóa",
+        "viêm gan", "xơ gan", "men gan", "esomeprazole"
+      ]
+    },
+    "noi_tiet": {
+      "triggers": ["nội tiết", "đái tháo đường", "tiểu đường", "tuyến giáp"],
+      "terms": [
+        "đái tháo đường", "hạ đường huyết", "tăng đường huyết", "đường huyết đói",
+        "nghiệm pháp dung nạp glucose", "cường giáp", "suy giáp", "TSH", "FT4",
+        "levothyroxine", "gliclazide", "empagliflozin"
+      ]
+    },
+    "than_kinh": {
+      "triggers": ["thần kinh", "đau đầu", "đột quỵ", "neurology"],
+      "terms": [
+        "đau nửa đầu", "chóng mặt", "rối loạn tiền đình", "động kinh", "đột quỵ",
+        "thiếu máu não thoáng qua", "liệt nửa người", "paresthesia", "gabapentin",
+        "pregabalin", "levetiracetam"
+      ]
+    },
+    "co_xuong_khop": {
+      "triggers": ["cơ xương khớp", "xương khớp", "cột sống", "khớp"],
+      "terms": [
+        "thoái hóa khớp", "viêm khớp dạng thấp", "gout", "acid uric", "đau thần kinh tọa",
+        "thoát vị đĩa đệm", "loãng xương", "diclofenac", "celecoxib", "allopurinol"
+      ]
+    },
+    "tai_mui_hong": {
+      "triggers": ["tai mũi họng", "xoang", "họng", "amidan"],
+      "terms": [
+        "viêm mũi dị ứng", "viêm xoang", "viêm amidan", "viêm tai giữa", "ù tai",
+        "nội soi tai mũi họng", "mometasone", "xylometazoline"
+      ]
+    },
+    "da_lieu": {
+      "triggers": ["da liễu", "bệnh da", "dermatology"],
+      "terms": [
+        "viêm da cơ địa", "viêm da tiếp xúc", "mày đay", "vảy nến", "nấm da",
+        "herpes zoster", "hydrocortisone", "clotrimazole", "acyclovir"
+      ]
+    },
+    "san_phu_khoa": {
+      "triggers": ["sản", "phụ khoa", "thai", "obstetric", "gynecology"],
+      "terms": [
+        "tuổi thai", "ngày đầu kỳ kinh cuối", "dự sinh", "tiền sản giật", "đái tháo đường thai kỳ",
+        "tim thai", "cơn gò tử cung", "nước ối", "rong kinh", "lạc nội mạc tử cung"
+      ]
+    },
+    "nhi_khoa": {
+      "triggers": ["nhi khoa", "trẻ em", "trẻ", "pediatric"],
+      "terms": [
+        "cân nặng theo tuổi", "chiều cao theo tuổi", "biểu đồ tăng trưởng", "tiêm chủng",
+        "sốt co giật", "tay chân miệng", "viêm tiểu phế quản", "ORS", "kẽm sulfate"
+      ]
+    }
+  }
+}

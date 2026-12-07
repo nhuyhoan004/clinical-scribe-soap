@@ -1,0 +1,112 @@
+﻿[
+    {
+        "test_case":  "01_confirmed_diagnosis",
+        "workflow":  "pending_review",
+        "extraction":  "success",
+        "facts":  11,
+        "missing_fields":  "",
+        "soap_generated":  true,
+        "icd_status":  "matched",
+        "icd_suggestions":  5,
+        "errors":  ""
+    },
+    {
+        "test_case":  "02_working_diagnosis",
+        "workflow":  "pending_review",
+        "extraction":  "success",
+        "facts":  11,
+        "missing_fields":  "allergy",
+        "soap_generated":  true,
+        "icd_status":  "matched",
+        "icd_suggestions":  10,
+        "errors":  ""
+    },
+    {
+        "test_case":  "03_differential_only",
+        "workflow":  "needs_clarification",
+        "extraction":  "degraded",
+        "facts":  11,
+        "missing_fields":  "assessment",
+        "soap_generated":  false,
+        "icd_status":  "not_run",
+        "icd_suggestions":  0,
+        "errors":  ""
+    },
+    {
+        "test_case":  "04_undifferentiated_assessment",
+        "workflow":  "needs_clarification",
+        "extraction":  "success",
+        "facts":  12,
+        "missing_fields":  "assessment",
+        "soap_generated":  false,
+        "icd_status":  "not_run",
+        "icd_suggestions":  0,
+        "errors":  ""
+    },
+    {
+        "test_case":  "05_negated_diagnosis_p0",
+        "workflow":  "needs_clarification",
+        "extraction":  "success",
+        "facts":  13,
+        "missing_fields":  "assessment",
+        "soap_generated":  false,
+        "icd_status":  "not_run",
+        "icd_suggestions":  0,
+        "errors":  ""
+    },
+    {
+        "test_case":  "06_resolved_past_diagnosis",
+        "workflow":  "needs_clarification",
+        "extraction":  "degraded",
+        "facts":  8,
+        "missing_fields":  "assessment",
+        "soap_generated":  false,
+        "icd_status":  "not_run",
+        "icd_suggestions":  0,
+        "errors":  ""
+    },
+    {
+        "test_case":  "07_multiple_assessments",
+        "workflow":  "needs_clarification",
+        "extraction":  "degraded",
+        "facts":  5,
+        "missing_fields":  "assessment, plan, allergy, medication",
+        "soap_generated":  false,
+        "icd_status":  "not_run",
+        "icd_suggestions":  0,
+        "errors":  ""
+    },
+    {
+        "test_case":  "08_missing_doctor_assessment",
+        "workflow":  "needs_clarification",
+        "extraction":  "success",
+        "facts":  11,
+        "missing_fields":  "assessment",
+        "soap_generated":  false,
+        "icd_status":  "not_run",
+        "icd_suggestions":  0,
+        "errors":  ""
+    },
+    {
+        "test_case":  "09_missing_plan",
+        "workflow":  "needs_clarification",
+        "extraction":  "success",
+        "facts":  7,
+        "missing_fields":  "plan",
+        "soap_generated":  false,
+        "icd_status":  "not_run",
+        "icd_suggestions":  0,
+        "errors":  ""
+    },
+    {
+        "test_case":  "10_insufficient_clinical_content",
+        "workflow":  "needs_clarification",
+        "extraction":  "success",
+        "facts":  0,
+        "missing_fields":  "chief_complaint, assessment, plan, allergy, medication",
+        "soap_generated":  false,
+        "icd_status":  "not_run",
+        "icd_suggestions":  0,
+        "errors":  ""
+    }
+]

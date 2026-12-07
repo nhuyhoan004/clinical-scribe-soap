@@ -1,0 +1,63 @@
+# Render Blueprint cho backend (BL-005).
+#
+# Vì sao để cấu hình trong repo thay vì chỉ bấm trong dashboard: cấu hình deploy
+# là thứ làm hỏng production nhiều nhất, mà bấm trong dashboard thì không ai
+# review được và không có lịch sử thay đổi. File này đi qua PR như mọi code khác.
+#
+# Database KHÔNG khai báo ở đây: Postgres free của Render bị xoá sau 30 ngày
+# — DB thật nằm trên Supabase, truyền vào bằng
+# DATABASE_URL.
+services:
+  - type: web
+    name: clinical-scribe-soap-api
+    runtime: docker
+    # ĐO ĐƯỢC TRƯỚC KHI ĐỔI GÓI: backend này KHÔNG chạy được trên 512 MB.
+    #
+    # Bộ tra ICD nạp model sentence-transformers + ma trận embedding của 15.843 mã
+    # vào bộ nhớ và giữ nguyên trong tiến trình (cố ý — xem src/icd/warmup.py, nếu
+    # nạp lại mỗi lần tra thì mỗi truy vấn mất 7,6 giây). Giá phải trả là RSS.
+    #
+    # Vì vậy `plan` là thứ phải chọn theo số đo, không phải theo "gói nào rẻ nhất".
+    # Xem docs/deployment/deploy-options.md để biết số đo hiện tại và các nền tảng khác.
+    plan: standard
+    # Singapore là region gần Việt Nam nhất trên gói free.
+    region: singapore
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    # Render tự inject PORT; Dockerfile đọc ${PORT} nên không cần khai báo.
+    healthCheckPath: /health
+    # TẮT auto-deploy: trigger duy nhất là job `deploy` trong CI, chạy sau khi
+    # test xanh và migration đã áp dụng. Bật lên là mất luôn hàng rào đó.
+    autoDeploy: false
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: ACCESS_TOKEN_TTL_MINUTES
+        value: "15"
+      - key: REFRESH_TOKEN_TTL_DAYS
+        value: "7"
+      - key: LOGIN_MAX_FAILED_ATTEMPTS
+        value: "5"
+      - key: LOGIN_LOCKOUT_MINUTES
+        value: "5"
+      - key: FORWARDED_ALLOW_IPS
+        value: "*"
+      # sync: false = Render giữ giá trị trong dashboard, không đọc từ file này.
+      # Đây là cách khai báo "biến này là secret" mà vẫn ghi tên nó vào repo.
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false

@@ -1,0 +1,273 @@
+{
+  "workflow_run_id": "manual-eval-10_insufficient_clinical_content",
+  "input_file": "samples\\live_e2e\\10_insufficient_clinical_content.txt",
+  "state": {
+    "workflow_run_id": "manual-eval-10_insufficient_clinical_content",
+    "transcript": "BN: Tôi đến để hỏi thông tin hành chính và không trình bày triệu chứng nào.\nBS: Cuộc trao đổi hôm nay chưa ghi nhận đánh giá lâm sàng hoặc kế hoạch điều trị.\n",
+    "safety_identifier": null,
+    "guardrail_decision": null,
+    "normalized_text": "Bệnh nhân: Tôi đến để hỏi thông tin hành chính và không trình bày triệu chứng nào.\nBác sĩ: Cuộc trao đổi hôm nay chưa ghi nhận đánh giá lâm sàng hoặc kế hoạch điều trị.",
+    "normalization": {
+      "original_text": "BN: Tôi đến để hỏi thông tin hành chính và không trình bày triệu chứng nào.\nBS: Cuộc trao đổi hôm nay chưa ghi nhận đánh giá lâm sàng hoặc kế hoạch điều trị.\n",
+      "normalized_text": "Bệnh nhân: Tôi đến để hỏi thông tin hành chính và không trình bày triệu chứng nào.\nBác sĩ: Cuộc trao đổi hôm nay chưa ghi nhận đánh giá lâm sàng hoặc kế hoạch điều trị.",
+      "turns": [
+        {
+          "speaker": "patient",
+          "text": "Tôi đến để hỏi thông tin hành chính và không trình bày triệu chứng nào.",
+          "normalized_start": 11,
+          "normalized_end": 82,
+          "original_start": 4,
+          "original_end": 75
+        },
+        {
+          "speaker": "doctor",
+          "text": "Cuộc trao đổi hôm nay chưa ghi nhận đánh giá lâm sàng hoặc kế hoạch điều trị.",
+          "normalized_start": 91,
+          "normalized_end": 168,
+          "original_start": 80,
+          "original_end": 157
+        }
+      ],
+      "offset_map": [
+        {
+          "normalized_start": 0,
+          "normalized_end": 11,
+          "original_start": 0,
+          "original_end": 4,
+          "exact": false
+        },
+        {
+          "normalized_start": 11,
+          "normalized_end": 83,
+          "original_start": 4,
+          "original_end": 76,
+          "exact": true
+        },
+        {
+          "normalized_start": 83,
+          "normalized_end": 91,
+          "original_start": 76,
+          "original_end": 80,
+          "exact": false
+        },
+        {
+          "normalized_start": 91,
+          "normalized_end": 168,
+          "original_start": 80,
+          "original_end": 157,
+          "exact": true
+        }
+      ],
+      "speaker_labels_inferred": false
+    },
+    "language_validation": {
+      "language": "vi",
+      "supported": true,
+      "vietnamese_score": 9,
+      "english_score": 0,
+      "reason": "Đã phát hiện các dấu hiệu ngôn ngữ lâm sàng tiếng Việt."
+    },
+    "clinical_facts": {
+      "facts": [],
+      "status": "success"
+    },
+    "clinical_events": {
+      "events": [],
+      "review_candidates": [],
+      "unresolved_spans": [],
+      "status": "success",
+      "issues": [],
+      "schema_version": "2.1"
+    },
+    "event_extraction_issues": [],
+    "extraction_schema_version": "2.1",
+    "extraction_status": "success",
+    "soap_output": null,
+    "icd_eligibility": null,
+    "icd_suggestions": [],
+    "icd_retrieval_status": "not_run",
+    "icd_retrieval_metadata": null,
+    "review_package": null,
+    "completeness_output": {
+      "missing_fields": [
+        {
+          "field": "chief_complaint",
+          "severity": "blocking",
+          "required_source": "any",
+          "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'chief_complaint'.",
+          "question_hint": "Lý do khám hoặc triệu chứng chính hiện tại là gì?"
+        },
+        {
+          "field": "assessment",
+          "severity": "blocking",
+          "required_source": "doctor",
+          "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'assessment'.",
+          "question_hint": "Chẩn đoán xác định hoặc chẩn đoán làm việc hiện tại của bác sĩ là gì?"
+        },
+        {
+          "field": "plan",
+          "severity": "blocking",
+          "required_source": "doctor",
+          "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'plan'.",
+          "question_hint": "Kế hoạch xử trí, điều trị, xét nghiệm hoặc theo dõi hiện tại là gì?"
+        },
+        {
+          "field": "allergy",
+          "severity": "warning",
+          "required_source": "any",
+          "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'allergy'.",
+          "question_hint": "Vui lòng xác nhận thông tin dị ứng nếu có."
+        },
+        {
+          "field": "medication",
+          "severity": "warning",
+          "required_source": "any",
+          "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'medication'.",
+          "question_hint": "Vui lòng xác nhận thuốc đang sử dụng nếu có."
+        }
+      ],
+      "actionable_review_items": [],
+      "missing_field_diagnostics": [
+        {
+          "field": "chief_complaint",
+          "reason": "not_mentioned",
+          "related_issues": []
+        },
+        {
+          "field": "assessment",
+          "reason": "not_mentioned",
+          "related_issues": []
+        },
+        {
+          "field": "plan",
+          "reason": "not_mentioned",
+          "related_issues": []
+        },
+        {
+          "field": "allergy",
+          "reason": "not_mentioned",
+          "related_issues": []
+        },
+        {
+          "field": "medication",
+          "reason": "not_mentioned",
+          "related_issues": []
+        }
+      ],
+      "has_blocking_missing_fields": true,
+      "has_blocking_review_items": false,
+      "ready_for_generation": false,
+      "schema_version": "2.0"
+    },
+    "missing_fields": [
+      {
+        "field": "chief_complaint",
+        "severity": "blocking",
+        "required_source": "any",
+        "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'chief_complaint'.",
+        "question_hint": "Lý do khám hoặc triệu chứng chính hiện tại là gì?"
+      },
+      {
+        "field": "assessment",
+        "severity": "blocking",
+        "required_source": "doctor",
+        "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'assessment'.",
+        "question_hint": "Chẩn đoán xác định hoặc chẩn đoán làm việc hiện tại của bác sĩ là gì?"
+      },
+      {
+        "field": "plan",
+        "severity": "blocking",
+        "required_source": "doctor",
+        "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'plan'.",
+        "question_hint": "Kế hoạch xử trí, điều trị, xét nghiệm hoặc theo dõi hiện tại là gì?"
+      },
+      {
+        "field": "allergy",
+        "severity": "warning",
+        "required_source": "any",
+        "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'allergy'.",
+        "question_hint": "Vui lòng xác nhận thông tin dị ứng nếu có."
+      },
+      {
+        "field": "medication",
+        "severity": "warning",
+        "required_source": "any",
+        "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'medication'.",
+        "question_hint": "Vui lòng xác nhận thuốc đang sử dụng nếu có."
+      }
+    ],
+    "has_blocking_missing_fields": true,
+    "actionable_review_items": [],
+    "has_blocking_review_items": false,
+    "actionable_review_round": 0,
+    "max_actionable_review_rounds": 2,
+    "actionable_review_history": [],
+    "resolved_actionable_review_keys": [],
+    "ready_for_generation": false,
+    "clarification_questions": [
+      {
+        "field": "chief_complaint",
+        "question": "Lý do khám hoặc triệu chứng chính hiện tại là gì?",
+        "required_source": "any",
+        "missing_reason": "not_mentioned",
+        "related_issues": [],
+        "allowed_actions": [
+          "provide_information"
+        ]
+      },
+      {
+        "field": "assessment",
+        "question": "Chẩn đoán xác định hoặc chẩn đoán làm việc hiện tại của bác sĩ là gì?",
+        "required_source": "doctor",
+        "missing_reason": "not_mentioned",
+        "related_issues": [],
+        "allowed_actions": [
+          "provide_diagnosis",
+          "confirm_undetermined"
+        ]
+      },
+      {
+        "field": "plan",
+        "question": "Kế hoạch xử trí, điều trị, xét nghiệm hoặc theo dõi hiện tại là gì?",
+        "required_source": "doctor",
+        "missing_reason": "not_mentioned",
+        "related_issues": [],
+        "allowed_actions": [
+          "provide_information"
+        ]
+      }
+    ],
+    "missing_field_diagnostics": [
+      {
+        "field": "chief_complaint",
+        "reason": "not_mentioned",
+        "related_issues": []
+      },
+      {
+        "field": "assessment",
+        "reason": "not_mentioned",
+        "related_issues": []
+      },
+      {
+        "field": "plan",
+        "reason": "not_mentioned",
+        "related_issues": []
+      },
+      {
+        "field": "allergy",
+        "reason": "not_mentioned",
+        "related_issues": []
+      },
+      {
+        "field": "medication",
+        "reason": "not_mentioned",
+        "related_issues": []
+      }
+    ],
+    "clarification_round": 0,
+    "max_clarification_rounds": 2,
+    "clarification_history": [],
+    "workflow_status": "needs_clarification",
+    "errors": []
+  }
+}

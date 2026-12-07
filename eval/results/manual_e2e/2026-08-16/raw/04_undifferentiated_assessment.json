@@ -1,0 +1,911 @@
+{
+  "workflow_run_id": "manual-eval-04_undifferentiated_assessment",
+  "input_file": "samples\\live_e2e\\04_undifferentiated_assessment.txt",
+  "state": {
+    "workflow_run_id": "manual-eval-04_undifferentiated_assessment",
+    "transcript": "BN: Tôi chóng mặt và mệt từng lúc trong một tuần.\nBN: Tôi không có dị ứng đã biết và hiện không dùng thuốc.\nBS: Huyết áp 118/76 mmHg, mạch 78 lần/phút, khám thần kinh chưa phát hiện bất thường.\nBS: Đánh giá hiện tại là triệu chứng chóng mặt chưa rõ nguyên nhân, chưa có chẩn đoán bệnh cụ thể.\nBS: Kế hoạch là theo dõi nhật ký triệu chứng, uống đủ nước và tái khám sau một tuần.\n",
+    "safety_identifier": null,
+    "guardrail_decision": null,
+    "normalized_text": "Bệnh nhân: Tôi chóng mặt và mệt từng lúc trong một tuần.\nBệnh nhân: Tôi không có dị ứng đã biết và hiện không dùng thuốc.\nBác sĩ: Huyết áp 118/76 mmHg, mạch 78 bpm, khám thần kinh chưa phát hiện bất thường.\nBác sĩ: Đánh giá hiện tại là triệu chứng chóng mặt chưa rõ nguyên nhân, chưa có chẩn đoán bệnh cụ thể.\nBác sĩ: Kế hoạch là theo dõi nhật ký triệu chứng, uống đủ nước và tái khám sau một tuần.",
+    "normalization": {
+      "original_text": "BN: Tôi chóng mặt và mệt từng lúc trong một tuần.\nBN: Tôi không có dị ứng đã biết và hiện không dùng thuốc.\nBS: Huyết áp 118/76 mmHg, mạch 78 lần/phút, khám thần kinh chưa phát hiện bất thường.\nBS: Đánh giá hiện tại là triệu chứng chóng mặt chưa rõ nguyên nhân, chưa có chẩn đoán bệnh cụ thể.\nBS: Kế hoạch là theo dõi nhật ký triệu chứng, uống đủ nước và tái khám sau một tuần.\n",
+      "normalized_text": "Bệnh nhân: Tôi chóng mặt và mệt từng lúc trong một tuần.\nBệnh nhân: Tôi không có dị ứng đã biết và hiện không dùng thuốc.\nBác sĩ: Huyết áp 118/76 mmHg, mạch 78 bpm, khám thần kinh chưa phát hiện bất thường.\nBác sĩ: Đánh giá hiện tại là triệu chứng chóng mặt chưa rõ nguyên nhân, chưa có chẩn đoán bệnh cụ thể.\nBác sĩ: Kế hoạch là theo dõi nhật ký triệu chứng, uống đủ nước và tái khám sau một tuần.",
+      "turns": [
+        {
+          "speaker": "patient",
+          "text": "Tôi chóng mặt và mệt từng lúc trong một tuần.",
+          "normalized_start": 11,
+          "normalized_end": 56,
+          "original_start": 4,
+          "original_end": 49
+        },
+        {
+          "speaker": "patient",
+          "text": "Tôi không có dị ứng đã biết và hiện không dùng thuốc.",
+          "normalized_start": 68,
+          "normalized_end": 121,
+          "original_start": 54,
+          "original_end": 107
+        },
+        {
+          "speaker": "doctor",
+          "text": "Huyết áp 118/76 mmHg, mạch 78 bpm, khám thần kinh chưa phát hiện bất thường.",
+          "normalized_start": 130,
+          "normalized_end": 206,
+          "original_start": 112,
+          "original_end": 193
+        },
+        {
+          "speaker": "doctor",
+          "text": "Đánh giá hiện tại là triệu chứng chóng mặt chưa rõ nguyên nhân, chưa có chẩn đoán bệnh cụ thể.",
+          "normalized_start": 215,
+          "normalized_end": 309,
+          "original_start": 198,
+          "original_end": 292
+        },
+        {
+          "speaker": "doctor",
+          "text": "Kế hoạch là theo dõi nhật ký triệu chứng, uống đủ nước và tái khám sau một tuần.",
+          "normalized_start": 318,
+          "normalized_end": 398,
+          "original_start": 297,
+          "original_end": 377
+        }
+      ],
+      "offset_map": [
+        {
+          "normalized_start": 0,
+          "normalized_end": 11,
+          "original_start": 0,
+          "original_end": 4,
+          "exact": false
+        },
+        {
+          "normalized_start": 11,
+          "normalized_end": 57,
+          "original_start": 4,
+          "original_end": 50,
+          "exact": true
+        },
+        {
+          "normalized_start": 57,
+          "normalized_end": 68,
+          "original_start": 50,
+          "original_end": 54,
+          "exact": false
+        },
+        {
+          "normalized_start": 68,
+          "normalized_end": 122,
+          "original_start": 54,
+          "original_end": 108,
+          "exact": true
+        },
+        {
+          "normalized_start": 122,
+          "normalized_end": 130,
+          "original_start": 108,
+          "original_end": 112,
+          "exact": false
+        },
+        {
+          "normalized_start": 130,
+          "normalized_end": 157,
+          "original_start": 112,
+          "original_end": 139,
+          "exact": true
+        },
+        {
+          "normalized_start": 157,
+          "normalized_end": 163,
+          "original_start": 139,
+          "original_end": 150,
+          "exact": false
+        },
+        {
+          "normalized_start": 163,
+          "normalized_end": 207,
+          "original_start": 150,
+          "original_end": 194,
+          "exact": true
+        },
+        {
+          "normalized_start": 207,
+          "normalized_end": 215,
+          "original_start": 194,
+          "original_end": 198,
+          "exact": false
+        },
+        {
+          "normalized_start": 215,
+          "normalized_end": 310,
+          "original_start": 198,
+          "original_end": 293,
+          "exact": true
+        },
+        {
+          "normalized_start": 310,
+          "normalized_end": 318,
+          "original_start": 293,
+          "original_end": 297,
+          "exact": false
+        },
+        {
+          "normalized_start": 318,
+          "normalized_end": 398,
+          "original_start": 297,
+          "original_end": 377,
+          "exact": true
+        }
+      ],
+      "speaker_labels_inferred": false
+    },
+    "language_validation": {
+      "language": "vi",
+      "supported": true,
+      "vietnamese_score": 27,
+      "english_score": 0,
+      "reason": "Đã phát hiện các dấu hiệu ngôn ngữ lâm sàng tiếng Việt."
+    },
+    "clinical_facts": {
+      "facts": [
+        {
+          "fact_id": "evt_093dc307ff18f719",
+          "category": "symptom",
+          "concept": "chóng mặt",
+          "text": "chóng mặt một tuần",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 0,
+              "quote": "chóng mặt",
+              "source_span": {
+                "start": 8,
+                "end": 17
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_0bfc1139015f788a",
+          "category": "symptom",
+          "concept": "mệt",
+          "text": "mệt từng lúc",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 0,
+              "quote": "mệt",
+              "source_span": {
+                "start": 21,
+                "end": 24
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_0bd97b2c9b14da5a",
+          "category": "allergy",
+          "concept": "không có dị ứng đã biết",
+          "text": "không có dị ứng đã biết",
+          "assertion": "negated",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 1,
+              "quote": "không có dị ứng đã biết",
+              "source_span": {
+                "start": 58,
+                "end": 81
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_bb5d964ca938f222",
+          "category": "medication",
+          "concept": "hiện không dùng thuốc",
+          "text": "hiện không dùng thuốc",
+          "assertion": "negated",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 1,
+              "quote": "hiện không dùng thuốc",
+              "source_span": {
+                "start": 85,
+                "end": 106
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_a3266758b4941167",
+          "category": "physical_exam",
+          "concept": "Huyết áp 118/76 mmHg",
+          "text": "Huyết áp 118/76 mmHg",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 2,
+              "quote": "Huyết áp 118/76 mmHg",
+              "source_span": {
+                "start": 112,
+                "end": 132
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_211668f05403d292",
+          "category": "physical_exam",
+          "concept": "mạch 78 lần/phút",
+          "text": "mạch 78 lần/phút",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 2,
+              "quote": "mạch 78 lần/phút",
+              "source_span": {
+                "start": 134,
+                "end": 150
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_94f22e05d1bf261d",
+          "category": "physical_exam",
+          "concept": "khám thần kinh chưa phát hiện bất thường",
+          "text": "khám thần kinh chưa phát hiện bất thường",
+          "assertion": "negated",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 2,
+              "quote": "khám thần kinh chưa phát hiện bất thường",
+              "source_span": {
+                "start": 152,
+                "end": 192
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_b87526b5e0fe4984",
+          "category": "assessment",
+          "concept": "triệu chứng chóng mặt chưa rõ nguyên nhân",
+          "text": "triệu chứng chóng mặt chưa rõ nguyên nhân",
+          "assertion": "uncertain",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 3,
+              "quote": "triệu chứng chóng mặt chưa rõ nguyên nhân",
+              "source_span": {
+                "start": 219,
+                "end": 260
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": "undifferentiated"
+        },
+        {
+          "fact_id": "evt_e84f06d68d5c8070",
+          "category": "assessment",
+          "concept": "chưa có chẩn đoán bệnh cụ thể",
+          "text": "chưa có chẩn đoán bệnh cụ thể",
+          "assertion": "negated",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 3,
+              "quote": "chưa có chẩn đoán bệnh cụ thể",
+              "source_span": {
+                "start": 262,
+                "end": 291
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_cb4c6af17540c3c4",
+          "category": "plan",
+          "concept": "theo dõi nhật ký triệu chứng",
+          "text": "theo dõi nhật ký triệu chứng",
+          "assertion": "present",
+          "temporality": "planned",
+          "evidence": [
+            {
+              "turn_index": 4,
+              "quote": "theo dõi nhật ký triệu chứng",
+              "source_span": {
+                "start": 309,
+                "end": 337
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_e24305fc42c51947",
+          "category": "plan",
+          "concept": "uống đủ nước",
+          "text": "uống đủ nước",
+          "assertion": "present",
+          "temporality": "planned",
+          "evidence": [
+            {
+              "turn_index": 4,
+              "quote": "uống đủ nước",
+              "source_span": {
+                "start": 339,
+                "end": 351
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_0fb22b029608d10a",
+          "category": "plan",
+          "concept": "tái khám sau một tuần",
+          "text": "tái khám sau một tuần",
+          "assertion": "present",
+          "temporality": "planned",
+          "evidence": [
+            {
+              "turn_index": 4,
+              "quote": "tái khám sau một tuần",
+              "source_span": {
+                "start": 355,
+                "end": 376
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        }
+      ],
+      "status": "success"
+    },
+    "clinical_events": {
+      "events": [
+        {
+          "event_id": "evt_093dc307ff18f719",
+          "event_type": "symptom",
+          "documentation_context": "patient_report",
+          "concept": "chóng mặt",
+          "display_text": "chóng mặt một tuần",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [
+            {
+              "qualifier_id": "qlf_6a926c0bc9b6feb1",
+              "type": "duration",
+              "raw_value": "một tuần",
+              "normalized": {
+                "value": 1,
+                "unit": "week"
+              },
+              "source_span": {
+                "start": 40,
+                "end": 48
+              },
+              "source_type": "transcript_span",
+              "normalization_status": "success"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_946ba0fe3f13660d",
+              "turn_index": 0,
+              "mention_quote": "chóng mặt",
+              "context_quote": "chóng mặt và mệt từng lúc trong một tuần",
+              "mention_span": {
+                "start": 8,
+                "end": 17
+              },
+              "context_span": {
+                "start": 8,
+                "end": 48
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_0bfc1139015f788a",
+          "event_type": "symptom",
+          "documentation_context": "patient_report",
+          "concept": "mệt",
+          "display_text": "mệt từng lúc",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [
+            {
+              "qualifier_id": "qlf_ad0f32f95f02d874",
+              "type": "course",
+              "raw_value": "từng lúc",
+              "normalized": {
+                "value": "từng lúc",
+                "unit": null
+              },
+              "source_span": {
+                "start": 25,
+                "end": 33
+              },
+              "source_type": "transcript_span",
+              "normalization_status": "success"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_946ba0fe3f13660d",
+              "turn_index": 0,
+              "mention_quote": "mệt",
+              "context_quote": "mệt từng lúc",
+              "mention_span": {
+                "start": 21,
+                "end": 24
+              },
+              "context_span": {
+                "start": 21,
+                "end": 33
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_0bd97b2c9b14da5a",
+          "event_type": "allergy",
+          "documentation_context": "patient_report",
+          "concept": "không có dị ứng đã biết",
+          "display_text": "không có dị ứng đã biết",
+          "polarity": "negated",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_946ba0fe3f13660d",
+              "turn_index": 1,
+              "mention_quote": "không có dị ứng đã biết",
+              "context_quote": "không có dị ứng đã biết",
+              "mention_span": {
+                "start": 58,
+                "end": 81
+              },
+              "context_span": {
+                "start": 58,
+                "end": 81
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_bb5d964ca938f222",
+          "event_type": "medication",
+          "documentation_context": "patient_report",
+          "concept": "hiện không dùng thuốc",
+          "display_text": "hiện không dùng thuốc",
+          "polarity": "negated",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_946ba0fe3f13660d",
+              "turn_index": 1,
+              "mention_quote": "hiện không dùng thuốc",
+              "context_quote": "hiện không dùng thuốc",
+              "mention_span": {
+                "start": 85,
+                "end": 106
+              },
+              "context_span": {
+                "start": 85,
+                "end": 106
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_a3266758b4941167",
+          "event_type": "observation",
+          "documentation_context": "clinician_observation",
+          "concept": "Huyết áp 118/76 mmHg",
+          "display_text": "Huyết áp 118/76 mmHg",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_946ba0fe3f13660d",
+              "turn_index": 2,
+              "mention_quote": "Huyết áp 118/76 mmHg",
+              "context_quote": "Huyết áp 118/76 mmHg",
+              "mention_span": {
+                "start": 112,
+                "end": 132
+              },
+              "context_span": {
+                "start": 112,
+                "end": 132
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_211668f05403d292",
+          "event_type": "observation",
+          "documentation_context": "clinician_observation",
+          "concept": "mạch 78 lần/phút",
+          "display_text": "mạch 78 lần/phút",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_946ba0fe3f13660d",
+              "turn_index": 2,
+              "mention_quote": "mạch 78 lần/phút",
+              "context_quote": "mạch 78 lần/phút",
+              "mention_span": {
+                "start": 134,
+                "end": 150
+              },
+              "context_span": {
+                "start": 134,
+                "end": 150
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_94f22e05d1bf261d",
+          "event_type": "observation",
+          "documentation_context": "clinician_observation",
+          "concept": "khám thần kinh chưa phát hiện bất thường",
+          "display_text": "khám thần kinh chưa phát hiện bất thường",
+          "polarity": "negated",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_946ba0fe3f13660d",
+              "turn_index": 2,
+              "mention_quote": "khám thần kinh chưa phát hiện bất thường",
+              "context_quote": "khám thần kinh chưa phát hiện bất thường",
+              "mention_span": {
+                "start": 152,
+                "end": 192
+              },
+              "context_span": {
+                "start": 152,
+                "end": 192
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_b87526b5e0fe4984",
+          "event_type": "condition",
+          "documentation_context": "clinician_assessment",
+          "concept": "triệu chứng chóng mặt chưa rõ nguyên nhân",
+          "display_text": "triệu chứng chóng mặt chưa rõ nguyên nhân",
+          "polarity": "uncertain",
+          "temporal_status": "active",
+          "verification_status": "undifferentiated",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_946ba0fe3f13660d",
+              "turn_index": 3,
+              "mention_quote": "triệu chứng chóng mặt chưa rõ nguyên nhân",
+              "context_quote": "triệu chứng chóng mặt chưa rõ nguyên nhân",
+              "mention_span": {
+                "start": 219,
+                "end": 260
+              },
+              "context_span": {
+                "start": 219,
+                "end": 260
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_e84f06d68d5c8070",
+          "event_type": "condition",
+          "documentation_context": "clinician_assessment",
+          "concept": "chưa có chẩn đoán bệnh cụ thể",
+          "display_text": "chưa có chẩn đoán bệnh cụ thể",
+          "polarity": "negated",
+          "temporal_status": "active",
+          "verification_status": "refuted",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_946ba0fe3f13660d",
+              "turn_index": 3,
+              "mention_quote": "chưa có chẩn đoán bệnh cụ thể",
+              "context_quote": "chưa có chẩn đoán bệnh cụ thể",
+              "mention_span": {
+                "start": 262,
+                "end": 291
+              },
+              "context_span": {
+                "start": 262,
+                "end": 291
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_cb4c6af17540c3c4",
+          "event_type": "care_action",
+          "documentation_context": "clinician_plan",
+          "concept": "theo dõi nhật ký triệu chứng",
+          "display_text": "theo dõi nhật ký triệu chứng",
+          "polarity": "affirmed",
+          "temporal_status": "planned",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_946ba0fe3f13660d",
+              "turn_index": 4,
+              "mention_quote": "theo dõi nhật ký triệu chứng",
+              "context_quote": "theo dõi nhật ký triệu chứng",
+              "mention_span": {
+                "start": 309,
+                "end": 337
+              },
+              "context_span": {
+                "start": 309,
+                "end": 337
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_e24305fc42c51947",
+          "event_type": "care_action",
+          "documentation_context": "clinician_plan",
+          "concept": "uống đủ nước",
+          "display_text": "uống đủ nước",
+          "polarity": "affirmed",
+          "temporal_status": "planned",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_946ba0fe3f13660d",
+              "turn_index": 4,
+              "mention_quote": "uống đủ nước",
+              "context_quote": "uống đủ nước",
+              "mention_span": {
+                "start": 339,
+                "end": 351
+              },
+              "context_span": {
+                "start": 339,
+                "end": 351
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_0fb22b029608d10a",
+          "event_type": "care_action",
+          "documentation_context": "clinician_plan",
+          "concept": "tái khám sau một tuần",
+          "display_text": "tái khám sau một tuần",
+          "polarity": "affirmed",
+          "temporal_status": "planned",
+          "verification_status": "not_applicable",
+          "qualifiers": [
+            {
+              "qualifier_id": "qlf_49ccefb8cefb63c4",
+              "type": "followup_interval",
+              "raw_value": "một tuần",
+              "normalized": {
+                "value": 1,
+                "unit": "week"
+              },
+              "source_span": {
+                "start": 368,
+                "end": 376
+              },
+              "source_type": "transcript_span",
+              "normalization_status": "success"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_946ba0fe3f13660d",
+              "turn_index": 4,
+              "mention_quote": "tái khám sau một tuần",
+              "context_quote": "tái khám sau một tuần",
+              "mention_span": {
+                "start": 355,
+                "end": 376
+              },
+              "context_span": {
+                "start": 355,
+                "end": 376
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        }
+      ],
+      "review_candidates": [],
+      "unresolved_spans": [],
+      "status": "success",
+      "issues": [],
+      "schema_version": "2.1"
+    },
+    "event_extraction_issues": [],
+    "extraction_schema_version": "2.1",
+    "extraction_status": "success",
+    "soap_output": null,
+    "icd_eligibility": null,
+    "icd_suggestions": [],
+    "icd_retrieval_status": "not_run",
+    "icd_retrieval_metadata": null,
+    "review_package": null,
+    "completeness_output": {
+      "missing_fields": [
+        {
+          "field": "assessment",
+          "severity": "blocking",
+          "required_source": "doctor",
+          "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'assessment'.",
+          "question_hint": "Chẩn đoán xác định hoặc chẩn đoán làm việc hiện tại của bác sĩ là gì?"
+        }
+      ],
+      "actionable_review_items": [],
+      "missing_field_diagnostics": [
+        {
+          "field": "assessment",
+          "reason": "insufficient_semantics",
+          "related_issues": []
+        }
+      ],
+      "has_blocking_missing_fields": true,
+      "has_blocking_review_items": false,
+      "ready_for_generation": false,
+      "schema_version": "2.0"
+    },
+    "missing_fields": [
+      {
+        "field": "assessment",
+        "severity": "blocking",
+        "required_source": "doctor",
+        "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'assessment'.",
+        "question_hint": "Chẩn đoán xác định hoặc chẩn đoán làm việc hiện tại của bác sĩ là gì?"
+      }
+    ],
+    "has_blocking_missing_fields": true,
+    "actionable_review_items": [],
+    "has_blocking_review_items": false,
+    "actionable_review_round": 0,
+    "max_actionable_review_rounds": 2,
+    "actionable_review_history": [],
+    "resolved_actionable_review_keys": [],
+    "ready_for_generation": false,
+    "clarification_questions": [
+      {
+        "field": "assessment",
+        "question": "Chẩn đoán xác định hoặc chẩn đoán làm việc hiện tại của bác sĩ là gì?",
+        "required_source": "doctor",
+        "missing_reason": "insufficient_semantics",
+        "related_issues": [],
+        "allowed_actions": [
+          "provide_diagnosis",
+          "confirm_undetermined"
+        ]
+      }
+    ],
+    "missing_field_diagnostics": [
+      {
+        "field": "assessment",
+        "reason": "insufficient_semantics",
+        "related_issues": []
+      }
+    ],
+    "clarification_round": 0,
+    "max_clarification_rounds": 2,
+    "clarification_history": [],
+    "workflow_status": "needs_clarification",
+    "errors": []
+  }
+}

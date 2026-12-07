@@ -1,0 +1,19 @@
+Bác sĩ: Chào anh. Tôi xin xác nhận anh là Đỗ Minh Quân, 29 tuổi, đúng không ạ?
+Bệnh nhân: Vâng đúng rồi.
+Bác sĩ: Hôm nay anh thấy thế nào?
+Bệnh nhân: Tôi đau âm ỉ vùng bụng trên khoảng một tuần, ăn vào thì đau tăng.
+Bệnh nhân: Chắc tôi bị viêm dạ dày rồi bác sĩ ạ, lần trước cũng đau y như thế này.
+Bác sĩ: Anh có ợ chua hay nóng rát sau xương ức không?
+Bệnh nhân: Có ợ chua, hay bị về đêm.
+Bác sĩ: Anh có đi ngoài phân đen không?
+Bệnh nhân: Không, phân bình thường.
+Bệnh nhân: Bác sĩ cho tôi nội soi dạ dày luôn đi ạ, tôi muốn kiểm tra cho chắc.
+Bác sĩ: Anh có tiền sử bệnh gì không?
+Bệnh nhân: Tôi không có bệnh nền gì.
+Bác sĩ: Anh có dị ứng thuốc nào không?
+Bệnh nhân: Tôi không dị ứng gì.
+Bác sĩ: Tôi đo sinh hiệu nhé. Huyết áp 120/78 mmHg, mạch 80 lần một phút, nhiệt độ 36,8 độ C.
+Bác sĩ: Tôi khám bụng thấy ấn đau nhẹ vùng thượng vị, không phản ứng thành bụng.
+Bác sĩ: Chẩn đoán là viêm dạ dày do trào ngược, mức độ nhẹ.
+Bác sĩ: Kế hoạch là dùng thuốc ức chế bơm proton omeprazol 20 mg uống trước ăn sáng trong bốn tuần.
+Bác sĩ: Hẹn anh tái khám sau bốn tuần.

@@ -1,0 +1,16 @@
+Bác sĩ: Chào bác. Tôi xin xác nhận bác là Phạm Văn Tùng, 66 tuổi, đúng không ạ?
+Bệnh nhân: Đúng rồi bác sĩ.
+Bác sĩ: Hôm nay bác thấy trong người thế nào?
+Bệnh nhân: Tôi đau khớp gối phải khoảng ba tuần nay, đi lại thì đau tăng.
+Bác sĩ: Buổi sáng bác có bị cứng khớp không?
+Bệnh nhân: Có, cứng khoảng mười lăm phút rồi đỡ.
+Bác sĩ: Khớp có sưng đỏ không ạ?
+Bệnh nhân: Không sưng, không đỏ.
+Bác sĩ: Bác có bệnh nền gì không?
+Bệnh nhân: Tôi có tiền sử tăng huyết áp, đang uống amlodipin 5 mg mỗi sáng.
+Bác sĩ: Bác có dị ứng thuốc nào không?
+Bệnh nhân: Không dị ứng gì.
+Bác sĩ: Tôi đo sinh hiệu nhé. Huyết áp 138/82 mmHg, mạch 74 lần một phút, nhiệt độ 36,7 độ C.
+Bác sĩ: Tôi khám khớp gối phải thấy có tiếng lạo xạo khi gấp duỗi, không nóng, không tràn dịch.
+Bác sĩ: Chẩn đoán là thoái hóa khớp gối phải.
+Bác sĩ: Tôi sẽ trao đổi thêm với bác về hướng xử trí ở lần khám sau.

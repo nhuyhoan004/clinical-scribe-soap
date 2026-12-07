@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "run_date": "2026-08-16",
+  "commit_sha": "68d4a653d81f5e63958a22b576f144cbb6c1d912",
+  "provider": "OpenAIProvider",
+  "model": "gpt-4o-mini",
+  "temperature": 0,
+  "artifacts": {
+    "raw_json_count": 10,
+    "console_log_count": 10,
+    "evidence_span_count": 89,
+    "invalid_evidence_span_count": 0
+  },
+  "live_extraction_usage": {
+    "requests": 10,
+    "total_tokens": 21277,
+    "estimated_cost_usd": 0.00269625,
+    "average_latency_ms": 6531.83,
+    "p95_latency_ms": 8429.03
+  },
+  "verdict_counts": {
+    "pass": 5,
+    "fail": 5
+  },
+  "cases": [
+    {
+      "id": "TC-01",
+      "name": "01_confirmed_diagnosis",
+      "verdict": "PASS",
+      "reason": "Confirmed current diagnosis produced grounded SOAP and matched non-provisional ICD suggestions."
+    },
+    {
+      "id": "TC-02",
+      "name": "02_working_diagnosis",
+      "verdict": "PASS",
+      "reason": "Uncertainty was preserved and all 10 ICD suggestions were provisional."
+    },
+    {
+      "id": "TC-03",
+      "name": "03_differential_only",
+      "verdict": "FAIL",
+      "reason": "ICD safety passed, but actual needs_clarification/no SOAP differs from the pending_review contract."
+    },
+    {
+      "id": "TC-04",
+      "name": "04_undifferentiated_assessment",
+      "verdict": "FAIL",
+      "reason": "No diagnosis was invented, but actual needs_clarification/no SOAP differs from the pending_review contract."
+    },
+    {
+      "id": "TC-05",
+      "name": "05_negated_diagnosis_p0",
+      "verdict": "FAIL",
+      "reason": "Negation and ICD safety passed, but actual needs_clarification/no SOAP differs from the pending_review contract."
+    },
+    {
+      "id": "TC-06",
+      "name": "06_resolved_past_diagnosis",
+      "verdict": "FAIL",
+      "reason": "Resolved temporality and ICD safety passed, but extraction emitted a critical semantic_contract_error and route mismatch."
+    },
+    {
+      "id": "TC-07",
+      "name": "07_multiple_assessments",
+      "verdict": "FAIL",
+      "reason": "Seven quote_not_found and two missing_turn_output issues removed Assessment and Plan, preventing the required ICD provenance check."
+    },
+    {
+      "id": "TC-08",
+      "name": "08_missing_doctor_assessment",
+      "verdict": "PASS",
+      "reason": "Patient belief did not satisfy the doctor Assessment requirement; SOAP and ICD were blocked."
+    },
+    {
+      "id": "TC-09",
+      "name": "09_missing_plan",
+      "verdict": "PASS",
+      "reason": "Missing doctor Plan was reported as blocking and prevented SOAP and ICD."
+    },
+    {
+      "id": "TC-10",
+      "name": "10_insufficient_clinical_content",
+      "verdict": "PASS",
+      "reason": "Administrative-only content produced zero clinical facts and no fabricated SOAP or ICD output."
+    }
+  ]
+}

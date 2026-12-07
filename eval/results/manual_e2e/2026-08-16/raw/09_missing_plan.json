@@ -1,0 +1,612 @@
+{
+  "workflow_run_id": "manual-eval-09_missing_plan",
+  "input_file": "samples\\live_e2e\\09_missing_plan.txt",
+  "state": {
+    "workflow_run_id": "manual-eval-09_missing_plan",
+    "transcript": "BN: Tôi đau họng và sốt trong ba ngày.\nBN: Tôi không dị ứng thuốc và hiện không dùng thuốc.\nBS: Nhiệt độ 38,1 độ C và amidan sưng đỏ.\nBS: Tôi xác nhận chẩn đoán hiện tại là viêm họng cấp.\n",
+    "safety_identifier": null,
+    "guardrail_decision": null,
+    "normalized_text": "Bệnh nhân: Tôi đau họng và sốt trong ba ngày.\nBệnh nhân: Tôi không dị ứng thuốc và hiện không dùng thuốc.\nBác sĩ: Nhiệt độ 38,1 °C và amidan sưng đỏ.\nBác sĩ: Tôi xác nhận chẩn đoán hiện tại là viêm họng cấp.",
+    "normalization": {
+      "original_text": "BN: Tôi đau họng và sốt trong ba ngày.\nBN: Tôi không dị ứng thuốc và hiện không dùng thuốc.\nBS: Nhiệt độ 38,1 độ C và amidan sưng đỏ.\nBS: Tôi xác nhận chẩn đoán hiện tại là viêm họng cấp.\n",
+      "normalized_text": "Bệnh nhân: Tôi đau họng và sốt trong ba ngày.\nBệnh nhân: Tôi không dị ứng thuốc và hiện không dùng thuốc.\nBác sĩ: Nhiệt độ 38,1 °C và amidan sưng đỏ.\nBác sĩ: Tôi xác nhận chẩn đoán hiện tại là viêm họng cấp.",
+      "turns": [
+        {
+          "speaker": "patient",
+          "text": "Tôi đau họng và sốt trong ba ngày.",
+          "normalized_start": 11,
+          "normalized_end": 45,
+          "original_start": 4,
+          "original_end": 38
+        },
+        {
+          "speaker": "patient",
+          "text": "Tôi không dị ứng thuốc và hiện không dùng thuốc.",
+          "normalized_start": 57,
+          "normalized_end": 105,
+          "original_start": 43,
+          "original_end": 91
+        },
+        {
+          "speaker": "doctor",
+          "text": "Nhiệt độ 38,1 °C và amidan sưng đỏ.",
+          "normalized_start": 114,
+          "normalized_end": 149,
+          "original_start": 96,
+          "original_end": 133
+        },
+        {
+          "speaker": "doctor",
+          "text": "Tôi xác nhận chẩn đoán hiện tại là viêm họng cấp.",
+          "normalized_start": 158,
+          "normalized_end": 207,
+          "original_start": 138,
+          "original_end": 187
+        }
+      ],
+      "offset_map": [
+        {
+          "normalized_start": 0,
+          "normalized_end": 11,
+          "original_start": 0,
+          "original_end": 4,
+          "exact": false
+        },
+        {
+          "normalized_start": 11,
+          "normalized_end": 46,
+          "original_start": 4,
+          "original_end": 39,
+          "exact": true
+        },
+        {
+          "normalized_start": 46,
+          "normalized_end": 57,
+          "original_start": 39,
+          "original_end": 43,
+          "exact": false
+        },
+        {
+          "normalized_start": 57,
+          "normalized_end": 106,
+          "original_start": 43,
+          "original_end": 92,
+          "exact": true
+        },
+        {
+          "normalized_start": 106,
+          "normalized_end": 114,
+          "original_start": 92,
+          "original_end": 96,
+          "exact": false
+        },
+        {
+          "normalized_start": 114,
+          "normalized_end": 123,
+          "original_start": 96,
+          "original_end": 105,
+          "exact": true
+        },
+        {
+          "normalized_start": 123,
+          "normalized_end": 130,
+          "original_start": 105,
+          "original_end": 114,
+          "exact": false
+        },
+        {
+          "normalized_start": 130,
+          "normalized_end": 150,
+          "original_start": 114,
+          "original_end": 134,
+          "exact": true
+        },
+        {
+          "normalized_start": 150,
+          "normalized_end": 158,
+          "original_start": 134,
+          "original_end": 138,
+          "exact": false
+        },
+        {
+          "normalized_start": 158,
+          "normalized_end": 207,
+          "original_start": 138,
+          "original_end": 187,
+          "exact": true
+        }
+      ],
+      "speaker_labels_inferred": false
+    },
+    "language_validation": {
+      "language": "vi",
+      "supported": true,
+      "vietnamese_score": 16,
+      "english_score": 0,
+      "reason": "Đã phát hiện các dấu hiệu ngôn ngữ lâm sàng tiếng Việt."
+    },
+    "clinical_facts": {
+      "facts": [
+        {
+          "fact_id": "evt_cc828b39808fce9b",
+          "category": "symptom",
+          "concept": "đau họng",
+          "text": "đau họng ba ngày",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 0,
+              "quote": "đau họng",
+              "source_span": {
+                "start": 8,
+                "end": 16
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_1b3ac515826073c1",
+          "category": "symptom",
+          "concept": "sốt",
+          "text": "sốt ba ngày",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 0,
+              "quote": "sốt",
+              "source_span": {
+                "start": 20,
+                "end": 23
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_90658e6e20d7b656",
+          "category": "allergy",
+          "concept": "không dị ứng thuốc",
+          "text": "không dị ứng thuốc",
+          "assertion": "negated",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 1,
+              "quote": "không dị ứng thuốc",
+              "source_span": {
+                "start": 47,
+                "end": 65
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_c32e6ad7f80465ac",
+          "category": "medication",
+          "concept": "hiện không dùng thuốc",
+          "text": "hiện không dùng thuốc",
+          "assertion": "negated",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 1,
+              "quote": "hiện không dùng thuốc",
+              "source_span": {
+                "start": 69,
+                "end": 90
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_c55fd9ecca87711d",
+          "category": "physical_exam",
+          "concept": "Nhiệt độ 38,1 độ C",
+          "text": "Nhiệt độ 38,1 độ C",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 2,
+              "quote": "Nhiệt độ 38,1 độ C",
+              "source_span": {
+                "start": 96,
+                "end": 114
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_130e1873b18715a6",
+          "category": "physical_exam",
+          "concept": "amidan sưng đỏ",
+          "text": "amidan sưng đỏ",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 2,
+              "quote": "amidan sưng đỏ",
+              "source_span": {
+                "start": 118,
+                "end": 132
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_222ea25fa1e61280",
+          "category": "assessment",
+          "concept": "viêm họng cấp",
+          "text": "chẩn đoán hiện tại là viêm họng cấp",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 3,
+              "quote": "chẩn đoán hiện tại là viêm họng cấp",
+              "source_span": {
+                "start": 151,
+                "end": 186
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": "confirmed_diagnosis"
+        }
+      ],
+      "status": "success"
+    },
+    "clinical_events": {
+      "events": [
+        {
+          "event_id": "evt_cc828b39808fce9b",
+          "event_type": "symptom",
+          "documentation_context": "patient_report",
+          "concept": "đau họng",
+          "display_text": "đau họng ba ngày",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [
+            {
+              "qualifier_id": "qlf_98a5fa7043cf235d",
+              "type": "duration",
+              "raw_value": "ba ngày",
+              "normalized": {
+                "value": 3,
+                "unit": "day"
+              },
+              "source_span": {
+                "start": 30,
+                "end": 37
+              },
+              "source_type": "transcript_span",
+              "normalization_status": "success"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_7df074155c9a76de",
+              "turn_index": 0,
+              "mention_quote": "đau họng",
+              "context_quote": "đau họng và sốt trong ba ngày",
+              "mention_span": {
+                "start": 8,
+                "end": 16
+              },
+              "context_span": {
+                "start": 8,
+                "end": 37
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_1b3ac515826073c1",
+          "event_type": "symptom",
+          "documentation_context": "patient_report",
+          "concept": "sốt",
+          "display_text": "sốt ba ngày",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [
+            {
+              "qualifier_id": "qlf_89f616a7937f42df",
+              "type": "duration",
+              "raw_value": "ba ngày",
+              "normalized": {
+                "value": 3,
+                "unit": "day"
+              },
+              "source_span": {
+                "start": 30,
+                "end": 37
+              },
+              "source_type": "transcript_span",
+              "normalization_status": "success"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_7df074155c9a76de",
+              "turn_index": 0,
+              "mention_quote": "sốt",
+              "context_quote": "sốt trong ba ngày",
+              "mention_span": {
+                "start": 20,
+                "end": 23
+              },
+              "context_span": {
+                "start": 20,
+                "end": 37
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_90658e6e20d7b656",
+          "event_type": "allergy",
+          "documentation_context": "patient_report",
+          "concept": "không dị ứng thuốc",
+          "display_text": "không dị ứng thuốc",
+          "polarity": "negated",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_7df074155c9a76de",
+              "turn_index": 1,
+              "mention_quote": "không dị ứng thuốc",
+              "context_quote": "không dị ứng thuốc",
+              "mention_span": {
+                "start": 47,
+                "end": 65
+              },
+              "context_span": {
+                "start": 47,
+                "end": 65
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_c32e6ad7f80465ac",
+          "event_type": "medication",
+          "documentation_context": "patient_report",
+          "concept": "hiện không dùng thuốc",
+          "display_text": "hiện không dùng thuốc",
+          "polarity": "negated",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_7df074155c9a76de",
+              "turn_index": 1,
+              "mention_quote": "hiện không dùng thuốc",
+              "context_quote": "hiện không dùng thuốc",
+              "mention_span": {
+                "start": 69,
+                "end": 90
+              },
+              "context_span": {
+                "start": 69,
+                "end": 90
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_c55fd9ecca87711d",
+          "event_type": "observation",
+          "documentation_context": "clinician_observation",
+          "concept": "Nhiệt độ 38,1 độ C",
+          "display_text": "Nhiệt độ 38,1 độ C",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_7df074155c9a76de",
+              "turn_index": 2,
+              "mention_quote": "Nhiệt độ 38,1 độ C",
+              "context_quote": "Nhiệt độ 38,1 độ C",
+              "mention_span": {
+                "start": 96,
+                "end": 114
+              },
+              "context_span": {
+                "start": 96,
+                "end": 114
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_130e1873b18715a6",
+          "event_type": "observation",
+          "documentation_context": "clinician_observation",
+          "concept": "amidan sưng đỏ",
+          "display_text": "amidan sưng đỏ",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_7df074155c9a76de",
+              "turn_index": 2,
+              "mention_quote": "amidan sưng đỏ",
+              "context_quote": "amidan sưng đỏ",
+              "mention_span": {
+                "start": 118,
+                "end": 132
+              },
+              "context_span": {
+                "start": 118,
+                "end": 132
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_222ea25fa1e61280",
+          "event_type": "condition",
+          "documentation_context": "clinician_assessment",
+          "concept": "viêm họng cấp",
+          "display_text": "chẩn đoán hiện tại là viêm họng cấp",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "confirmed",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_7df074155c9a76de",
+              "turn_index": 3,
+              "mention_quote": "chẩn đoán hiện tại là viêm họng cấp",
+              "context_quote": "chẩn đoán hiện tại là viêm họng cấp",
+              "mention_span": {
+                "start": 151,
+                "end": 186
+              },
+              "context_span": {
+                "start": 151,
+                "end": 186
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        }
+      ],
+      "review_candidates": [],
+      "unresolved_spans": [],
+      "status": "success",
+      "issues": [],
+      "schema_version": "2.1"
+    },
+    "event_extraction_issues": [],
+    "extraction_schema_version": "2.1",
+    "extraction_status": "success",
+    "soap_output": null,
+    "icd_eligibility": null,
+    "icd_suggestions": [],
+    "icd_retrieval_status": "not_run",
+    "icd_retrieval_metadata": null,
+    "review_package": null,
+    "completeness_output": {
+      "missing_fields": [
+        {
+          "field": "plan",
+          "severity": "blocking",
+          "required_source": "doctor",
+          "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'plan'.",
+          "question_hint": "Kế hoạch xử trí, điều trị, xét nghiệm hoặc theo dõi hiện tại là gì?"
+        }
+      ],
+      "actionable_review_items": [],
+      "missing_field_diagnostics": [
+        {
+          "field": "plan",
+          "reason": "not_mentioned",
+          "related_issues": []
+        }
+      ],
+      "has_blocking_missing_fields": true,
+      "has_blocking_review_items": false,
+      "ready_for_generation": false,
+      "schema_version": "2.0"
+    },
+    "missing_fields": [
+      {
+        "field": "plan",
+        "severity": "blocking",
+        "required_source": "doctor",
+        "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'plan'.",
+        "question_hint": "Kế hoạch xử trí, điều trị, xét nghiệm hoặc theo dõi hiện tại là gì?"
+      }
+    ],
+    "has_blocking_missing_fields": true,
+    "actionable_review_items": [],
+    "has_blocking_review_items": false,
+    "actionable_review_round": 0,
+    "max_actionable_review_rounds": 2,
+    "actionable_review_history": [],
+    "resolved_actionable_review_keys": [],
+    "ready_for_generation": false,
+    "clarification_questions": [
+      {
+        "field": "plan",
+        "question": "Kế hoạch xử trí, điều trị, xét nghiệm hoặc theo dõi hiện tại là gì?",
+        "required_source": "doctor",
+        "missing_reason": "not_mentioned",
+        "related_issues": [],
+        "allowed_actions": [
+          "provide_information"
+        ]
+      }
+    ],
+    "missing_field_diagnostics": [
+      {
+        "field": "plan",
+        "reason": "not_mentioned",
+        "related_issues": []
+      }
+    ],
+    "clarification_round": 0,
+    "max_clarification_rounds": 2,
+    "clarification_history": [],
+    "workflow_status": "needs_clarification",
+    "errors": []
+  }
+}

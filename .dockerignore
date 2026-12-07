@@ -1,0 +1,54 @@
+.git
+.gitignore
+.env
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+docs/
+presentation/
+eval/
+*.md
+!requirements.txt
+.dockerignore
+Dockerfile
+docker-compose.yml
+docker-compose.override.yml
+
+# ---- Node ------------------------------------------------------------------
+# Đây là thứ làm build context phình lên 460MB sau khi frontend chuyển sang
+# Next.js: `frontend/node_modules` 365MB + `frontend/.next` 92MB. Không dòng nào
+# trong đó đi vào image backend, mà BuildKit vẫn phải đọc và gửi hết sang daemon
+# trước khi bắt đầu bước đầu tiên.
+#
+# Loại cả thư mục `frontend/`: image backend không phục vụ giao diện, và service
+# frontend trong Compose build bằng `context: ./frontend` nên nó đọc
+# `frontend/.dockerignore` chứ không đọc file này.
+node_modules
+frontend
+
+# ---- Dữ liệu ICD ------------------------------------------------------------
+# Backend chỉ đọc `processed/icd10_vi.jsonl` lúc chạy (xem src/icd/index.py).
+#   • `index/` là cache tự dựng lại được, và đang bị .gitignore — nằm trong image
+#     thì vừa nặng vừa là cache của MÁY KHÁC.
+#   • `raw/` chỉ dùng khi build lại bộ dữ liệu, không dùng lúc chạy.
+data/icd10/index
+data/icd10/raw
+
+# ---- Thứ chỉ có ý nghĩa trên máy dev ---------------------------------------
+benchmarks
+outputs
+data/SOAP-Benchmark-VN
+logs
+.github
+.agents
+.claude
+.cursor
+.gemini
+.codex
+.vscode
+.DS_Store
+htmlcov
+.coverage
+coverage.xml

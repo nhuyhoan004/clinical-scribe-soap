@@ -1,0 +1,34 @@
+Bác sĩ: Chào bác. Tôi xin xác nhận bác là Đặng Văn Sơn, 65 tuổi, đúng không ạ?
+Bệnh nhân: Vâng, đúng rồi bác sĩ.
+Bác sĩ: Hôm nay bác thấy trong người thế nào?
+Bệnh nhân: Tôi đến khám vì chóng mặt khi thay đổi tư thế.
+Bác sĩ: Tình trạng chóng mặt khi thay đổi tư thế bắt đầu từ bao giờ?
+Bệnh nhân: Tôi bị khoảng ba ngày nay rồi bác sĩ.
+Bác sĩ: Trong thời gian đó, triệu chứng ảnh hưởng đến sinh hoạt và giấc ngủ của bác ra sao?
+Bệnh nhân: Ở mức nhẹ, vẫn sinh hoạt bình thường được.
+Bác sĩ: Cơn chóng mặt thường xảy ra khi bác đổi tư thế như thế nào?
+Bệnh nhân: Tôi hay bị khi đứng dậy nhanh từ tư thế ngồi hoặc nằm.
+Bác sĩ: Lúc đó bác thấy quay cuồng hay tối sầm mặt?
+Bệnh nhân: Tôi thấy tối sầm mặt và loạng choạng trong chốc lát.
+Bác sĩ: Cơn có kèm đau ngực, hồi hộp hoặc khó thở không?
+Bệnh nhân: Không, tôi không thấy đau ngực hay khó thở.
+Bác sĩ: Bác đã từng ngất chưa?
+Bệnh nhân: Chưa ngất hẳn, nhưng có một lần tôi suýt ngất khi đứng dậy nhanh.
+Bác sĩ: Tôi đã nắm được các triệu chứng hiện tại. Trước đây bác đã được chẩn đoán bệnh nền nào chưa?
+Bệnh nhân: Tôi bị tiểu đường type 2 khoảng năm năm nay.
+Bác sĩ: Hiện bác đang dùng những thuốc gì, kể cả thuốc uống không thường xuyên?
+Bệnh nhân: Thỉnh thoảng tôi có uống paracetamol khi đau đầu.
+Bác sĩ: Bác từng dị ứng với thuốc hoặc thức ăn nào chưa?
+Bệnh nhân: Không, tôi chưa từng bị dị ứng thuốc hay thức ăn gì cả.
+Bác sĩ: Tôi hỏi thêm về thói quen nhé: bác có hút thuốc hoặc uống rượu bia không?
+Bệnh nhân: Trước đây tôi hút thuốc nhưng đã bỏ được hai năm nay.
+Bác sĩ: Cảm ơn bác. Bây giờ tôi đo huyết áp và các chỉ số sinh hiệu nhé.
+Bác sĩ: Kết quả hiện tại là huyết áp 125 trên 85, mạch 78 lần một phút, nhiệt độ 37.0 độ C, độ bão hòa oxy 99 phần trăm.
+Bác sĩ: Tiếp theo, tôi sẽ nghe tim phổi và kiểm tra tuần hoàn cho bác.
+Bác sĩ: Tôi khám thấy nghe tim đều, tần số hơi nhanh, không có tiếng thổi bất thường rõ, phổi thông khí đều hai bên.
+Bác sĩ: Với những triệu chứng bác vừa mô tả, chúng ta cần kiểm tra tim mạch kỹ hơn. Tôi sẽ chỉ định điện tâm đồ, siêu âm tim và xét nghiệm men tim.
+Bệnh nhân: Vâng. Những xét nghiệm này có cần nhịn ăn không bác sĩ?
+Bác sĩ: Nhân viên y tế sẽ hướng dẫn cụ thể trước khi lấy mẫu. Trong lúc chờ kết quả, bác nên nghỉ ngơi và tránh gắng sức. Nếu các triệu chứng nặng lên hoặc xuất hiện biểu hiện bất thường, bác cần đến bệnh viện ngay.
+Bệnh nhân: Dạ, tôi hiểu rồi.
+Bác sĩ: Bác mang theo kết quả và tái khám sau mười ngày để tôi xem lại kết quả xét nghiệm nhé.
+Bệnh nhân: Vâng, cảm ơn bác sĩ. Tôi sẽ quay lại đúng hẹn.

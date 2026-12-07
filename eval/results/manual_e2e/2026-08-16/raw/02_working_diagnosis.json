@@ -1,0 +1,2016 @@
+{
+  "workflow_run_id": "manual-eval-02_working_diagnosis",
+  "input_file": "samples\\live_e2e\\02_working_diagnosis.txt",
+  "state": {
+    "workflow_run_id": "manual-eval-02_working_diagnosis",
+    "transcript": "BN: Tôi ho có đờm vàng và mệt trong hai ngày.\nBN: Tôi chưa rõ mình có dị ứng thuốc hay không và hiện không dùng thuốc.\nBS: Nhiệt độ 37,8 độ C, nghe phổi có ran rít nhẹ.\nBS: Chẩn đoán làm việc hiện tại là nghi viêm phế quản cấp, chưa xác nhận chắc chắn.\nBS: Kế hoạch là làm công thức máu, theo dõi nhiệt độ và tái khám khi có kết quả.\n",
+    "safety_identifier": null,
+    "guardrail_decision": null,
+    "normalized_text": "Bệnh nhân: Tôi ho có đờm vàng và mệt trong hai ngày.\nBệnh nhân: Tôi chưa rõ mình có dị ứng thuốc hay không và hiện không dùng thuốc.\nBác sĩ: Nhiệt độ 37,8 °C, nghe phổi có ran rít nhẹ.\nBác sĩ: Chẩn đoán làm việc hiện tại là nghi viêm phế quản cấp, chưa xác nhận chắc chắn.\nBác sĩ: Kế hoạch là làm công thức máu, theo dõi nhiệt độ và tái khám khi có kết quả.",
+    "normalization": {
+      "original_text": "BN: Tôi ho có đờm vàng và mệt trong hai ngày.\nBN: Tôi chưa rõ mình có dị ứng thuốc hay không và hiện không dùng thuốc.\nBS: Nhiệt độ 37,8 độ C, nghe phổi có ran rít nhẹ.\nBS: Chẩn đoán làm việc hiện tại là nghi viêm phế quản cấp, chưa xác nhận chắc chắn.\nBS: Kế hoạch là làm công thức máu, theo dõi nhiệt độ và tái khám khi có kết quả.\n",
+      "normalized_text": "Bệnh nhân: Tôi ho có đờm vàng và mệt trong hai ngày.\nBệnh nhân: Tôi chưa rõ mình có dị ứng thuốc hay không và hiện không dùng thuốc.\nBác sĩ: Nhiệt độ 37,8 °C, nghe phổi có ran rít nhẹ.\nBác sĩ: Chẩn đoán làm việc hiện tại là nghi viêm phế quản cấp, chưa xác nhận chắc chắn.\nBác sĩ: Kế hoạch là làm công thức máu, theo dõi nhiệt độ và tái khám khi có kết quả.",
+      "turns": [
+        {
+          "speaker": "patient",
+          "text": "Tôi ho có đờm vàng và mệt trong hai ngày.",
+          "normalized_start": 11,
+          "normalized_end": 52,
+          "original_start": 4,
+          "original_end": 45
+        },
+        {
+          "speaker": "patient",
+          "text": "Tôi chưa rõ mình có dị ứng thuốc hay không và hiện không dùng thuốc.",
+          "normalized_start": 64,
+          "normalized_end": 132,
+          "original_start": 50,
+          "original_end": 118
+        },
+        {
+          "speaker": "doctor",
+          "text": "Nhiệt độ 37,8 °C, nghe phổi có ran rít nhẹ.",
+          "normalized_start": 141,
+          "normalized_end": 184,
+          "original_start": 123,
+          "original_end": 168
+        },
+        {
+          "speaker": "doctor",
+          "text": "Chẩn đoán làm việc hiện tại là nghi viêm phế quản cấp, chưa xác nhận chắc chắn.",
+          "normalized_start": 193,
+          "normalized_end": 272,
+          "original_start": 173,
+          "original_end": 252
+        },
+        {
+          "speaker": "doctor",
+          "text": "Kế hoạch là làm công thức máu, theo dõi nhiệt độ và tái khám khi có kết quả.",
+          "normalized_start": 281,
+          "normalized_end": 357,
+          "original_start": 257,
+          "original_end": 333
+        }
+      ],
+      "offset_map": [
+        {
+          "normalized_start": 0,
+          "normalized_end": 11,
+          "original_start": 0,
+          "original_end": 4,
+          "exact": false
+        },
+        {
+          "normalized_start": 11,
+          "normalized_end": 53,
+          "original_start": 4,
+          "original_end": 46,
+          "exact": true
+        },
+        {
+          "normalized_start": 53,
+          "normalized_end": 64,
+          "original_start": 46,
+          "original_end": 50,
+          "exact": false
+        },
+        {
+          "normalized_start": 64,
+          "normalized_end": 133,
+          "original_start": 50,
+          "original_end": 119,
+          "exact": true
+        },
+        {
+          "normalized_start": 133,
+          "normalized_end": 141,
+          "original_start": 119,
+          "original_end": 123,
+          "exact": false
+        },
+        {
+          "normalized_start": 141,
+          "normalized_end": 150,
+          "original_start": 123,
+          "original_end": 132,
+          "exact": true
+        },
+        {
+          "normalized_start": 150,
+          "normalized_end": 157,
+          "original_start": 132,
+          "original_end": 141,
+          "exact": false
+        },
+        {
+          "normalized_start": 157,
+          "normalized_end": 185,
+          "original_start": 141,
+          "original_end": 169,
+          "exact": true
+        },
+        {
+          "normalized_start": 185,
+          "normalized_end": 193,
+          "original_start": 169,
+          "original_end": 173,
+          "exact": false
+        },
+        {
+          "normalized_start": 193,
+          "normalized_end": 273,
+          "original_start": 173,
+          "original_end": 253,
+          "exact": true
+        },
+        {
+          "normalized_start": 273,
+          "normalized_end": 281,
+          "original_start": 253,
+          "original_end": 257,
+          "exact": false
+        },
+        {
+          "normalized_start": 281,
+          "normalized_end": 357,
+          "original_start": 257,
+          "original_end": 333,
+          "exact": true
+        }
+      ],
+      "speaker_labels_inferred": false
+    },
+    "language_validation": {
+      "language": "vi",
+      "supported": true,
+      "vietnamese_score": 23,
+      "english_score": 0,
+      "reason": "Đã phát hiện các dấu hiệu ngôn ngữ lâm sàng tiếng Việt."
+    },
+    "clinical_facts": {
+      "facts": [
+        {
+          "fact_id": "evt_7a8f16bfeec941b2",
+          "category": "symptom",
+          "concept": "ho có đờm vàng",
+          "text": "ho có đờm vàng hai ngày",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 0,
+              "quote": "ho có đờm vàng",
+              "source_span": {
+                "start": 8,
+                "end": 22
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_bf7f999757819f1f",
+          "category": "symptom",
+          "concept": "mệt",
+          "text": "mệt hai ngày",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 0,
+              "quote": "mệt",
+              "source_span": {
+                "start": 26,
+                "end": 29
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_ad3bf43066615d7f",
+          "category": "other",
+          "concept": "chưa rõ mình có dị ứng thuốc hay không",
+          "text": "chưa rõ mình có dị ứng thuốc hay không",
+          "assertion": "unknown",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 1,
+              "quote": "chưa rõ mình có dị ứng thuốc hay không",
+              "source_span": {
+                "start": 54,
+                "end": 92
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_c0ca957f157dc969",
+          "category": "medication",
+          "concept": "hiện không dùng thuốc",
+          "text": "hiện không dùng thuốc",
+          "assertion": "negated",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 1,
+              "quote": "hiện không dùng thuốc",
+              "source_span": {
+                "start": 96,
+                "end": 117
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_f63304128a82538f",
+          "category": "physical_exam",
+          "concept": "Nhiệt độ 37,8 độ C",
+          "text": "Nhiệt độ 37,8 độ C",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 2,
+              "quote": "Nhiệt độ 37,8 độ C",
+              "source_span": {
+                "start": 123,
+                "end": 141
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_3c48df366666ff8c",
+          "category": "physical_exam",
+          "concept": "nghe phổi có ran rít nhẹ",
+          "text": "nghe phổi có ran rít nhẹ",
+          "assertion": "present",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 2,
+              "quote": "nghe phổi có ran rít nhẹ",
+              "source_span": {
+                "start": 143,
+                "end": 167
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_bb5dac4d6a8cc90c",
+          "category": "assessment",
+          "concept": "nghi viêm phế quản cấp",
+          "text": "nghi viêm phế quản cấp",
+          "assertion": "uncertain",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 3,
+              "quote": "nghi viêm phế quản cấp",
+              "source_span": {
+                "start": 204,
+                "end": 226
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": "working_diagnosis"
+        },
+        {
+          "fact_id": "evt_de995b99e2613697",
+          "category": "assessment",
+          "concept": "chưa xác nhận chắc chắn",
+          "text": "chưa xác nhận chắc chắn",
+          "assertion": "uncertain",
+          "temporality": "current",
+          "evidence": [
+            {
+              "turn_index": 3,
+              "quote": "chưa xác nhận chắc chắn",
+              "source_span": {
+                "start": 228,
+                "end": 251
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": "working_diagnosis"
+        },
+        {
+          "fact_id": "evt_478c0de183df4b6b",
+          "category": "investigation",
+          "concept": "làm công thức máu",
+          "text": "làm công thức máu",
+          "assertion": "present",
+          "temporality": "planned",
+          "evidence": [
+            {
+              "turn_index": 4,
+              "quote": "làm công thức máu",
+              "source_span": {
+                "start": 269,
+                "end": 286
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_e540935ed02c0d20",
+          "category": "plan",
+          "concept": "theo dõi nhiệt độ",
+          "text": "theo dõi nhiệt độ",
+          "assertion": "present",
+          "temporality": "planned",
+          "evidence": [
+            {
+              "turn_index": 4,
+              "quote": "theo dõi nhiệt độ",
+              "source_span": {
+                "start": 288,
+                "end": 305
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        },
+        {
+          "fact_id": "evt_c5fd37969c4222cc",
+          "category": "plan",
+          "concept": "tái khám khi có kết quả",
+          "text": "tái khám khi có kết quả",
+          "assertion": "present",
+          "temporality": "planned",
+          "evidence": [
+            {
+              "turn_index": 4,
+              "quote": "tái khám khi có kết quả",
+              "source_span": {
+                "start": 309,
+                "end": 332
+              },
+              "provenance": "transcript_span",
+              "review_key": null
+            }
+          ],
+          "assessment_type": null
+        }
+      ],
+      "status": "success"
+    },
+    "clinical_events": {
+      "events": [
+        {
+          "event_id": "evt_7a8f16bfeec941b2",
+          "event_type": "symptom",
+          "documentation_context": "patient_report",
+          "concept": "ho có đờm vàng",
+          "display_text": "ho có đờm vàng hai ngày",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [
+            {
+              "qualifier_id": "qlf_f6401b916cbbaa1d",
+              "type": "duration",
+              "raw_value": "hai ngày",
+              "normalized": {
+                "value": 2,
+                "unit": "day"
+              },
+              "source_span": {
+                "start": 36,
+                "end": 44
+              },
+              "source_type": "transcript_span",
+              "normalization_status": "success"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_0f8bb3d04508de21",
+              "turn_index": 0,
+              "mention_quote": "ho có đờm vàng",
+              "context_quote": "ho có đờm vàng và mệt trong hai ngày",
+              "mention_span": {
+                "start": 8,
+                "end": 22
+              },
+              "context_span": {
+                "start": 8,
+                "end": 44
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_bf7f999757819f1f",
+          "event_type": "symptom",
+          "documentation_context": "patient_report",
+          "concept": "mệt",
+          "display_text": "mệt hai ngày",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [
+            {
+              "qualifier_id": "qlf_74830496bfbf7799",
+              "type": "duration",
+              "raw_value": "hai ngày",
+              "normalized": {
+                "value": 2,
+                "unit": "day"
+              },
+              "source_span": {
+                "start": 36,
+                "end": 44
+              },
+              "source_type": "transcript_span",
+              "normalization_status": "success"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_0f8bb3d04508de21",
+              "turn_index": 0,
+              "mention_quote": "mệt",
+              "context_quote": "mệt trong hai ngày",
+              "mention_span": {
+                "start": 26,
+                "end": 29
+              },
+              "context_span": {
+                "start": 26,
+                "end": 44
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_ad3bf43066615d7f",
+          "event_type": "patient_belief",
+          "documentation_context": "patient_report",
+          "concept": "chưa rõ mình có dị ứng thuốc hay không",
+          "display_text": "chưa rõ mình có dị ứng thuốc hay không",
+          "polarity": "unknown",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_0f8bb3d04508de21",
+              "turn_index": 1,
+              "mention_quote": "chưa rõ mình có dị ứng thuốc hay không",
+              "context_quote": "chưa rõ mình có dị ứng thuốc hay không",
+              "mention_span": {
+                "start": 54,
+                "end": 92
+              },
+              "context_span": {
+                "start": 54,
+                "end": 92
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_c0ca957f157dc969",
+          "event_type": "medication",
+          "documentation_context": "patient_report",
+          "concept": "hiện không dùng thuốc",
+          "display_text": "hiện không dùng thuốc",
+          "polarity": "negated",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_0f8bb3d04508de21",
+              "turn_index": 1,
+              "mention_quote": "hiện không dùng thuốc",
+              "context_quote": "hiện không dùng thuốc",
+              "mention_span": {
+                "start": 96,
+                "end": 117
+              },
+              "context_span": {
+                "start": 96,
+                "end": 117
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_f63304128a82538f",
+          "event_type": "observation",
+          "documentation_context": "clinician_observation",
+          "concept": "Nhiệt độ 37,8 độ C",
+          "display_text": "Nhiệt độ 37,8 độ C",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_0f8bb3d04508de21",
+              "turn_index": 2,
+              "mention_quote": "Nhiệt độ 37,8 độ C",
+              "context_quote": "Nhiệt độ 37,8 độ C",
+              "mention_span": {
+                "start": 123,
+                "end": 141
+              },
+              "context_span": {
+                "start": 123,
+                "end": 141
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_3c48df366666ff8c",
+          "event_type": "observation",
+          "documentation_context": "clinician_observation",
+          "concept": "nghe phổi có ran rít nhẹ",
+          "display_text": "nghe phổi có ran rít nhẹ",
+          "polarity": "affirmed",
+          "temporal_status": "active",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_0f8bb3d04508de21",
+              "turn_index": 2,
+              "mention_quote": "nghe phổi có ran rít nhẹ",
+              "context_quote": "nghe phổi có ran rít nhẹ",
+              "mention_span": {
+                "start": 143,
+                "end": 167
+              },
+              "context_span": {
+                "start": 143,
+                "end": 167
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_bb5dac4d6a8cc90c",
+          "event_type": "condition",
+          "documentation_context": "clinician_assessment",
+          "concept": "nghi viêm phế quản cấp",
+          "display_text": "nghi viêm phế quản cấp",
+          "polarity": "uncertain",
+          "temporal_status": "active",
+          "verification_status": "working",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_0f8bb3d04508de21",
+              "turn_index": 3,
+              "mention_quote": "nghi viêm phế quản cấp",
+              "context_quote": "nghi viêm phế quản cấp",
+              "mention_span": {
+                "start": 204,
+                "end": 226
+              },
+              "context_span": {
+                "start": 204,
+                "end": 226
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_de995b99e2613697",
+          "event_type": "condition",
+          "documentation_context": "clinician_assessment",
+          "concept": "chưa xác nhận chắc chắn",
+          "display_text": "chưa xác nhận chắc chắn",
+          "polarity": "uncertain",
+          "temporal_status": "active",
+          "verification_status": "working",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_0f8bb3d04508de21",
+              "turn_index": 3,
+              "mention_quote": "chưa xác nhận chắc chắn",
+              "context_quote": "chưa xác nhận chắc chắn",
+              "mention_span": {
+                "start": 228,
+                "end": 251
+              },
+              "context_span": {
+                "start": 228,
+                "end": 251
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_478c0de183df4b6b",
+          "event_type": "investigation",
+          "documentation_context": "clinician_plan",
+          "concept": "làm công thức máu",
+          "display_text": "làm công thức máu",
+          "polarity": "affirmed",
+          "temporal_status": "planned",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_0f8bb3d04508de21",
+              "turn_index": 4,
+              "mention_quote": "làm công thức máu",
+              "context_quote": "làm công thức máu",
+              "mention_span": {
+                "start": 269,
+                "end": 286
+              },
+              "context_span": {
+                "start": 269,
+                "end": 286
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_e540935ed02c0d20",
+          "event_type": "care_action",
+          "documentation_context": "clinician_plan",
+          "concept": "theo dõi nhiệt độ",
+          "display_text": "theo dõi nhiệt độ",
+          "polarity": "affirmed",
+          "temporal_status": "planned",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_0f8bb3d04508de21",
+              "turn_index": 4,
+              "mention_quote": "theo dõi nhiệt độ",
+              "context_quote": "theo dõi nhiệt độ",
+              "mention_span": {
+                "start": 288,
+                "end": 305
+              },
+              "context_span": {
+                "start": 288,
+                "end": 305
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        },
+        {
+          "event_id": "evt_c5fd37969c4222cc",
+          "event_type": "care_action",
+          "documentation_context": "clinician_plan",
+          "concept": "tái khám khi có kết quả",
+          "display_text": "tái khám khi có kết quả",
+          "polarity": "affirmed",
+          "temporal_status": "planned",
+          "verification_status": "not_applicable",
+          "qualifiers": [],
+          "evidence": [
+            {
+              "evidence_type": "transcript_span",
+              "source_id": "src_0f8bb3d04508de21",
+              "turn_index": 4,
+              "mention_quote": "tái khám khi có kết quả",
+              "context_quote": "tái khám khi có kết quả",
+              "mention_span": {
+                "start": 309,
+                "end": 332
+              },
+              "context_span": {
+                "start": 309,
+                "end": 332
+              },
+              "review_key": null
+            }
+          ],
+          "validation_status": "accepted",
+          "clinician_attestation": null
+        }
+      ],
+      "review_candidates": [],
+      "unresolved_spans": [],
+      "status": "success",
+      "issues": [],
+      "schema_version": "2.1"
+    },
+    "event_extraction_issues": [],
+    "extraction_schema_version": "2.1",
+    "extraction_status": "success",
+    "soap_output": {
+      "subjective": [
+        {
+          "text": "ho có đờm vàng hai ngày",
+          "fact_ids": [
+            "evt_7a8f16bfeec941b2"
+          ]
+        },
+        {
+          "text": "mệt hai ngày",
+          "fact_ids": [
+            "evt_bf7f999757819f1f"
+          ]
+        },
+        {
+          "text": "chưa rõ mình có dị ứng thuốc hay không",
+          "fact_ids": [
+            "evt_ad3bf43066615d7f"
+          ]
+        },
+        {
+          "text": "hiện không dùng thuốc",
+          "fact_ids": [
+            "evt_c0ca957f157dc969"
+          ]
+        }
+      ],
+      "objective": [
+        {
+          "text": "Nhiệt độ 37,8 độ C",
+          "fact_ids": [
+            "evt_f63304128a82538f"
+          ]
+        },
+        {
+          "text": "nghe phổi có ran rít nhẹ",
+          "fact_ids": [
+            "evt_3c48df366666ff8c"
+          ]
+        }
+      ],
+      "assessment": [
+        {
+          "text": "nghi viêm phế quản cấp",
+          "fact_ids": [
+            "evt_bb5dac4d6a8cc90c"
+          ]
+        },
+        {
+          "text": "chưa xác nhận chắc chắn",
+          "fact_ids": [
+            "evt_de995b99e2613697"
+          ]
+        }
+      ],
+      "plan": [
+        {
+          "text": "làm công thức máu",
+          "fact_ids": [
+            "evt_478c0de183df4b6b"
+          ]
+        },
+        {
+          "text": "theo dõi nhiệt độ",
+          "fact_ids": [
+            "evt_e540935ed02c0d20"
+          ]
+        },
+        {
+          "text": "tái khám khi có kết quả",
+          "fact_ids": [
+            "evt_c5fd37969c4222cc"
+          ]
+        }
+      ],
+      "disclaimer": "Bản nháp SOAP được sắp xếp trực tiếp từ các sự kiện đã kiểm chứng; bác sĩ phải kiểm tra và xác nhận trước khi sử dụng.",
+      "template_id": "general_outpatient_soap_v2",
+      "template_version": "2.0.0",
+      "generation_mode": "deterministic",
+      "render_warnings": []
+    },
+    "icd_eligibility": {
+      "status": "eligible",
+      "assessments": [
+        {
+          "status": "eligible",
+          "assessment_fact_id": "evt_bb5dac4d6a8cc90c",
+          "assessment_type": "working_diagnosis",
+          "query_concept": "nghi viêm phế quản cấp",
+          "warning": "Chẩn đoán làm việc chỉ là tạm thời và cần bác sĩ xác nhận.",
+          "reason": "Assessment dạng chẩn đoán làm việc đủ điều kiện tra cứu tạm thời."
+        },
+        {
+          "status": "eligible",
+          "assessment_fact_id": "evt_de995b99e2613697",
+          "assessment_type": "working_diagnosis",
+          "query_concept": "chưa xác nhận chắc chắn",
+          "warning": "Chẩn đoán làm việc chỉ là tạm thời và cần bác sĩ xác nhận.",
+          "reason": "Assessment dạng chẩn đoán làm việc đủ điều kiện tra cứu tạm thời."
+        }
+      ]
+    },
+    "icd_suggestions": [
+      {
+        "record_id": "icd10_vi:J20.9:row_4255",
+        "code": "J20.9",
+        "title": "Viêm phế quản cấp tính, không xác định",
+        "retrieval_score": 0.9444938298937633,
+        "score_kind": "reranked",
+        "rank": 1,
+        "assessment_fact_id": "evt_bb5dac4d6a8cc90c",
+        "retriever": "stage_5_hybrid_rerank",
+        "warnings": [],
+        "safety_flags": {
+          "mortality_only": false,
+          "not_allowed_as_primary": false,
+          "discouraged_as_primary": false,
+          "requires_more_specific_code": false,
+          "female_specific": false,
+          "male_specific": false
+        },
+        "provisional": true
+      },
+      {
+        "record_id": "icd10_vi:J21.9:row_4260",
+        "code": "J21.9",
+        "title": "Viêm tiểu phế quản cấp tính, không xác định",
+        "retrieval_score": 0.9340587748738611,
+        "score_kind": "reranked",
+        "rank": 2,
+        "assessment_fact_id": "evt_bb5dac4d6a8cc90c",
+        "retriever": "stage_5_hybrid_rerank",
+        "warnings": [],
+        "safety_flags": {
+          "mortality_only": false,
+          "not_allowed_as_primary": false,
+          "discouraged_as_primary": false,
+          "requires_more_specific_code": false,
+          "female_specific": false,
+          "male_specific": false
+        },
+        "provisional": true
+      },
+      {
+        "record_id": "icd10_vi:J04.1:row_4192",
+        "code": "J04.1",
+        "title": "Viêm khí quản cấp tính",
+        "retrieval_score": 0.6308148375863795,
+        "score_kind": "reranked",
+        "rank": 3,
+        "assessment_fact_id": "evt_bb5dac4d6a8cc90c",
+        "retriever": "stage_5_hybrid_rerank",
+        "warnings": [],
+        "safety_flags": {
+          "mortality_only": false,
+          "not_allowed_as_primary": false,
+          "discouraged_as_primary": false,
+          "requires_more_specific_code": false,
+          "female_specific": false,
+          "male_specific": false
+        },
+        "provisional": true
+      },
+      {
+        "record_id": "icd10_vi:J45.9:row_4339",
+        "code": "J45.9",
+        "title": "Hen phế quản [hen suyễn] [hen], không xác định",
+        "retrieval_score": 0.6225060780029367,
+        "score_kind": "reranked",
+        "rank": 4,
+        "assessment_fact_id": "evt_bb5dac4d6a8cc90c",
+        "retriever": "stage_5_hybrid_rerank",
+        "warnings": [],
+        "safety_flags": {
+          "mortality_only": false,
+          "not_allowed_as_primary": false,
+          "discouraged_as_primary": false,
+          "requires_more_specific_code": false,
+          "female_specific": false,
+          "male_specific": false
+        },
+        "provisional": true
+      },
+      {
+        "record_id": "icd10_vi:J04.2:row_4193",
+        "code": "J04.2",
+        "title": "Viêm thanh khí quản cấp tính",
+        "retrieval_score": 0.5607007159030425,
+        "score_kind": "reranked",
+        "rank": 5,
+        "assessment_fact_id": "evt_bb5dac4d6a8cc90c",
+        "retriever": "stage_5_hybrid_rerank",
+        "warnings": [],
+        "safety_flags": {
+          "mortality_only": false,
+          "not_allowed_as_primary": false,
+          "discouraged_as_primary": false,
+          "requires_more_specific_code": false,
+          "female_specific": false,
+          "male_specific": false
+        },
+        "provisional": true
+      },
+      {
+        "record_id": "icd10_vi:Q56.4:row_11008",
+        "code": "Q56.4",
+        "title": "Giới tính chưa định hình chính xác, không xác định",
+        "retrieval_score": 0.633876267330425,
+        "score_kind": "reranked",
+        "rank": 1,
+        "assessment_fact_id": "evt_de995b99e2613697",
+        "retriever": "stage_5_hybrid_rerank",
+        "warnings": [],
+        "safety_flags": {
+          "mortality_only": false,
+          "not_allowed_as_primary": false,
+          "discouraged_as_primary": false,
+          "requires_more_specific_code": false,
+          "female_specific": false,
+          "male_specific": false
+        },
+        "provisional": true
+      },
+      {
+        "record_id": "icd10_vi:U08.9:row_15744",
+        "code": "U08.9",
+        "title": "Tiền sử cá nhân mắc COVID-19, không xác định",
+        "retrieval_score": 0.46194079530401627,
+        "score_kind": "reranked",
+        "rank": 2,
+        "assessment_fact_id": "evt_de995b99e2613697",
+        "retriever": "stage_5_hybrid_rerank",
+        "warnings": [],
+        "safety_flags": {
+          "mortality_only": false,
+          "not_allowed_as_primary": false,
+          "discouraged_as_primary": false,
+          "requires_more_specific_code": false,
+          "female_specific": false,
+          "male_specific": false
+        },
+        "provisional": true
+      },
+      {
+        "record_id": "icd10_vi:U07.2:row_15742",
+        "code": "U07.2",
+        "title": "COVID-19, virus chưa được xác định",
+        "retrieval_score": 0.43909710332344576,
+        "score_kind": "reranked",
+        "rank": 3,
+        "assessment_fact_id": "evt_de995b99e2613697",
+        "retriever": "stage_5_hybrid_rerank",
+        "warnings": [
+          {
+            "code": "coding_instruction_review_required",
+            "message": "Cần kiểm tra hướng dẫn mã hóa bổ sung của catalog: Use this code when COVID-19 is diagnosed clinically or epidemiologically but laboratory testing is inconclusive or not available. Use additional code, if desired, to identify pneumonia or other manifestations"
+          }
+        ],
+        "safety_flags": {
+          "mortality_only": false,
+          "not_allowed_as_primary": false,
+          "discouraged_as_primary": false,
+          "requires_more_specific_code": false,
+          "female_specific": false,
+          "male_specific": false
+        },
+        "provisional": true
+      },
+      {
+        "record_id": "icd10_vi:Q56.3:row_11007",
+        "code": "Q56.3",
+        "title": "Hội chứng lưỡng giới giả, không xác định",
+        "retrieval_score": 0.3887488382794218,
+        "score_kind": "reranked",
+        "rank": 4,
+        "assessment_fact_id": "evt_de995b99e2613697",
+        "retriever": "stage_5_hybrid_rerank",
+        "warnings": [],
+        "safety_flags": {
+          "mortality_only": false,
+          "not_allowed_as_primary": false,
+          "discouraged_as_primary": false,
+          "requires_more_specific_code": false,
+          "female_specific": false,
+          "male_specific": false
+        },
+        "provisional": true
+      },
+      {
+        "record_id": "icd10_vi:R60.9:row_11549",
+        "code": "R60.9",
+        "title": "Phù, không xác định",
+        "retrieval_score": 0.3691946709513841,
+        "score_kind": "reranked",
+        "rank": 5,
+        "assessment_fact_id": "evt_de995b99e2613697",
+        "retriever": "stage_5_hybrid_rerank",
+        "warnings": [],
+        "safety_flags": {
+          "mortality_only": false,
+          "not_allowed_as_primary": false,
+          "discouraged_as_primary": false,
+          "requires_more_specific_code": false,
+          "female_specific": false,
+          "male_specific": false
+        },
+        "provisional": true
+      }
+    ],
+    "icd_retrieval_status": "matched",
+    "icd_retrieval_metadata": {
+      "requested_retriever": "stage_5_hybrid_rerank",
+      "effective_retriever": "stage_5_hybrid_rerank",
+      "dense_backend": "openrouter_bge_m3",
+      "catalog_id": "ICD-10-VI",
+      "catalog_record_count": 15843,
+      "error": null,
+      "abstention_reason": null,
+      "normalized_queries": {
+        "evt_bb5dac4d6a8cc90c": "nghi viêm phế quản cấp",
+        "evt_de995b99e2613697": "chưa xác nhận chắc chắn"
+      },
+      "query_strategy_by_assessment": {
+        "evt_bb5dac4d6a8cc90c": "deterministic_context",
+        "evt_de995b99e2613697": "concept_only"
+      },
+      "query_components_by_assessment": {
+        "evt_bb5dac4d6a8cc90c": {
+          "assessment_fact_id": "evt_bb5dac4d6a8cc90c",
+          "concept": "nghi viêm phế quản cấp",
+          "scoped_context": "nghi viêm phế quản cấp",
+          "validated_modifiers": [
+            {
+              "category": "acuity",
+              "quote": "cấp"
+            }
+          ],
+          "lexical_text": "nghi viêm phế quản cấp",
+          "dense_text": "nghi viêm phế quản cấp",
+          "rerank_text": "nghi viêm phế quản cấp cấp",
+          "strategy": "deterministic_context"
+        },
+        "evt_de995b99e2613697": {
+          "assessment_fact_id": "evt_de995b99e2613697",
+          "concept": "chưa xác nhận chắc chắn",
+          "scoped_context": "chưa xác nhận chắc chắn",
+          "validated_modifiers": [],
+          "lexical_text": "chưa xác nhận chắc chắn",
+          "dense_text": "chưa xác nhận chắc chắn",
+          "rerank_text": "chưa xác nhận chắc chắn",
+          "strategy": "concept_only"
+        }
+      },
+      "abstention_reasons_by_assessment": {},
+      "retrieved_codes_by_assessment": {
+        "evt_bb5dac4d6a8cc90c": [
+          "J21",
+          "J21.9",
+          "J20.9",
+          "J20.7",
+          "J40",
+          "J20.1",
+          "J46",
+          "J20",
+          "J20.2",
+          "J68.0",
+          "J20.5",
+          "J20.0",
+          "J20.6",
+          "J20.8",
+          "J20.4",
+          "J04.1",
+          "J21.0",
+          "J20.3",
+          "J13",
+          "J45.9",
+          "J42",
+          "J21.8",
+          "J21.1",
+          "J04.2",
+          "I26.0",
+          "J18.0",
+          "J41.8",
+          "J05.0",
+          "J44.8",
+          "A16.4",
+          "Z82.5",
+          "J14",
+          "J41.0",
+          "A36.2",
+          "J41.1",
+          "J15",
+          "J41",
+          "J67.4",
+          "I26.9",
+          "J45.0",
+          "J82",
+          "J43.1",
+          "J45",
+          "J04",
+          "J67.6",
+          "J45.8",
+          "J98.0",
+          "J47",
+          "J98.2",
+          "J45.1"
+        ],
+        "evt_de995b99e2613697": [
+          "Q56.4",
+          "Q56",
+          "U07.2",
+          "Z32.0",
+          "U08.9",
+          "T44.2",
+          "M00.87",
+          "M00.86",
+          "Z36.9",
+          "Z38.2",
+          "R40.2",
+          "R60.9",
+          "T20.4",
+          "E06.5",
+          "Z32.1",
+          "F60.8",
+          "Z38.5",
+          "T26.4",
+          "Z71.9",
+          "T50.8",
+          "Z29.9",
+          "Q56.3",
+          "Z51.3",
+          "J66.1",
+          "C80.0",
+          "Y56.4",
+          "Z53.9",
+          "Z91.6",
+          "L30.9",
+          "Y77.0",
+          "Z12.9",
+          "Z13.9",
+          "Z91.4",
+          "Y51.8",
+          "Z01.9",
+          "R44.3",
+          "R52.1",
+          "Q53.1",
+          "Z58.9",
+          "Q53.2",
+          "R57.9",
+          "Z00",
+          "Z63.9",
+          "L29.9",
+          "T60.1",
+          "L74.3",
+          "Y74.0",
+          "B34.9",
+          "E72.1",
+          "M06.19"
+        ]
+      },
+      "reranked_codes_by_assessment": {
+        "evt_bb5dac4d6a8cc90c": [
+          "J21",
+          "J20.9",
+          "J21.9",
+          "J04.1",
+          "J45.9",
+          "J04.2",
+          "J20.6",
+          "J20.7",
+          "J41.0",
+          "J41.1",
+          "J04",
+          "J20",
+          "J20.0",
+          "J20.3",
+          "J20.4",
+          "J41.8",
+          "J05.0",
+          "J20.1",
+          "J20.2",
+          "J45",
+          "J45.8",
+          "J45.1",
+          "J20.5",
+          "J21.0",
+          "J40",
+          "J47",
+          "J46",
+          "A16.4",
+          "J21.1",
+          "I26.0",
+          "I26.9",
+          "J42",
+          "J18.0",
+          "J68.0",
+          "A36.2",
+          "J98.2",
+          "J43.1",
+          "J45.0",
+          "J21.8",
+          "J20.8",
+          "J41",
+          "J13",
+          "J67.4",
+          "J98.0",
+          "J67.6",
+          "J14",
+          "J15",
+          "J44.8",
+          "J82",
+          "Z82.5"
+        ],
+        "evt_de995b99e2613697": [
+          "Q56.4",
+          "U08.9",
+          "Q56",
+          "U07.2",
+          "Q56.3",
+          "R60.9",
+          "Z36.9",
+          "Z38.2",
+          "Z32.0",
+          "Z71.9",
+          "R57.9",
+          "L29.9",
+          "Z38.5",
+          "L30.9",
+          "Z51.3",
+          "R44.3",
+          "Z29.9",
+          "L74.3",
+          "B34.9",
+          "T50.8",
+          "Z01.9",
+          "Z13.9",
+          "Z12.9",
+          "T26.4",
+          "Z58.9",
+          "Z63.9",
+          "M06.19",
+          "Y77.0",
+          "Z00",
+          "Y74.0",
+          "Q53.1",
+          "Q53.2",
+          "R52.1",
+          "E72.1",
+          "T60.1",
+          "T44.2",
+          "Z32.1",
+          "R40.2",
+          "F60.8",
+          "T20.4",
+          "C80.0",
+          "Z91.6",
+          "Z53.9",
+          "Z91.4",
+          "E06.5",
+          "J66.1",
+          "M00.86",
+          "M00.87",
+          "Y51.8",
+          "Y56.4"
+        ]
+      },
+      "llm_query_fallback_used": false,
+      "llm_query_fallback_error": null,
+      "dense_model_identifier": "baai/bge-m3",
+      "dense_view_schema_version": "icd-multiview-v1"
+    },
+    "review_package": {
+      "workflow_run_id": "manual-eval-02_working_diagnosis",
+      "clinical_fact_ids": [
+        "evt_7a8f16bfeec941b2",
+        "evt_bf7f999757819f1f",
+        "evt_ad3bf43066615d7f",
+        "evt_c0ca957f157dc969",
+        "evt_f63304128a82538f",
+        "evt_3c48df366666ff8c",
+        "evt_bb5dac4d6a8cc90c",
+        "evt_de995b99e2613697",
+        "evt_478c0de183df4b6b",
+        "evt_e540935ed02c0d20",
+        "evt_c5fd37969c4222cc"
+      ],
+      "extraction_status": "success",
+      "event_extraction_issues": [],
+      "review_candidates": [],
+      "missing_field_warnings": [
+        {
+          "field": "allergy",
+          "severity": "warning",
+          "required_source": "any",
+          "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'allergy'.",
+          "question_hint": "Vui lòng xác nhận thông tin dị ứng nếu có."
+        }
+      ],
+      "soap_output": {
+        "subjective": [
+          {
+            "text": "ho có đờm vàng hai ngày",
+            "fact_ids": [
+              "evt_7a8f16bfeec941b2"
+            ]
+          },
+          {
+            "text": "mệt hai ngày",
+            "fact_ids": [
+              "evt_bf7f999757819f1f"
+            ]
+          },
+          {
+            "text": "chưa rõ mình có dị ứng thuốc hay không",
+            "fact_ids": [
+              "evt_ad3bf43066615d7f"
+            ]
+          },
+          {
+            "text": "hiện không dùng thuốc",
+            "fact_ids": [
+              "evt_c0ca957f157dc969"
+            ]
+          }
+        ],
+        "objective": [
+          {
+            "text": "Nhiệt độ 37,8 độ C",
+            "fact_ids": [
+              "evt_f63304128a82538f"
+            ]
+          },
+          {
+            "text": "nghe phổi có ran rít nhẹ",
+            "fact_ids": [
+              "evt_3c48df366666ff8c"
+            ]
+          }
+        ],
+        "assessment": [
+          {
+            "text": "nghi viêm phế quản cấp",
+            "fact_ids": [
+              "evt_bb5dac4d6a8cc90c"
+            ]
+          },
+          {
+            "text": "chưa xác nhận chắc chắn",
+            "fact_ids": [
+              "evt_de995b99e2613697"
+            ]
+          }
+        ],
+        "plan": [
+          {
+            "text": "làm công thức máu",
+            "fact_ids": [
+              "evt_478c0de183df4b6b"
+            ]
+          },
+          {
+            "text": "theo dõi nhiệt độ",
+            "fact_ids": [
+              "evt_e540935ed02c0d20"
+            ]
+          },
+          {
+            "text": "tái khám khi có kết quả",
+            "fact_ids": [
+              "evt_c5fd37969c4222cc"
+            ]
+          }
+        ],
+        "disclaimer": "Bản nháp SOAP được sắp xếp trực tiếp từ các sự kiện đã kiểm chứng; bác sĩ phải kiểm tra và xác nhận trước khi sử dụng.",
+        "template_id": "general_outpatient_soap_v2",
+        "template_version": "2.0.0",
+        "generation_mode": "deterministic",
+        "render_warnings": []
+      },
+      "icd_eligibility": {
+        "status": "eligible",
+        "assessments": [
+          {
+            "status": "eligible",
+            "assessment_fact_id": "evt_bb5dac4d6a8cc90c",
+            "assessment_type": "working_diagnosis",
+            "query_concept": "nghi viêm phế quản cấp",
+            "warning": "Chẩn đoán làm việc chỉ là tạm thời và cần bác sĩ xác nhận.",
+            "reason": "Assessment dạng chẩn đoán làm việc đủ điều kiện tra cứu tạm thời."
+          },
+          {
+            "status": "eligible",
+            "assessment_fact_id": "evt_de995b99e2613697",
+            "assessment_type": "working_diagnosis",
+            "query_concept": "chưa xác nhận chắc chắn",
+            "warning": "Chẩn đoán làm việc chỉ là tạm thời và cần bác sĩ xác nhận.",
+            "reason": "Assessment dạng chẩn đoán làm việc đủ điều kiện tra cứu tạm thời."
+          }
+        ]
+      },
+      "icd_suggestions": [
+        {
+          "record_id": "icd10_vi:J20.9:row_4255",
+          "code": "J20.9",
+          "title": "Viêm phế quản cấp tính, không xác định",
+          "retrieval_score": 0.9444938298937633,
+          "score_kind": "reranked",
+          "rank": 1,
+          "assessment_fact_id": "evt_bb5dac4d6a8cc90c",
+          "retriever": "stage_5_hybrid_rerank",
+          "warnings": [],
+          "safety_flags": {
+            "mortality_only": false,
+            "not_allowed_as_primary": false,
+            "discouraged_as_primary": false,
+            "requires_more_specific_code": false,
+            "female_specific": false,
+            "male_specific": false
+          },
+          "provisional": true
+        },
+        {
+          "record_id": "icd10_vi:J21.9:row_4260",
+          "code": "J21.9",
+          "title": "Viêm tiểu phế quản cấp tính, không xác định",
+          "retrieval_score": 0.9340587748738611,
+          "score_kind": "reranked",
+          "rank": 2,
+          "assessment_fact_id": "evt_bb5dac4d6a8cc90c",
+          "retriever": "stage_5_hybrid_rerank",
+          "warnings": [],
+          "safety_flags": {
+            "mortality_only": false,
+            "not_allowed_as_primary": false,
+            "discouraged_as_primary": false,
+            "requires_more_specific_code": false,
+            "female_specific": false,
+            "male_specific": false
+          },
+          "provisional": true
+        },
+        {
+          "record_id": "icd10_vi:J04.1:row_4192",
+          "code": "J04.1",
+          "title": "Viêm khí quản cấp tính",
+          "retrieval_score": 0.6308148375863795,
+          "score_kind": "reranked",
+          "rank": 3,
+          "assessment_fact_id": "evt_bb5dac4d6a8cc90c",
+          "retriever": "stage_5_hybrid_rerank",
+          "warnings": [],
+          "safety_flags": {
+            "mortality_only": false,
+            "not_allowed_as_primary": false,
+            "discouraged_as_primary": false,
+            "requires_more_specific_code": false,
+            "female_specific": false,
+            "male_specific": false
+          },
+          "provisional": true
+        },
+        {
+          "record_id": "icd10_vi:J45.9:row_4339",
+          "code": "J45.9",
+          "title": "Hen phế quản [hen suyễn] [hen], không xác định",
+          "retrieval_score": 0.6225060780029367,
+          "score_kind": "reranked",
+          "rank": 4,
+          "assessment_fact_id": "evt_bb5dac4d6a8cc90c",
+          "retriever": "stage_5_hybrid_rerank",
+          "warnings": [],
+          "safety_flags": {
+            "mortality_only": false,
+            "not_allowed_as_primary": false,
+            "discouraged_as_primary": false,
+            "requires_more_specific_code": false,
+            "female_specific": false,
+            "male_specific": false
+          },
+          "provisional": true
+        },
+        {
+          "record_id": "icd10_vi:J04.2:row_4193",
+          "code": "J04.2",
+          "title": "Viêm thanh khí quản cấp tính",
+          "retrieval_score": 0.5607007159030425,
+          "score_kind": "reranked",
+          "rank": 5,
+          "assessment_fact_id": "evt_bb5dac4d6a8cc90c",
+          "retriever": "stage_5_hybrid_rerank",
+          "warnings": [],
+          "safety_flags": {
+            "mortality_only": false,
+            "not_allowed_as_primary": false,
+            "discouraged_as_primary": false,
+            "requires_more_specific_code": false,
+            "female_specific": false,
+            "male_specific": false
+          },
+          "provisional": true
+        },
+        {
+          "record_id": "icd10_vi:Q56.4:row_11008",
+          "code": "Q56.4",
+          "title": "Giới tính chưa định hình chính xác, không xác định",
+          "retrieval_score": 0.633876267330425,
+          "score_kind": "reranked",
+          "rank": 1,
+          "assessment_fact_id": "evt_de995b99e2613697",
+          "retriever": "stage_5_hybrid_rerank",
+          "warnings": [],
+          "safety_flags": {
+            "mortality_only": false,
+            "not_allowed_as_primary": false,
+            "discouraged_as_primary": false,
+            "requires_more_specific_code": false,
+            "female_specific": false,
+            "male_specific": false
+          },
+          "provisional": true
+        },
+        {
+          "record_id": "icd10_vi:U08.9:row_15744",
+          "code": "U08.9",
+          "title": "Tiền sử cá nhân mắc COVID-19, không xác định",
+          "retrieval_score": 0.46194079530401627,
+          "score_kind": "reranked",
+          "rank": 2,
+          "assessment_fact_id": "evt_de995b99e2613697",
+          "retriever": "stage_5_hybrid_rerank",
+          "warnings": [],
+          "safety_flags": {
+            "mortality_only": false,
+            "not_allowed_as_primary": false,
+            "discouraged_as_primary": false,
+            "requires_more_specific_code": false,
+            "female_specific": false,
+            "male_specific": false
+          },
+          "provisional": true
+        },
+        {
+          "record_id": "icd10_vi:U07.2:row_15742",
+          "code": "U07.2",
+          "title": "COVID-19, virus chưa được xác định",
+          "retrieval_score": 0.43909710332344576,
+          "score_kind": "reranked",
+          "rank": 3,
+          "assessment_fact_id": "evt_de995b99e2613697",
+          "retriever": "stage_5_hybrid_rerank",
+          "warnings": [
+            {
+              "code": "coding_instruction_review_required",
+              "message": "Cần kiểm tra hướng dẫn mã hóa bổ sung của catalog: Use this code when COVID-19 is diagnosed clinically or epidemiologically but laboratory testing is inconclusive or not available. Use additional code, if desired, to identify pneumonia or other manifestations"
+            }
+          ],
+          "safety_flags": {
+            "mortality_only": false,
+            "not_allowed_as_primary": false,
+            "discouraged_as_primary": false,
+            "requires_more_specific_code": false,
+            "female_specific": false,
+            "male_specific": false
+          },
+          "provisional": true
+        },
+        {
+          "record_id": "icd10_vi:Q56.3:row_11007",
+          "code": "Q56.3",
+          "title": "Hội chứng lưỡng giới giả, không xác định",
+          "retrieval_score": 0.3887488382794218,
+          "score_kind": "reranked",
+          "rank": 4,
+          "assessment_fact_id": "evt_de995b99e2613697",
+          "retriever": "stage_5_hybrid_rerank",
+          "warnings": [],
+          "safety_flags": {
+            "mortality_only": false,
+            "not_allowed_as_primary": false,
+            "discouraged_as_primary": false,
+            "requires_more_specific_code": false,
+            "female_specific": false,
+            "male_specific": false
+          },
+          "provisional": true
+        },
+        {
+          "record_id": "icd10_vi:R60.9:row_11549",
+          "code": "R60.9",
+          "title": "Phù, không xác định",
+          "retrieval_score": 0.3691946709513841,
+          "score_kind": "reranked",
+          "rank": 5,
+          "assessment_fact_id": "evt_de995b99e2613697",
+          "retriever": "stage_5_hybrid_rerank",
+          "warnings": [],
+          "safety_flags": {
+            "mortality_only": false,
+            "not_allowed_as_primary": false,
+            "discouraged_as_primary": false,
+            "requires_more_specific_code": false,
+            "female_specific": false,
+            "male_specific": false
+          },
+          "provisional": true
+        }
+      ],
+      "icd_retrieval_status": "matched",
+      "icd_retrieval_metadata": {
+        "requested_retriever": "stage_5_hybrid_rerank",
+        "effective_retriever": "stage_5_hybrid_rerank",
+        "dense_backend": "openrouter_bge_m3",
+        "catalog_id": "ICD-10-VI",
+        "catalog_record_count": 15843,
+        "error": null,
+        "abstention_reason": null,
+        "normalized_queries": {
+          "evt_bb5dac4d6a8cc90c": "nghi viêm phế quản cấp",
+          "evt_de995b99e2613697": "chưa xác nhận chắc chắn"
+        },
+        "query_strategy_by_assessment": {
+          "evt_bb5dac4d6a8cc90c": "deterministic_context",
+          "evt_de995b99e2613697": "concept_only"
+        },
+        "query_components_by_assessment": {
+          "evt_bb5dac4d6a8cc90c": {
+            "assessment_fact_id": "evt_bb5dac4d6a8cc90c",
+            "concept": "nghi viêm phế quản cấp",
+            "scoped_context": "nghi viêm phế quản cấp",
+            "validated_modifiers": [
+              {
+                "category": "acuity",
+                "quote": "cấp"
+              }
+            ],
+            "lexical_text": "nghi viêm phế quản cấp",
+            "dense_text": "nghi viêm phế quản cấp",
+            "rerank_text": "nghi viêm phế quản cấp cấp",
+            "strategy": "deterministic_context"
+          },
+          "evt_de995b99e2613697": {
+            "assessment_fact_id": "evt_de995b99e2613697",
+            "concept": "chưa xác nhận chắc chắn",
+            "scoped_context": "chưa xác nhận chắc chắn",
+            "validated_modifiers": [],
+            "lexical_text": "chưa xác nhận chắc chắn",
+            "dense_text": "chưa xác nhận chắc chắn",
+            "rerank_text": "chưa xác nhận chắc chắn",
+            "strategy": "concept_only"
+          }
+        },
+        "abstention_reasons_by_assessment": {},
+        "retrieved_codes_by_assessment": {
+          "evt_bb5dac4d6a8cc90c": [
+            "J21",
+            "J21.9",
+            "J20.9",
+            "J20.7",
+            "J40",
+            "J20.1",
+            "J46",
+            "J20",
+            "J20.2",
+            "J68.0",
+            "J20.5",
+            "J20.0",
+            "J20.6",
+            "J20.8",
+            "J20.4",
+            "J04.1",
+            "J21.0",
+            "J20.3",
+            "J13",
+            "J45.9",
+            "J42",
+            "J21.8",
+            "J21.1",
+            "J04.2",
+            "I26.0",
+            "J18.0",
+            "J41.8",
+            "J05.0",
+            "J44.8",
+            "A16.4",
+            "Z82.5",
+            "J14",
+            "J41.0",
+            "A36.2",
+            "J41.1",
+            "J15",
+            "J41",
+            "J67.4",
+            "I26.9",
+            "J45.0",
+            "J82",
+            "J43.1",
+            "J45",
+            "J04",
+            "J67.6",
+            "J45.8",
+            "J98.0",
+            "J47",
+            "J98.2",
+            "J45.1"
+          ],
+          "evt_de995b99e2613697": [
+            "Q56.4",
+            "Q56",
+            "U07.2",
+            "Z32.0",
+            "U08.9",
+            "T44.2",
+            "M00.87",
+            "M00.86",
+            "Z36.9",
+            "Z38.2",
+            "R40.2",
+            "R60.9",
+            "T20.4",
+            "E06.5",
+            "Z32.1",
+            "F60.8",
+            "Z38.5",
+            "T26.4",
+            "Z71.9",
+            "T50.8",
+            "Z29.9",
+            "Q56.3",
+            "Z51.3",
+            "J66.1",
+            "C80.0",
+            "Y56.4",
+            "Z53.9",
+            "Z91.6",
+            "L30.9",
+            "Y77.0",
+            "Z12.9",
+            "Z13.9",
+            "Z91.4",
+            "Y51.8",
+            "Z01.9",
+            "R44.3",
+            "R52.1",
+            "Q53.1",
+            "Z58.9",
+            "Q53.2",
+            "R57.9",
+            "Z00",
+            "Z63.9",
+            "L29.9",
+            "T60.1",
+            "L74.3",
+            "Y74.0",
+            "B34.9",
+            "E72.1",
+            "M06.19"
+          ]
+        },
+        "reranked_codes_by_assessment": {
+          "evt_bb5dac4d6a8cc90c": [
+            "J21",
+            "J20.9",
+            "J21.9",
+            "J04.1",
+            "J45.9",
+            "J04.2",
+            "J20.6",
+            "J20.7",
+            "J41.0",
+            "J41.1",
+            "J04",
+            "J20",
+            "J20.0",
+            "J20.3",
+            "J20.4",
+            "J41.8",
+            "J05.0",
+            "J20.1",
+            "J20.2",
+            "J45",
+            "J45.8",
+            "J45.1",
+            "J20.5",
+            "J21.0",
+            "J40",
+            "J47",
+            "J46",
+            "A16.4",
+            "J21.1",
+            "I26.0",
+            "I26.9",
+            "J42",
+            "J18.0",
+            "J68.0",
+            "A36.2",
+            "J98.2",
+            "J43.1",
+            "J45.0",
+            "J21.8",
+            "J20.8",
+            "J41",
+            "J13",
+            "J67.4",
+            "J98.0",
+            "J67.6",
+            "J14",
+            "J15",
+            "J44.8",
+            "J82",
+            "Z82.5"
+          ],
+          "evt_de995b99e2613697": [
+            "Q56.4",
+            "U08.9",
+            "Q56",
+            "U07.2",
+            "Q56.3",
+            "R60.9",
+            "Z36.9",
+            "Z38.2",
+            "Z32.0",
+            "Z71.9",
+            "R57.9",
+            "L29.9",
+            "Z38.5",
+            "L30.9",
+            "Z51.3",
+            "R44.3",
+            "Z29.9",
+            "L74.3",
+            "B34.9",
+            "T50.8",
+            "Z01.9",
+            "Z13.9",
+            "Z12.9",
+            "T26.4",
+            "Z58.9",
+            "Z63.9",
+            "M06.19",
+            "Y77.0",
+            "Z00",
+            "Y74.0",
+            "Q53.1",
+            "Q53.2",
+            "R52.1",
+            "E72.1",
+            "T60.1",
+            "T44.2",
+            "Z32.1",
+            "R40.2",
+            "F60.8",
+            "T20.4",
+            "C80.0",
+            "Z91.6",
+            "Z53.9",
+            "Z91.4",
+            "E06.5",
+            "J66.1",
+            "M00.86",
+            "M00.87",
+            "Y51.8",
+            "Y56.4"
+          ]
+        },
+        "llm_query_fallback_used": false,
+        "llm_query_fallback_error": null,
+        "dense_model_identifier": "baai/bge-m3",
+        "dense_view_schema_version": "icd-multiview-v1"
+      },
+      "review_warnings": [
+        {
+          "code": "missing_field_warning",
+          "message": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'allergy'.",
+          "field": "allergy",
+          "assessment_fact_id": null
+        },
+        {
+          "code": "working_diagnosis_provisional",
+          "message": "Chẩn đoán làm việc chỉ là tạm thời và cần bác sĩ xác nhận.",
+          "field": null,
+          "assessment_fact_id": "evt_bb5dac4d6a8cc90c"
+        },
+        {
+          "code": "working_diagnosis_provisional",
+          "message": "Chẩn đoán làm việc chỉ là tạm thời và cần bác sĩ xác nhận.",
+          "field": null,
+          "assessment_fact_id": "evt_de995b99e2613697"
+        }
+      ],
+      "status": "pending_review"
+    },
+    "completeness_output": {
+      "missing_fields": [
+        {
+          "field": "allergy",
+          "severity": "warning",
+          "required_source": "any",
+          "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'allergy'.",
+          "question_hint": "Vui lòng xác nhận thông tin dị ứng nếu có."
+        }
+      ],
+      "actionable_review_items": [],
+      "missing_field_diagnostics": [
+        {
+          "field": "allergy",
+          "reason": "not_mentioned",
+          "related_issues": []
+        }
+      ],
+      "has_blocking_missing_fields": false,
+      "has_blocking_review_items": false,
+      "ready_for_generation": true,
+      "schema_version": "2.0"
+    },
+    "missing_fields": [
+      {
+        "field": "allergy",
+        "severity": "warning",
+        "required_source": "any",
+        "reason": "Không có sự kiện lâm sàng đã chấp nhận nào ghi nhận trường 'allergy'.",
+        "question_hint": "Vui lòng xác nhận thông tin dị ứng nếu có."
+      }
+    ],
+    "has_blocking_missing_fields": false,
+    "actionable_review_items": [],
+    "has_blocking_review_items": false,
+    "actionable_review_round": 0,
+    "max_actionable_review_rounds": 2,
+    "actionable_review_history": [],
+    "resolved_actionable_review_keys": [],
+    "ready_for_generation": true,
+    "clarification_questions": [],
+    "missing_field_diagnostics": [
+      {
+        "field": "allergy",
+        "reason": "not_mentioned",
+        "related_issues": []
+      }
+    ],
+    "clarification_round": 0,
+    "max_clarification_rounds": 2,
+    "clarification_history": [],
+    "workflow_status": "pending_review",
+    "errors": []
+  }
+}

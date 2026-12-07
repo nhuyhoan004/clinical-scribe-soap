@@ -1,0 +1,21 @@
+# Build context của service `frontend` (Compose dùng `context: ./frontend`).
+#
+# Thiếu file này thì `COPY . .` ở tầng builder gửi 365MB `node_modules` + 92MB
+# `.next` của máy dev sang daemon, rồi còn ghi đè lên đúng `node_modules` mà tầng
+# `deps` vừa cài bằng `npm ci` — vừa chậm vừa sai (module build trên macOS đè lên
+# module build cho Linux).
+node_modules
+.next
+out
+
+# Bản build đã có sẵn cấu hình riêng; những file này không tham gia `next build`.
+Dockerfile
+.dockerignore
+README.md
+vercel.json
+
+.env
+.env.local
+.env.production
+.DS_Store
+npm-debug.log*

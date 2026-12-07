@@ -1,0 +1,82 @@
+# Core
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+pydantic>=2.10.0
+pydantic-settings>=2.7.0
+python-dotenv>=1.0.0
+PyYAML>=6.0.0
+# src/main.py import o cap module de expose /metrics cho Prometheus (may DevOps
+# scrape cong 8000 — xem deploy/devops/prometheus/prometheus.yml). Thieu dong
+# nay thi `import src.main` chet ngay: pytest khong collect duoc test nao va
+# container backend crash luc khoi dong.
+prometheus-fastapi-instrumentator>=7.0.0
+
+# AI / LangChain
+langchain>=0.3.0
+langchain-openai>=0.3.0
+langgraph>=1.2.0,<2.0.0
+langgraph-checkpoint>=4.1.0,<5.0.0
+openai>=2.6.0,<3.0.0
+google-genai>=1.0.0
+
+# Speech-to-text worker. Gemini owns final ASR + diarization remotely; local
+# dependencies only normalize uploaded audio onto one canonical PCM clock.
+soundfile>=0.13.1,<1.0.0
+scipy>=1.14.0,<2.0.0
+imageio-ffmpeg>=0.6.0,<1.0.0
+
+# ICD hybrid retrieval
+numpy>=1.26.0,<3.0.0
+# `sentence-transformers` and its local Torch runtime are intentionally
+# separate in requirements-dense-local.txt and are not in production.
+
+# Auth (BL-004)
+PyJWT>=2.10.0
+bcrypt>=4.2.0
+email-validator>=2.2.0
+
+# Ghim vì lý do vận hành, không phải vì tính năng (phát hiện khi làm BL-005):
+# wheel **aarch64** của cryptography 50.0.0 chết ngay lúc nạp module với SIGILL
+# (exit 132) trong container. `google-genai` kéo nó vào qua `google-auth`, và
+# PyJWT lại thử import cryptography để hỗ trợ RSA -> `import jwt` chết theo,
+# nghĩa là backend không khởi động nổi trong Docker trên máy Apple Silicon.
+# Đã đo trên arm64: 47.0.0 / 48.0.0 / 49.0.0 / 50.0.0 đều crash, 46.0.3 và
+# 45.0.7 / 44.0.2 chạy bình thường -> ranh giới là 47.0.0;
+# amd64 (kiến trúc của Render) thì 50.0.0 KHÔNG lỗi — đây là vấn đề của môi
+# trường dev, không phải của production. Ghim để dev và production dùng chung
+# một phiên bản. Bỏ ghim khi upstream sửa và đã kiểm lại trên cả hai kiến trúc.
+cryptography>=44.0.0,<47
+
+# Upload transcript dạng tệp (BL-012)
+# python-multipart: FastAPI cần nó để đọc multipart/form-data; thiếu là route
+# upload trả 500 ngay lúc nhận request chứ không phải lúc parse tệp.
+python-multipart>=0.0.20
+# python-docx đọc .docx bằng cách giải nén XML, KHÔNG chạy macro và không render
+# gì cả — đúng thứ cần cho việc chỉ lấy chữ ra khỏi tệp bệnh nhân gửi tới.
+python-docx>=1.1.0
+
+# Export signed clinical notes as self-contained PDF documents.
+reportlab>=4.2.0,<5.0.0
+# Structural assertions for generated PDFs in the test suite.
+pypdf>=5.0.0,<7.0.0
+
+# Database and migrations
+SQLAlchemy>=2.0.0
+alembic>=1.14.0
+psycopg[binary]>=3.2.0
+pgvector>=0.3.6,<1.0.0
+
+# Vector Store (uncomment as needed)
+# chromadb>=0.5.0
+
+# Dev tools
+# ruff GHIM CHINH XAC, khong dung `>=`. Day la cong cu duy nhat trong tep nay ma
+# ket qua cua no la mot cong tac PASS/FAIL cua CI, chu khong phai mot API duoc goi
+# tu code. Voi `ruff>=0.8.0`, moi build cai ban moi nhat: mot ban ruff moi them
+# rule vao "E,F,I,N,W,UP" hoac doi cach `ruff format` ngat dong la main do ngay
+# lap tuc — khong ai sua gi ca, va lan build truoc do van xanh. Nang phien ban
+# la mot commit rieng, co chu dich, chay `make check` truoc khi merge.
+ruff==0.16.0
+pytest>=8.0.0
+pytest-asyncio>=0.24.0
+httpx>=0.28.0

@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.0",
+  "template_id": "respiratory",
+  "display_name": "Hô hấp",
+  "version": "2.0.0",
+  "language": "vi-VN",
+  "use_when": "Ho, khó thở, đau ngực kiểu màng phổi, khò khè hoặc theo dõi hen, COPD hay bệnh phổi.",
+  "sections": {
+    "subjective": {
+      "title": "S - Subjective",
+      "category_order": [
+        "chief_complaint",
+        "symptom",
+        "duration",
+        "past_medical_history",
+        "medication",
+        "allergy",
+        "social_history",
+        "other"
+      ],
+      "required_fields": [
+        "Lý do khám",
+        "Ho và đờm: thời gian, màu, lượng, ho máu",
+        "Khó thở: khởi phát, gắng sức, mức ảnh hưởng",
+        "Khò khè, đau ngực và sốt",
+        "Tiếp xúc lây nhiễm, hút thuốc và phơi nhiễm nghề nghiệp",
+        "Tiền sử hen, COPD hoặc lao",
+        "Thuốc hít, kỹ thuật và tuân thủ",
+        "Dị ứng"
+      ],
+      "instructions": [
+        "Nêu rõ triệu chứng âm tính chỉ khi nguồn cho biết đã hỏi.",
+        "Ghi mức ảnh hưởng chức năng bằng lời bệnh nhân."
+      ]
+    },
+    "objective": {
+      "title": "O - Objective",
+      "category_order": [
+        "vital_sign",
+        "physical_exam",
+        "lab_result"
+      ],
+      "required_fields": [
+        "Dấu hiệu sinh tồn và SpO2, ghi khí phòng hoặc mức oxy hỗ trợ",
+        "Công thở và khả năng nói",
+        "Khám phổi và tím",
+        "Peak flow hoặc hô hấp ký nếu có",
+        "Xét nghiệm, X-quang hoặc CT đã có"
+      ],
+      "instructions": [
+        "Không suy diễn SpO2 khí phòng nếu bệnh nhân đang nhận oxy.",
+        "Chỉ mô tả ran hoặc giảm thông khí khi có dữ kiện khám."
+      ]
+    },
+    "assessment": {
+      "title": "A - Assessment",
+      "category_order": [
+        "assessment"
+      ],
+      "required_fields": [
+        "Vấn đề hô hấp theo ưu tiên và mức độ nặng",
+        "Bằng chứng chính",
+        "Chẩn đoán phân biệt",
+        "Nguy cơ suy hô hấp, viêm phổi, thuyên tắc phổi hoặc ho ra máu khi liên quan"
+      ],
+      "instructions": [
+        "Chỉ ghi chẩn đoán, mức độ nặng hoặc dữ liệu phân tầng bác sĩ đã nêu trong fact nguồn.",
+        "Không tự loại trừ hoặc thêm nguyên nhân nguy hiểm từ triệu chứng và dữ liệu thiếu."
+      ]
+    },
+    "plan": {
+      "title": "P - Plan",
+      "category_order": [
+        "investigation",
+        "plan"
+      ],
+      "required_fields": [
+        "Mức độ chăm sóc",
+        "Thăm dò",
+        "Điều trị đã nêu và kỹ thuật dùng thuốc hít",
+        "Kiểm soát phơi nhiễm",
+        "Dấu hiệu cấp cứu",
+        "Thời điểm đánh giá lại"
+      ],
+      "instructions": [
+        "Chỉ ghi thăm dò, thuốc, kỹ thuật hít, kiểm soát phơi nhiễm và theo dõi bác sĩ đã nêu trong fact nguồn.",
+        "Không tự bổ sung thuốc, liều, lời khuyên, dấu hiệu cấp cứu hoặc mốc đánh giá lại."
+      ]
+    }
+  },
+  "missing_data_policy": [
+    "Bỏ qua SpO2, nhịp thở, mức oxy hỗ trợ, công thở và trường khác nếu không có fact nguồn.",
+    "Chỉ ghi trạng thái chưa đo, chưa có kết quả hoặc phủ định khi nguồn nêu rõ.",
+    "Không tự tạo chẩn đoán, liều thuốc hít, peak flow, kết quả hình ảnh, tư vấn hoặc kế hoạch."
+  ],
+  "few_shot_examples": [
+    {
+      "example_id": "respiratory_001",
+      "input": "Bác sĩ: Chị đến khám vì triệu chứng gì?\nBệnh nhân: Tôi ho khan và khò khè bốn ngày, ho tăng về đêm sau khi dọn phòng nhiều bụi. Tôi hơi khó thở khi leo hai tầng cầu thang.\nBác sĩ: Có sốt, đau ngực, ho ra máu hoặc đờm không?\nBệnh nhân: Không có.\nBác sĩ: Chị có bệnh phổi, hút thuốc, tiếp xúc lao hoặc dị ứng gì không?\nBệnh nhân: Tôi bị hen từ nhỏ, năm năm nay không nhập viện, không hút thuốc, không tiếp xúc người mắc lao. Bụi nhà làm tôi hắt hơi nhưng tôi chưa ghi nhận dị ứng thuốc.\nBác sĩ: Chị đang dùng thuốc gì?\nBệnh nhân: Tôi dùng bình salbutamol hai lần trong bốn ngày nhưng không nhớ hàm lượng hay số nhát.\nBác sĩ: Mạch 92 lần/phút, huyết áp 118/76 mmHg, nhiệt độ 36,8 °C, nhịp thở 19 lần/phút, SpO2 97% khí phòng. Chị nói được câu dài, không co kéo. Phổi có ran rít nhẹ cuối thì thở ra, không ran ẩm. Chưa đo peak flow và chưa có xét nghiệm hay hình ảnh.\nBác sĩ: Đánh giá của tôi là đợt tăng triệu chứng hen. Kế hoạch là đo peak flow và kiểm tra loại bình, hàm lượng cùng số nhát salbutamol đã dùng.",
+      "output": {
+        "subjective": "Ho khan và khò khè bốn ngày, ho tăng về đêm sau khi dọn phòng nhiều bụi; hơi khó thở khi leo hai tầng cầu thang. Không sốt, đau ngực, ho ra máu hoặc đờm. Hen từ nhỏ, năm năm nay không nhập viện; không hút thuốc, không tiếp xúc người mắc lao. Bụi nhà gây hắt hơi; chưa ghi nhận dị ứng thuốc. Đã dùng bình salbutamol hai lần trong bốn ngày nhưng không nhớ hàm lượng hay số nhát.",
+        "objective": "Mạch 92 lần/phút, huyết áp 118/76 mmHg, nhiệt độ 36,8 °C, nhịp thở 19 lần/phút, SpO2 97% khí phòng. Nói được câu dài, không co kéo. Phổi có ran rít nhẹ cuối thì thở ra, không ran ẩm. Chưa đo peak flow và chưa có xét nghiệm hay hình ảnh.",
+        "assessment": "Đợt tăng triệu chứng hen.",
+        "plan": "Đo peak flow và kiểm tra loại bình, hàm lượng cùng số nhát salbutamol đã dùng."
+      }
+    }
+  ],
+  "source_references": [
+    "https://www.ncbi.nlm.nih.gov/books/NBK482263/",
+    "https://www.aafp.org/fpm/blogs/quick-tips/documentation_tips"
+  ]
+}

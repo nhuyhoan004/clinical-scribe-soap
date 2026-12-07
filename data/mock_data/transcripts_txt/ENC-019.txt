@@ -1,0 +1,34 @@
+Bác sĩ: Chào bác. Tôi xin xác nhận bác là Dương Văn Tài, 66 tuổi, đúng không ạ?
+Bệnh nhân: Vâng, đúng rồi bác sĩ.
+Bác sĩ: Hôm nay bác thấy trong người thế nào?
+Bệnh nhân: Tôi đến khám vì mệt mỏi kèm tăng cân nhanh.
+Bác sĩ: Tình trạng mệt mỏi kèm tăng cân nhanh bắt đầu từ bao giờ?
+Bệnh nhân: Tôi bị khoảng hai tuần nay rồi bác sĩ.
+Bác sĩ: Trong thời gian đó, triệu chứng ảnh hưởng đến sinh hoạt và giấc ngủ của bác ra sao?
+Bệnh nhân: Ở mức vừa phải, có ảnh hưởng chút ít đến công việc.
+Bác sĩ: Trong hai tuần vừa rồi bác tăng khoảng bao nhiêu cân?
+Bệnh nhân: Tôi tăng gần ba cân dù chế độ ăn không thay đổi.
+Bác sĩ: Bác có thấy sợ lạnh, da khô hoặc hay buồn ngủ hơn trước không?
+Bệnh nhân: Tôi hay lạnh và buồn ngủ hơn, da cũng khô hơn trước.
+Bác sĩ: Việc đại tiện gần đây có thay đổi không?
+Bệnh nhân: Tôi hơi táo bón.
+Bác sĩ: Bác có thấy chân phù hoặc khó thở không?
+Bệnh nhân: Không, tôi không thấy phù hay khó thở.
+Bác sĩ: Tôi đã nắm được các triệu chứng hiện tại. Trước đây bác đã được chẩn đoán bệnh nền nào chưa?
+Bệnh nhân: Tôi bị tiểu đường type 2; gia đình tôi có người mắc bệnh tim mạch.
+Bác sĩ: Hiện bác đang dùng những thuốc gì, kể cả thuốc uống không thường xuyên?
+Bệnh nhân: Tôi có dùng metformin để kiểm soát đường huyết.
+Bác sĩ: Bác từng dị ứng với thuốc hoặc thức ăn nào chưa?
+Bệnh nhân: Tôi có dị ứng với penicillin, uống vào bị nổi mẩn.
+Bác sĩ: Tôi hỏi thêm về thói quen nhé: bác có hút thuốc hoặc uống rượu bia không?
+Bệnh nhân: Trước đây tôi hút thuốc nhưng đã bỏ được hai năm nay.
+Bác sĩ: Cảm ơn bác. Bây giờ tôi đo huyết áp và các chỉ số sinh hiệu nhé.
+Bác sĩ: Kết quả hiện tại là huyết áp 148 trên 85, mạch 98 lần một phút, nhiệt độ 37.4 độ C, độ bão hòa oxy 97 phần trăm.
+Bác sĩ: Tiếp theo, tôi sẽ khám tuyến giáp và kiểm tra tuần hoàn ngoại biên cho bác.
+Bác sĩ: Tôi khám thấy thể trạng thừa cân, không phù, mạch ngoại biên bắt rõ.
+Bác sĩ: Những biểu hiện này có thể liên quan đến đường huyết hoặc chức năng tuyến giáp. Tôi sẽ cho bác kiểm tra đường huyết, HbA1c và các xét nghiệm chức năng tuyến giáp.
+Bệnh nhân: Vâng. Những xét nghiệm này có cần nhịn ăn không bác sĩ?
+Bác sĩ: Nhân viên y tế sẽ hướng dẫn cụ thể trước khi lấy mẫu. Trong lúc chờ kết quả, bác nên nghỉ ngơi và tránh gắng sức. Nếu các triệu chứng nặng lên hoặc xuất hiện biểu hiện bất thường, bác cần đến bệnh viện ngay.
+Bệnh nhân: Dạ, tôi hiểu rồi.
+Bác sĩ: Bác mang theo kết quả và tái khám sau một tháng để tôi xem lại kết quả xét nghiệm nhé.
+Bệnh nhân: Vâng, cảm ơn bác sĩ. Tôi sẽ quay lại đúng hẹn.

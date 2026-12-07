@@ -1,0 +1,50 @@
+{
+  "template_id": "general_outpatient_v2",
+  "encounter_type": "general_outpatient",
+  "rules": [
+    {
+      "field": "chief_complaint",
+      "satisfied_by_event_types": ["symptom"],
+      "severity": "blocking",
+      "allowed_contexts": ["patient_report", "clinician_observation"],
+      "allowed_polarities": ["affirmed", "uncertain"],
+      "allowed_temporal_statuses": ["active"],
+      "question_hint": "Lý do khám hoặc triệu chứng chính hiện tại là gì?"
+    },
+    {
+      "field": "assessment",
+      "satisfied_by_event_types": ["condition"],
+      "severity": "warning",
+      "allowed_contexts": ["clinician_assessment"],
+      "allowed_polarities": ["affirmed", "uncertain"],
+      "allowed_temporal_statuses": ["active"],
+      "allowed_verification_statuses": ["confirmed", "working"],
+      "question_hint": "Chẩn đoán xác định hoặc chẩn đoán làm việc hiện tại của bác sĩ là gì?"
+    },
+    {
+      "field": "plan",
+      "satisfied_by_event_types": ["medication", "investigation", "care_action"],
+      "severity": "warning",
+      "allowed_contexts": ["clinician_plan"],
+      "allowed_polarities": ["affirmed"],
+      "allowed_temporal_statuses": ["planned"],
+      "question_hint": "Kế hoạch xử trí, điều trị, xét nghiệm hoặc theo dõi hiện tại là gì?"
+    },
+    {
+      "field": "allergy",
+      "satisfied_by_event_types": ["allergy"],
+      "severity": "warning",
+      "allowed_contexts": ["patient_report", "clinician_observation"],
+      "allowed_temporal_statuses": ["active", "unknown"],
+      "question_hint": "Vui lòng xác nhận thông tin dị ứng nếu có."
+    },
+    {
+      "field": "medication",
+      "satisfied_by_event_types": ["medication"],
+      "severity": "warning",
+      "allowed_contexts": ["patient_report", "clinician_observation"],
+      "allowed_temporal_statuses": ["active", "unknown"],
+      "question_hint": "Vui lòng xác nhận thuốc đang sử dụng nếu có."
+    }
+  ]
+}

@@ -1,0 +1,508 @@
+// ============================================================================
+// Clinical Scribe SOAP
+// Sơ đồ CSDL đầy đủ — 11 bảng, khớp migration 20260730_01 → 20260804_06
+//
+// Cách xem: dán toàn bộ file này vào https://dbdiagram.io/d
+// Giải thích cho người mới: docs/architecture/database_guide.md
+// Nguồn: src/models/database.py
+// ============================================================================
+
+
+// ---------------------------------------------------------------------------
+// KIỂU TRẠNG THÁI
+// ---------------------------------------------------------------------------
+
+// note_status dùng native PostgreSQL ENUM: workflow lõi theo yêu cầu sản phẩm
+// (ràng buộc C1).
+//
+// Chỉ 2 trạng thái vì không có vai người duyệt thứ hai — bác sĩ phụ trách ca
+// khám tự rà soát và ký note của mình. HITL vẫn nguyên vẹn: AI chỉ sinh ra
+// `draft`, chỉ con người mới chuyển sang `approved`.
+//
+// `pending_review` đã bị xoá ở migration 20260802_03. Postgres không có
+// `ALTER TYPE ... DROP VALUE` nên phải thay cả type — rẻ lúc bảng còn rỗng,
+// đắt về sau. Cân nhắc kỹ trước khi thêm giá trị mới vào đây.
+Enum note_status {
+  draft
+  approved
+}
+
+// Các enum còn lại triển khai bằng VARCHAR + CHECK constraint (không phải
+// native enum) vì đây là trạng thái vận hành, còn churn qua S2-S5; CHECK sửa
+// được bằng 1 lệnh, native enum thì không xoá được giá trị đã thêm. Vẽ dạng
+// Enum ở đây chỉ để dễ nhìn trên dbdiagram.
+
+// users.role — BL-004 (đăng nhập theo role), BL-062 (trang admin).
+// Chỉ 2 vai: bác sĩ làm lâm sàng, admin vận hành hệ thống và không đọc PHI.
+Enum user_role {
+  clinician
+  admin
+}
+
+// patients.gender — biến chẩn đoán, ảnh hưởng chất lượng gợi ý ICD
+// (BL-023/BL-033). `unknown` là giá trị hợp lệ, không dùng NULL, để phân biệt
+// "chưa hỏi" với "đã hỏi nhưng bệnh nhân không cung cấp".
+Enum patient_gender {
+  male
+  female
+  other
+  unknown
+}
+
+Enum encounter_status {
+  open
+  closed
+  cancelled
+}
+
+// pending/failed cần cho BL-012 (upload file) và BL-013 (ASR, stretch).
+Enum transcript_processing_status {
+  pending
+  ready
+  failed
+}
+
+// 1 encounter có thể có nhiều note; note_type phân biệt bản đầu / theo dõi /
+// bổ sung — sắp theo created_at không đủ vì addendum tạo sau nhưng không
+// thay thế bản gốc.
+Enum soap_note_type {
+  initial
+  follow_up
+  addendum
+  correction
+}
+
+// BL-054 — bác sĩ duyệt từng mã ICD.
+Enum icd_suggestion_status {
+  suggested
+  accepted
+  rejected
+}
+
+// audit_logs.action — VARCHAR + CHECK, không phải native enum. Bản đầu của
+// BL-061 dùng enum native ở đây; đổi lại vì danh sách action còn dài ra theo
+// từng workflow và enum native không xoá được giá trị đã thêm — cùng lý do
+// note_status KHÔNG áp dụng ở đây. Xem CHECK `ck_audit_logs_action_valid`
+// trong migration `20260804_06`.
+
+// ---------------------------------------------------------------------------
+// NGƯỜI DÙNG & BỆNH NHÂN
+// ---------------------------------------------------------------------------
+
+Table users {
+  id              uuid         [pk]
+  email           varchar(320) [not null, unique]
+  hashed_password varchar(255) [not null, note: 'bcrypt/argon2 hash, không bao giờ lưu plaintext.']
+  display_name    varchar(200) [not null]
+  role            user_role    [not null, default: 'clinician']
+  is_active       boolean      [not null, default: true]
+  failed_login_count integer   [not null, default: 0]
+  locked_until    timestamptz  [note: 'Khác NULL và ở tương lai = đang bị khoá tạm.']
+  last_login_at   timestamptz
+  created_at      timestamptz  [not null, default: `now()`]
+  updated_at      timestamptz  [not null, default: `now()`]
+
+  indexes {
+    (role) [name: 'ix_users_role']
+  }
+
+  Note: '''Bác sĩ / quản trị. KHÔNG phải bệnh nhân.
+
+Nếu chuyển sang OAuth/SSO thì bỏ `hashed_password` và thêm bảng identity
+provider.
+
+`failed_login_count` / `locked_until` là trạng thái khoá đăng nhập (BL-004:
+sai 5 lần khoá tạm 5 phút). Nằm trong CSDL chứ không trong bộ nhớ tiến trình
+vì backend chạy nhiều worker — đếm trong RAM thì gửi song song là bộ đếm chia
+đều ra và không bao giờ chạm ngưỡng.'''
+}
+
+Table refresh_tokens {
+  id                   uuid        [pk, note: 'Chính là claim `jti` trong token.']
+  user_id              uuid        [not null]
+  token_hash           varchar(64) [not null, unique, note: 'SHA-256 của chuỗi token, không lưu chuỗi gốc.']
+  expires_at           timestamptz [not null]
+  revoked_at           timestamptz
+  replaced_by_token_id uuid        [note: 'Token đã thay thế token này khi xoay vòng.']
+  created_at           timestamptz [not null, default: `now()`]
+
+  indexes {
+    (user_id)    [name: 'ix_refresh_tokens_user_id']
+    (expires_at) [name: 'ix_refresh_tokens_expires_at']
+  }
+
+  Note: '''Phiên đăng nhập (BL-004, migration 20260802_04).
+
+Access token cố tình stateless (không tra DB, rẻ) — cái giá là không thu hồi
+được trước hạn 15 phút. Refresh token thì có dòng ở đây, nên logout và phát
+hiện token bị đánh cắp mới có hiệu lực thật.
+
+`replaced_by_token_id` khác NULL = token đã bị thay thế khi xoay vòng. Nếu nó
+vẫn được gửi lên lần nữa thì có hai bên cùng giữ token → thu hồi toàn bộ phiên
+của người dùng đó. Token bị thu hồi do *đăng xuất* (cột này NULL) thì chỉ từ
+chối, không cắt các thiết bị khác.
+
+`ON DELETE CASCADE` là ngoại lệ có chủ đích giữa schema toàn RESTRICT: phiên
+đăng nhập không phải dữ liệu lâm sàng, xoá tài khoản mà giữ phiên là giữ lại
+đúng thứ cần biến mất.'''
+}
+
+Table patients {
+  id                 uuid           [pk]
+  patient_identifier varchar(100)   [not null, unique]
+  legal_name         varchar(300)   [not null]
+  date_of_birth      date
+  gender             patient_gender [not null, default: 'unknown']
+  created_by_user_id uuid           [not null]
+  created_at         timestamptz    [not null, default: `now()`]
+  updated_at         timestamptz    [not null, default: `now()`]
+
+  indexes {
+    (created_by_user_id, created_at) [name: 'ix_patients_created_by_created_at']
+  }
+
+  Note: 'Đối tượng lâm sàng, không phải người dùng đã xác thực. Chứa PHI — xem BL-046.'
+}
+
+
+// ---------------------------------------------------------------------------
+// CA KHÁM, GHI ÂM & TRANSCRIPT
+// ---------------------------------------------------------------------------
+
+Table encounters {
+  id             uuid             [pk]
+  patient_id     uuid             [not null]
+  clinician_id   uuid             [not null]
+  occurred_at    timestamptz      [not null]
+  encounter_type varchar(100)     [not null]
+  status         encounter_status [not null, default: 'open']
+  created_at     timestamptz      [not null, default: `now()`]
+  updated_at     timestamptz      [not null, default: `now()`]
+
+  indexes {
+    (patient_id, occurred_at) [name: 'ix_encounters_patient_occurred_at']
+    (clinician_id)            [name: 'ix_encounters_clinician_id']
+    (id, patient_id)          [unique, name: 'uq_encounters_id_patient_id']
+    (id, clinician_id)        [unique, name: 'uq_encounters_id_clinician_id']
+  }
+
+  Note: '''Hai UNIQUE ở đây không phải để chống trùng (id đã là PK) mà để làm
+ĐÍCH cho composite FK từ notes — xem ghi chú ở bảng notes.
+
+`clinician_id` là bác sĩ phụ trách ca khám, và sau khi bỏ vai reviewer thì đây
+cũng là người duy nhất được ký note của ca khám này.'''
+}
+
+Table recordings {
+  id                   uuid          [pk]
+  encounter_id         uuid          [not null]
+  uploaded_by_user_id  uuid          [not null]
+  storage_uri          varchar(1000) [not null, note: 'Đường dẫn file (local path hoặc S3 URI). BL-046 cần cột này để biết file nào phải xoá khỏi đĩa.']
+  original_filename    varchar(500)
+  mime_type            varchar(100)
+  duration_seconds     integer
+  size_bytes           bigint
+  checksum_sha256      varchar(64)   [note: 'Chống upload trùng và phát hiện file hỏng.']
+  created_at           timestamptz   [not null, default: `now()`]
+
+  indexes {
+    (encounter_id)     [name: 'ix_recordings_encounter_id']
+    (id, encounter_id) [unique, name: 'uq_recordings_id_encounter_id']
+  }
+
+  Note: '''Metadata file audio đã upload (BL-012/BL-013). File tồn tại trước
+khi có transcript (upload xong khác ASR xong) nên tách bảng riêng thay vì nhét
+đường dẫn vào transcripts.
+
+Không có updated_at: append-only, file đã upload thì không sửa. Upload lại =
+dòng mới.'''
+}
+
+Table transcripts {
+  id                 uuid                         [pk]
+  encounter_id       uuid                         [not null]
+  recording_id       uuid                         [note: 'Nullable — transcript nhập tay không có file audio.']
+  source             varchar(100)                 [not null]
+  raw_content        text                         [note: 'Bản thô từ ASR, trước chuẩn hoá. Nullable vì nhập tay thì không có bản thô.']
+  content            text                         [not null]
+  normalizer_version varchar(20)                  [not null, default: 'v1', note: 'Phiên bản logic chuẩn hoá đã sinh ra `content`.']
+  language           varchar(20)                  [not null, default: 'en']
+  processing_status  transcript_processing_status [not null, default: 'ready']
+  created_at         timestamptz                  [not null, default: `now()`]
+  updated_at         timestamptz                  [not null, default: `now()`]
+
+  indexes {
+    (encounter_id)     [name: 'ix_transcripts_encounter_id']
+    (recording_id)     [name: 'ix_transcripts_recording_id']
+    (id, encounter_id) [unique, name: 'uq_transcripts_id_encounter_id']
+  }
+
+  Note: '''`content` là text đã chuẩn hoá (BL-014). Span (start,end) của
+BL-021/BL-051 trỏ vào chính chuỗi này — đổi cách chuẩn hoá là vỡ hết span.
+
+`raw_content` giữ bản thô để tái sinh span nếu đổi logic chuẩn hoá;
+`normalizer_version` đánh dấu dòng nào cần tái sinh. Phụ lợi: người duyệt đối
+chiếu được "máy nghe thấy gì" vs "đã sửa thành gì" — bắt lỗi ASR ở tên
+thuốc/liều lượng.
+
+CHƯA CHỐT: khi bump normalizer_version, tái sinh span tại chỗ hay tạo dòng
+transcript mới? Ảnh hưởng trực tiếp BL-051, quyết cùng BL-021.'''
+}
+
+
+// ---------------------------------------------------------------------------
+// NOTE SOAP
+// ---------------------------------------------------------------------------
+
+Table notes {
+  id                   uuid           [pk]
+  patient_id           uuid           [not null]
+  encounter_id         uuid           [not null]
+  source_transcript_id uuid
+  author_id            uuid           [not null]
+  signed_by_user_id    uuid           [note: 'Bác sĩ đã ký. Trống = chưa ký. Bắt buộc phải là clinician_id của encounter.']
+  signed_at            timestamptz    [note: 'Thời điểm ký. Không dùng updated_at thay thế vì cột đó đổi mỗi lần sửa note.']
+  note_type            soap_note_type [not null, default: 'initial']
+  status               note_status    [not null, default: 'draft']
+  subjective           text
+  objective            text
+  assessment           text
+  plan                 text
+  created_at           timestamptz    [not null, default: `now()`]
+  updated_at           timestamptz    [not null, default: `now()`]
+
+  indexes {
+    (patient_id, created_at)   [name: 'ix_notes_patient_created_at']
+    (encounter_id, created_at) [name: 'ix_notes_encounter_created_at']
+    (author_id, status)        [name: 'ix_notes_author_status']
+    (signed_by_user_id)        [name: 'ix_notes_signed_by_user_id']
+  }
+
+  Note: '''BẤT BIẾN LIÊN BẢNG, khoá bằng composite FK (đường kẻ phụ trong sơ đồ này):
+  1. notes.patient_id phải trùng patient của notes.encounter_id
+  2. notes.source_transcript_id phải thuộc chính notes.encounter_id
+  3. notes.signed_by_user_id phải là clinician_id của notes.encounter_id
+     — "bệnh án của ai người đó ký"
+Nếu vỡ bất biến 2, span BL-021/BL-051 sẽ trỏ sang transcript của ca khám khác.
+
+BẰNG CHỨNG KÝ DUYỆT (C1) — ck_notes_signoff_complete:
+  status = 'approved'  <=>  signed_by_user_id IS NOT NULL
+  status = 'approved'  <=>  signed_at IS NOT NULL
+Viết thành 2 mệnh đề `<=>` tách riêng (không gộp AND vào một vế) để khoá CẢ
+HAI CHIỀU. Gộp lại thành `status='approved' <=> (A AND B)` chỉ chặn được
+chiều "approved thiếu chữ ký"; chiều "draft nhưng còn sót chữ ký cũ" sẽ lọt vì
+khi status khác approved, cả 2 vế có thể cùng false. Ba cột cùng mã hoá một
+sự kiện nên phải khoá lại với nhau. Trước đây quy trình 2 người đảm bảo điều
+này; bỏ vai reviewer rồi thì ràng buộc phải nằm ở CSDL, không thể chỉ nằm
+trong code.
+
+signed_by_user_id dùng ON DELETE RESTRICT (không phải SET NULL): đây là cột
+duy nhất ghi ai đã ký, xoá tài khoản không được phép làm chữ ký bốc hơi trong
+khi note vẫn mang trạng thái approved. Khoá tài khoản bằng users.is_active.
+Có index riêng cho cột này vì RESTRICT nghĩa là mỗi lần xoá user, Postgres
+phải quét notes tìm dòng tham chiếu.
+
+Tên cột `signed_by_user_id` (không phải `reviewer_id`): vai "reviewer" đã bị
+xoá khỏi hệ thống ở migration 20260802_03, cột đổi tên theo cho khớp nghĩa
+mới — "người đã ký", không phải "người duyệt thứ hai".
+
+note_type phân biệt các note cùng encounter: sắp theo created_at không đủ vì
+bản bổ sung (addendum) tạo sau nhưng không thay thế bản gốc.
+
+4 cột S/O/A/P giữ dạng TEXT tự do, CỐ Ý không bẻ nhỏ thành bảng con 1:1: chuỗi
+bảng 1:1 tốn N lần JOIN để đọc 1 note mà không lợi gì so với cột. Cần cấu trúc
+thì dùng JSONB. Danh sách trường con thuộc state schema LangGraph (BL-020),
+không phải DDL.'''
+}
+
+Table note_versions {
+  id                 uuid         [pk]
+  note_id            uuid         [not null]
+  created_by_user_id uuid         [not null]
+  version_number     integer      [not null]
+  content_snapshot   jsonb        [not null, note: 'Chứa PHI — không cấp quyền đọc cho role admin.']
+  change_reason      varchar(500) [note: 'Text tự do, có thể chứa PHI — đối xử như content_snapshot.']
+  created_at         timestamptz  [not null, default: `now()`]
+
+  indexes {
+    (note_id, version_number) [unique, name: 'uq_note_versions_note_version']
+  }
+
+  Note: '''Append-only. Nền cho BL-057 (lịch sử phiên bản) và BL-052 (diff AI vs bản duyệt).
+
+Role admin (BL-062) đọc metadata bảng này (đếm phiên bản, ai sửa lúc nào)
+nhưng không đọc content_snapshot/change_reason. Enforce bằng column-level GRANT:
+  GRANT SELECT (id, note_id, created_by_user_id, version_number, created_at)
+    ON note_versions TO app_admin;
+Audit log BL-061 không chứa payload PHI; admin chỉ đọc audit metadata qua API.'''
+}
+
+
+// ---------------------------------------------------------------------------
+// ICD-10
+// ---------------------------------------------------------------------------
+
+Table icd_codes {
+  id            uuid        [pk]
+  code          varchar(32) [not null, unique]
+  description   text        [not null]
+  coding_system varchar(30) [not null, default: 'ICD-10']
+  code_version  varchar(30)
+  created_at    timestamptz [not null, default: `now()`]
+  updated_at    timestamptz [not null, default: `now()`]
+
+  indexes {
+    (code) [name: 'ix_icd_codes_code']
+  }
+
+  Note: '''Danh mục ICD-10 MÔ PHỎNG (BL-031) — không phải dữ liệu y tế thật.
+KHÔNG chứa PHI -> đây là bảng duy nhất role admin được toàn quyền ghi (BL-062).'''
+}
+
+Table note_icd_suggestions {
+  id          uuid                  [pk]
+  note_id     uuid                  [not null]
+  icd_code_id uuid                  [not null]
+  confidence  float
+  rationale   text                  [note: 'Trích từ nội dung note -> chứa PHI. Yêu cầu ICD "có nguồn" (BL-023/BL-033) cần bảng KB có cấu trúc ở Sprint 3, chưa có trong schema này.']
+  status      icd_suggestion_status [not null, default: 'suggested']
+  created_at  timestamptz           [not null, default: `now()`]
+  updated_at  timestamptz           [not null, default: `now()`]
+
+  indexes {
+    (note_id, icd_code_id) [unique, name: 'uq_note_icd_suggestions_note_icd']
+    (note_id)              [name: 'ix_note_icd_suggestions_note_id']
+    (icd_code_id)          [name: 'ix_note_icd_suggestions_icd_code_id']
+  }
+
+  Note: '''Index trên icd_code_id phục vụ truy vấn ngược "mã X từng được gợi ý
+ở note nào" — cần cho eval BL-034/BL-073.
+
+Admin đọc note_id/icd_code_id/confidence/status (thống kê eval) nhưng không
+đọc rationale.'''
+}
+
+
+// ---------------------------------------------------------------------------
+// AUDIT — metadata tối thiểu, không có plaintext PHI
+// ---------------------------------------------------------------------------
+
+Table audit_logs {
+  id              uuid         [pk]
+  actor_user_id   uuid         [note: 'RESTRICT, không phải SET NULL — xem Ref bên dưới.']
+  action          varchar(100) [not null, note: 'CHECK ck_audit_logs_action_valid — 12 giá trị: encounter.create, agent.run, note.edit, icd.approve/reject, note.sign, system.migration, auth.login_succeeded/login_failed/login_locked/logout/refresh_reuse_detected.']
+  target_type     varchar(100) [not null]
+  target_id       uuid         [not null]
+  note_id         uuid
+  ip_address      varchar(45)  [not null]
+  changed_fields  "text[]"     [note: 'Tên MỤC đã sửa, không phải giá trị. CHECK ck_audit_logs_changed_fields_allowlisted ép chỉ nhận tên cột notes cho phép.']
+  payload_hash    varchar(64)  [not null, note: 'HMAC-SHA256 phủ mọi cột trên, khoá nằm ở env (AUDIT_HMAC_SECRET) chứ không trong CSDL — một SHA-256 trần sẽ tính lại được bởi đúng kẻ vừa sửa dòng.']
+  legacy_action   varchar(100) [note: 'Đóng băng: tên action nguyên văn của các dòng ghi TRƯỚC BL-061. CHECK ck_audit_logs_legacy_metadata_only_on_legacy_rows ép legacy_metadata chỉ đi kèm dòng có cột này.']
+  legacy_metadata jsonb        [note: 'Đóng băng: request_metadata cũ đổi tên. Không bao giờ ghi mới; admin API không trả cột này.']
+  created_at      timestamptz  [not null, default: `now()`]
+
+  indexes {
+    (target_type, target_id, created_at) [name: 'ix_audit_logs_target_created_at']
+    (actor_user_id, created_at)          [name: 'ix_audit_logs_actor_user_id_created_at']
+    (note_id, created_at)                [name: 'ix_audit_logs_note_id_created_at']
+  }
+
+  Note: '''Admin chỉ đọc qua endpoint RBAC (GET /api/v1/audit-logs). Trigger
+PostgreSQL trg_audit_logs_append_only từ chối UPDATE và DELETE; code chỉ có
+helper append. Không có bảng payload audit hoặc JSON metadata tự do trên các
+dòng mới, nên audit storage không chứa plaintext PHI.
+
+BL-061 (migration 20260804_05/06) xoá audit_log_payloads nhưng KHÔNG xoá dữ
+liệu cũ trong audit_logs — legacy_action/legacy_metadata giữ nguyên văn để
+"note nào mất chữ ký của ai" (BL-003) vẫn tra được. Cùng migration khôi phục
+5 action auth.* của BL-004 (đăng nhập sai/khoá/đăng xuất/token bị dùng lại)
+sau khi một bản sửa trước đó lỡ xoá mất chúng.'''
+}
+
+
+// ---------------------------------------------------------------------------
+// QUAN HỆ
+// ---------------------------------------------------------------------------
+
+Ref: refresh_tokens.user_id            > users.id        [delete: cascade]
+Ref: refresh_tokens.replaced_by_token_id > refresh_tokens.id [delete: set null]
+Ref: patients.created_by_user_id       > users.id        [delete: restrict]
+Ref: encounters.patient_id             > patients.id     [delete: restrict]
+Ref: encounters.clinician_id           > users.id        [delete: restrict]
+Ref: recordings.encounter_id           > encounters.id   [delete: restrict]
+Ref: recordings.uploaded_by_user_id    > users.id        [delete: restrict]
+Ref: transcripts.encounter_id          > encounters.id   [delete: restrict]
+Ref: transcripts.recording_id          > recordings.id   [delete: restrict]
+Ref: notes.patient_id                  > patients.id     [delete: restrict]
+Ref: notes.encounter_id                > encounters.id   [delete: restrict]
+Ref: notes.source_transcript_id        > transcripts.id  [delete: restrict]
+Ref: notes.author_id                   > users.id        [delete: restrict]
+Ref: notes.signed_by_user_id           > users.id        [delete: restrict]
+Ref: note_versions.note_id             > notes.id        [delete: cascade]
+Ref: note_versions.created_by_user_id  > users.id        [delete: restrict]
+Ref: note_icd_suggestions.note_id      > notes.id        [delete: cascade]
+Ref: note_icd_suggestions.icd_code_id  > icd_codes.id    [delete: restrict]
+Ref: audit_logs.actor_user_id          > users.id        [delete: restrict]
+Ref: audit_logs.note_id                > notes.id        [delete: restrict]
+
+// Composite FK khoá bất biến liên bảng — đường kẻ THỨ HAI giữa
+// notes↔encounters, notes↔transcripts, transcripts↔recordings. Không thay
+// thế FK đơn ở trên; chỉ làm nhiệm vụ khoá bất biến.
+//
+// (1) note phải cùng bệnh nhân với ca khám của nó:
+Ref: notes.(encounter_id, patient_id) > encounters.(id, patient_id) [delete: restrict]
+//
+// (2) transcript nguồn phải thuộc chính ca khám của note. source_transcript_id
+//     nullable -> MATCH SIMPLE bỏ qua khi NULL: chưa gán transcript thì không
+//     kiểm tra, đã gán thì bắt buộc khớp encounter.
+Ref: notes.(source_transcript_id, encounter_id) > transcripts.(id, encounter_id) [delete: restrict]
+//
+// (3) file audio nguồn phải thuộc chính ca khám của transcript — cùng loại
+//     bất biến với (2). recording_id nullable -> MATCH SIMPLE.
+Ref: transcripts.(recording_id, encounter_id) > recordings.(id, encounter_id) [delete: restrict]
+//
+// (4) "bệnh án của ai người đó ký": người ký note phải là bác sĩ phụ trách ca
+//     khám. signed_by_user_id nullable -> MATCH SIMPLE bỏ qua khi chưa ký.
+//     Sau khi bỏ vai reviewer, đây là luật phân quyền duy nhất còn lại của
+//     luồng lâm sàng nên không để nó chỉ nằm ở tầng ứng dụng.
+Ref: notes.(encounter_id, signed_by_user_id) > encounters.(id, clinician_id) [delete: restrict]
+
+
+// ============================================================================
+// GHI CHÚ NGOÀI SƠ ĐỒ
+// ============================================================================
+//
+// PHÂN QUYỀN THEO ROLE — bảng đầy đủ ở docs/architecture/database_guide.md.
+//   Tóm tắt: clinician tạo dữ liệu của mình, tự rà soát và ký note của ca khám
+//   mình phụ trách; admin quản trị hệ thống và KHÔNG đọc PHI.
+//   Cột chứa PHI (không cấp cho app_admin):
+//     patients.legal_name / date_of_birth
+//     transcripts.raw_content / content
+//     notes.subjective / objective / assessment / plan
+//     note_versions.content_snapshot / change_reason
+//     note_icd_suggestions.rationale
+//
+// pgvector — image Compose đã là pgvector/pgvector:pg16 nhưng migration chưa
+//   chạy `CREATE EXTENSION IF NOT EXISTS vector`. Chưa cần cột vector cho tới
+//   BL-032 (S3), nhưng nên bootstrap sớm.
+//
+// CỐ Ý KHÔNG ĐƯA VÀO SCHEMA NÀY:
+//
+// - Bảng lưu extracted entity + source span (BL-021, S2). Nền cho BL-051
+//   "click câu → nhảy tới nguồn" (PROJECT_CONTEXT xếp "không được cắt").
+//   Hình dạng phụ thuộc state schema LangGraph (BL-020, AI1 đang chốt) —
+//   dựng trước khi BL-020 xong gần như chắc chắn phải làm lại.
+//   → Chốt với AI1 trước khi S2 bắt đầu: span lưu bảng riêng, hay nhét vào
+//     note_versions.content_snapshot (JSONB)?
+//
+// - Cơ chế khoá note đã ký (BL-056 — S4): chặn UPDATE vào S/O/A/P khi
+//   status = 'approved'. CHECK constraint không làm được (không thấy giá trị
+//   cũ) nên cần trigger BEFORE UPDATE, hoặc quy ước sửa = tạo addendum mới.
+//   Quyết cùng DEV khi làm BL-055/BL-056. Cột signed_at đã có sẵn từ 03.
+//
+// - Bảng knowledge base / chunk cho RAG có nguồn (BL-032, BL-033 — S3).
+//   Thuộc AI2, cần pgvector trước.
+//
+// - Bảng phiên đăng nhập / refresh token cho BL-004. Cần nếu muốn thu hồi
+//   token; không cần nếu chọn JWT stateless. Quyết cùng BL-004.
+// ============================================================================

@@ -1,0 +1,16 @@
+Bác sĩ: Chào chị. Tôi xin xác nhận chị là Lê Thị Hoa, 41 tuổi, đúng không ạ?
+Bệnh nhân: Vâng đúng ạ.
+Bác sĩ: Hôm nay chị thấy sao?
+Bệnh nhân: Tôi đau đầu âm ỉ khoảng một tuần nay, hay hoa mắt khi đứng lên.
+Bác sĩ: Cơn đau tập trung ở đâu ạ?
+Bệnh nhân: Chủ yếu ở hai bên thái dương, chiều tối thì nặng hơn.
+Bác sĩ: Chị có buồn nôn hay nôn không?
+Bệnh nhân: Không buồn nôn, không nôn.
+Bác sĩ: Chị có tiền sử bệnh gì không?
+Bệnh nhân: Tôi không có bệnh nền, không dùng thuốc gì.
+Bác sĩ: Chị có dị ứng gì không?
+Bệnh nhân: Tôi không dị ứng gì cả.
+Bác sĩ: Tôi đo sinh hiệu nhé. Huyết áp 145/90 mmHg, mạch 78 lần một phút, nhiệt độ 36,8 độ C.
+Bác sĩ: Tôi khám thần kinh sơ bộ, không thấy dấu hiệu khu trú.
+Bác sĩ: Tôi cho chị làm công thức máu và điện giải đồ, đo huyết áp lại sau ba mươi phút nghỉ ngơi.
+Bác sĩ: Hẹn chị quay lại sau khi có kết quả xét nghiệm.
